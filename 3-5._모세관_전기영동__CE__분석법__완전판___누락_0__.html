@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 3-5. 모세관 전기영동 (CE) 분석법 (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML/CSS 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 14-5 · 연습문제 21장 · 기출 2015~76회</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            3-5. 모세관 전기영동 (CE) 분석법
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-indigo-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📘 술빵 개념 완전정복 (누락 0%)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✏️ 요약집 연습문제 (11문항 전체)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 단원별 기출문제 (6문항 전체)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">1. 개요·기기 구성</a>
+        <a href="#sec-2" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2. 원리 (EPF + EOF)</a>
+        <a href="#sec-3" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3. HPLC 대비 분리능</a>
+        <a href="#sec-4" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4. 5가지 분석 모드</a>
+        <a href="#sec-5" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5. 시료주입·검출법·약어</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 개요 및 기기 구성 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">개요 및 기기 구성 (5대 요소)</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <p><strong>① 전기영동 (Electrophoresis):</strong> 전기장 내에서 인력 또는 반발력에 의해서 이온이 서로 다르게 이동하는 현상입니다.</p>
+            <p><strong>② 모세관 전기영동 (Capillary Electrophoresis, CE):</strong> 전기영동법의 일종으로, <strong>모세관 (capillary)</strong>을 분리칼럼으로 하여 모세관의 양단에 고전압을 걸어 <strong>이온성 및 비이온성 물질</strong>을 분리하는 방법입니다.</p>
+          </div>
+
+          <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-4 space-y-2.5 text-slate-800">
+            <p class="font-extrabold text-indigo-950">● CE 기기 구성 (5대 요소)</p>
+            <p class="text-xs sm:text-sm">
+              ① <strong>모세관</strong> (용융실리카, fused silica)<br>
+              ② <strong>전해질용액 저장용기</strong> (완충액 저장조)<br>
+              ③ <strong>전력공급장치</strong> (고전압)<br>
+              ④ <strong>전극</strong> (양극 + · 음극 -)<br>
+              ⑤ <strong>검출기</strong>
+            </p>
+            <p class="text-xs bg-white border border-indigo-200 rounded-lg p-2.5 text-indigo-950 font-semibold">
+              ※ 핵심 포인트: 고전압에 의한 전기삼투흐름(EOF)으로 용액을 이동시키므로 HPLC와 달리 <strong>전해질용액 이송용 펌프가 필요 없습니다</strong>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 원리 (EPF + EOF) + SVG 1 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 2</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">원리 — 전기영동흐름 (EPF) + 전기삼투흐름 (EOF)</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <!-- ① EPF -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <h3 class="font-extrabold text-indigo-950 text-base">① 전기영동흐름 (Electrophoretic Flow, EPF)</h3>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-center math-eq text-indigo-950 text-sm sm:text-base space-y-2">
+              <div><span class="math-var">v</span> = <span class="math-var">μ</span><sub>e</sub> · <span class="math-var">E</span></div>
+              <div class="pt-1 border-t border-slate-100">
+                <span class="math-var">μ</span><sub>e</sub> =
+                <span class="frac"><span class="num"><span class="math-var">q</span></span><span class="den">6 · π · <span class="math-var">η</span> · <span class="math-var">r</span></span></span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">v</span>:</strong> 이온 이동속도 (cm/s)</span>
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">μ</span><sub>e</sub>:</strong> 전기영동이동도 (cm<sup>2</sup>/V·s)</span>
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">E</span>:</strong> 전기장 강도 (V/cm)</span>
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">q</span>:</strong> 이온 전하량 (비례)</span>
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">η</span>:</strong> 배지/용액 점도 (반비례)</span>
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">r</span>:</strong> 이온 수화반경 (반비례)</span>
+            </div>
+            <p><strong>• 전기영동이동도(<span class="math-var">μ</span><sub>e</sub>) 영향 인자:</strong> 이온반경, 전하량, 용매의 유전상수, 온도, 이온강도, pH, 유기 변형제.</p>
+          </div>
+
+          <!-- ② EOF -->
+          <div class="bg-emerald-50/50 border border-emerald-200 rounded-xl p-4 space-y-3 text-slate-800">
+            <h3 class="font-extrabold text-emerald-950 text-base">② 전기삼투흐름 (Electro-osmotic Flow, EOF)</h3>
+            <p><strong>• 역할:</strong> 모세관 내에서 반대 전하를 띠어 전기영동적 흐름만으로는 검출기 쪽으로 이동하지 않는 전해질(중성물질 및 음이온)까지 일정한 방향(<strong>음극 방향</strong>)으로 흐르게 하는 역할입니다.</p>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 text-center math-eq text-emerald-950 text-sm sm:text-base">
+              <span class="math-var">v</span><sub>EOF</sub> =
+              ( <span class="frac"><span class="num"><span class="math-var">ε</span> · <span class="math-var">ζ</span></span><span class="den"><span class="math-var">η</span></span></span> )
+              · <span class="math-var">E</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="bg-white border border-emerald-100 px-2 py-0.5 rounded"><strong><span class="math-var">v</span><sub>EOF</sub>:</strong> EOF 속도</span>
+              <span class="bg-white border border-emerald-100 px-2 py-0.5 rounded"><strong><span class="math-var">ε</span>:</strong> 용매 유전상수</span>
+              <span class="bg-white border border-emerald-100 px-2 py-0.5 rounded"><strong><span class="math-var">ζ</span>:</strong> 제타전위 (zeta potential)</span>
+              <span class="bg-white border border-emerald-100 px-2 py-0.5 rounded"><strong><span class="math-var">η</span>:</strong> 용액 점도</span>
+              <span class="bg-white border border-emerald-100 px-2 py-0.5 rounded"><strong><span class="math-var">E</span>:</strong> 전기장 강도</span>
+            </div>
+            <p><strong>• EOF 조절 인자:</strong> 전해질 용액의 <strong>pH</strong>, 이온강도, 온도, 유기변형제, 계면활성제 첨가 &rarr; <strong>pH가 높을수록</strong> 실란올기 음전하 증가로 <strong>EOF 증가(&uarr;)</strong>.</p>
+          </div>
+        </div>
+
+        <!-- EOF 발생 4단계 메커니즘 + 용출 순서 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="font-extrabold text-slate-900">● EOF 발생 메커니즘 (4단계) 및 최종 용출 순서</p>
+          <p><strong>1단계:</strong> 용융실리카 모세관 내벽의 실라놀기(Si-OH)가 <strong>pH 3 이상</strong>의 수용액에서 이온화되어 음전하(<strong>Si-O<sup>-</sup></strong>)를 띱니다. <span class="text-indigo-800 font-semibold">(※ 실란올기 이온화 정도는 전력공급장치 전압이 아니라 전해질 용액의 pH로 조절됨)</span></p>
+          <p><strong>2단계:</strong> 실리카 표면과 용액 사이의 접촉면에 양전하를 띤 전해질(양이온)이 모여 <strong>전기적 이중층 (electric double layer)</strong>을 형성하고 <strong>제타전위 (<span class="math-var">ζ</span>)</strong>가 발생합니다.</p>
+          <p><strong>3단계:</strong> 모세관 양단에 고전압을 걸어주면 이중층의 양이온들이 수화된 상태로 <strong>음극(-)</strong>으로 이동합니다.</p>
+          <p><strong>4단계:</strong> 이 흐름이 모세관 내 전체 전해질 용액을 음극(-) 방향으로 끌어당기므로(EOF), 중성물질과 음이온까지 모두 음극(검출기) 쪽으로 이동합니다.</p>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-amber-950 font-bold">
+            • 최종 이동속도 및 용출 순서: &nbsp; 양이온 &gt; 중성물질 &gt; 음이온<br>
+            <span class="text-xs font-normal text-slate-800">• 양이온끼리 비교 시: 전하량(<span class="math-var">q</span>)이 크고 수화반경(<span class="math-var">r</span>)이 작을수록 <span class="math-var">μ</span><sub>e</sub>가 커서 가장 먼저 용출됩니다.</span>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 1: CE 기기 모식도 + 전기적 이중층 + EPF/EOF 벡터 합성 (술빵 그림 4-41) -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. 모세관 전기영동 (CE) 기기 모식도 · 용융실리카 전기적 이중층 · EPF/EOF 벡터 합성 및 용출 순서 (술빵 그림 4-41)</p>
+          <svg viewBox="0 0 820 300" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모세관 전기영동 기기 모식도, 전기적 이중층, EPF와 EOF 벡터 합성 및 용출 순서">
+            <defs>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+              <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+              <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+              </marker>
+            </defs>
+
+            <!-- 상단: CE 기기 모식도 -->
+            <rect x="8" y="8" width="804" height="108" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="26" font-size="11.5" font-weight="800" fill="#1e293b">(A) CE 기기 기본 구성 (펌프 없음 · 고전압 공급)</text>
+
+            <!-- 고전압 전원 -->
+            <rect x="330" y="18" width="160" height="28" rx="7" fill="#1e293b"/>
+            <text x="410" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">고전압 전력공급장치 (+ / -)</text>
+            <polyline points="330,32 104,32 104,64" fill="none" stroke="#e11d48" stroke-width="2"/>
+            <polyline points="490,32 716,32 716,64" fill="none" stroke="#4f46e5" stroke-width="2"/>
+
+            <!-- 좌측 양극(+) 저장조 -->
+            <rect x="52" y="56" width="104" height="50" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6"/>
+            <text x="104" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">양극 (+) 저장조</text>
+            <text x="104" y="96" text-anchor="middle" font-size="9" fill="#9f1239">시료 주입 쪽</text>
+
+            <!-- 모세관 -->
+            <rect x="156" y="72" width="508" height="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <text x="350" y="85" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">용융실리카 모세관 (Fused Silica Capillary) — EOF 방향 →</text>
+
+            <!-- 검출기 -->
+            <rect x="546" y="56" width="82" height="50" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+            <text x="587" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">검출기</text>
+            <text x="587" y="93" text-anchor="middle" font-size="8.8" fill="#047857">UV/FLD/MS</text>
+
+            <!-- 우측 음극(-) 저장조 -->
+            <rect x="664" y="56" width="104" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="716" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">음극 (-) 저장조</text>
+            <text x="716" y="96" text-anchor="middle" font-size="9" fill="#4338ca">완충액 저장조</text>
+
+            <!-- 하단: 모세관 내부 확대 (전기적 이중층 + EPF/EOF 벡터 합성) -->
+            <rect x="8" y="126" width="804" height="166" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="145" font-size="11.5" font-weight="800" fill="#1e293b">(B) 모세관 내벽 전기적 이중층 (pH ≥ 3) 및 EPF + EOF 벡터 합성 → 용출 순서: 양이온 &gt; 중성 &gt; 음이온</text>
+
+            <!-- 상단 실리카 내벽 (Si-O-) -->
+            <rect x="28" y="156" width="764" height="18" rx="3" fill="#cbd5e1"/>
+            <text x="410" y="169" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">Si-O⁻   Si-O⁻   Si-O⁻   Si-O⁻   (용융실리카 내벽 음전하 · pH↑ → 음전하↑)   Si-O⁻   Si-O⁻   Si-O⁻</text>
+
+            <!-- 양이온 이중층 (+) -->
+            <text x="410" y="187" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e11d48">+     +     +     +     +     (전기적 이중층 양이온 · 수화되어 음극 쪽으로 이동 → EOF)     +     +     +</text>
+
+            <!-- 3종 화학종 벡터 합성 -->
+            <!-- 1. 양이온 (+) -->
+            <circle cx="620" cy="216" r="14" fill="#e11d48"/>
+            <text x="620" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">+</text>
+            <line x1="636" y1="210" x2="726" y2="210" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+            <line x1="636" y1="222" x2="706" y2="222" stroke="#e11d48" stroke-width="2.4" marker-end="url(#arr-rose)"/>
+            <text x="734" y="213" font-size="9" font-weight="800" fill="#065f46">EOF</text>
+            <text x="714" y="226" font-size="9" font-weight="800" fill="#be123c">EPF</text>
+            <text x="620" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">① 양이온 (가장 빠름)</text>
+
+            <!-- 2. 중성물질 (0) -->
+            <circle cx="400" cy="216" r="14" fill="#64748b"/>
+            <text x="400" y="220" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">0</text>
+            <line x1="416" y1="216" x2="506" y2="216" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+            <text x="514" y="220" font-size="9" font-weight="800" fill="#065f46">EOF만 작용</text>
+            <text x="400" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">② 중성물질 (중간 · CZE 미분리)</text>
+
+            <!-- 3. 음이온 (-) -->
+            <circle cx="170" cy="216" r="14" fill="#4f46e5"/>
+            <text x="170" y="220" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">-</text>
+            <line x1="186" y1="210" x2="276" y2="210" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+            <line x1="154" y1="222" x2="96" y2="222" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-indigo)"/>
+            <text x="284" y="214" font-size="9" font-weight="800" fill="#065f46">EOF (큼)</text>
+            <text x="88" y="226" text-anchor="end" font-size="9" font-weight="800" fill="#312e81">EPF</text>
+            <text x="170" y="246" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">③ 음이온 (가장 느림 · EOF &gt; EPF)</text>
+
+            <!-- 하단 실리카 내벽 -->
+            <rect x="28" y="264" width="764" height="18" rx="3" fill="#cbd5e1"/>
+            <text x="410" y="277" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">Si-O⁻   Si-O⁻   Si-O⁻   Si-O⁻   Si-O⁻   Si-O⁻   Si-O⁻   Si-O⁻   Si-O⁻</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: HPLC 대비 분리능 향상 원리 + SVG 2 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 3</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">HPLC 대비 분리능 향상 원리 (수직 흐름 vs 포물선 흐름)</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-rose-950 text-base">① HPLC — 유체역학적 흐름 (Hydrodynamic flow)</h3>
+            <p>펌프 압력으로 밀어주므로 유체 속도가 관벽에서는 0이고 중심으로 갈수록 벽으로부터 거리의 제곱에 비례해 빨라지는 <strong>포물선 형태 (parabolic flow)</strong>를 보입니다 &rarr; 용질 띠(분리대)의 확산이 큽니다.</p>
+          </div>
+          <div class="bg-emerald-50/50 border border-emerald-200 rounded-xl p-4 space-y-2 text-slate-800">
+            <h3 class="font-extrabold text-emerald-950 text-base">② CE — 전기삼투흐름 (EOF, Flat flow)</h3>
+            <p>전하의 불균형이 용액과 모세관 내벽의 접촉면에서만 일어나므로 모세관 단면 전체에서 유속이 균일한 <strong>수직 흐름 (flat flow / plug flow)</strong>을 보입니다 &rarr; 분리대의 확산이 매우 적어(이상적 조건에서 좌우세로방향확산만 영향) <strong>이론단수(<span class="math-var">N</span>)가 매우 크고 HPLC보다 분리능이 우수</strong>합니다.</p>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 2: (좌) Flat flow vs Parabolic flow (술빵 그림 4-43) + (우) MEKC 분리 원리 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. (좌) CE 수직 흐름 (Flat Flow) vs HPLC 포물선 흐름 (Hydrodynamic Flow) 단면도 (술빵 그림 4-43) &nbsp;|&nbsp; (우) MEKC SDS 미셀 분리 원리</p>
+          <svg viewBox="0 0 820 265" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CE 수직 흐름과 HPLC 포물선 흐름 단면도 비교 및 MEKC SDS 미셀 분리 원리">
+            <!-- 좌측: Flat flow vs Hydrodynamic flow -->
+            <rect x="8" y="8" width="388" height="249" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="202" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(좌) 유체 흐름 단면도 비교 (CE vs HPLC)</text>
+
+            <!-- CE Flat flow -->
+            <text x="26" y="54" font-size="10.5" font-weight="800" fill="#065f46">1. CE: 수직 흐름 (Flat Flow / EOF) → 띠넓힘 최소</text>
+            <rect x="26" y="62" width="352" height="66" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+            <line x1="220" y1="62" x2="220" y2="128" stroke="#059669" stroke-width="3"/>
+            <g stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)">
+              <line x1="90" y1="74" x2="210" y2="74"/>
+              <line x1="90" y1="88" x2="210" y2="88"/>
+              <line x1="90" y1="102" x2="210" y2="102"/>
+              <line x1="90" y1="116" x2="210" y2="116"/>
+            </g>
+            <text x="298" y="92" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">단면 전체 유속 균일</text>
+            <text x="298" y="108" text-anchor="middle" font-size="9" fill="#047857">이론단수(N)↑ · 분리능 우수</text>
+
+            <!-- HPLC Parabolic flow -->
+            <text x="26" y="156" font-size="10.5" font-weight="800" fill="#be123c">2. HPLC: 포물선 흐름 (Hydrodynamic) → 확산 큼</text>
+            <rect x="26" y="164" width="352" height="66" rx="4" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/>
+            <path d="M 110 164 Q 275 197, 110 230" fill="none" stroke="#e11d48" stroke-width="3"/>
+            <g stroke="#e11d48" stroke-width="2" marker-end="url(#arr-rose)">
+              <line x1="90" y1="176" x2="142" y2="176"/>
+              <line x1="90" y1="190" x2="180" y2="190"/>
+              <line x1="90" y1="204" x2="180" y2="204"/>
+              <line x1="90" y1="218" x2="142" y2="218"/>
+            </g>
+            <text x="298" y="194" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">벽면 속도 0 · 중심 빠름</text>
+            <text x="298" y="210" text-anchor="middle" font-size="9" fill="#9f1239">분리대 확산 증가</text>
+
+            <!-- 우측: MEKC SDS 미셀 분리 원리 -->
+            <rect x="408" y="8" width="404" height="249" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="610" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(우) MEKC — 음전하 SDS 미셀(유사고정상)의 중성물질 분리</text>
+
+            <rect x="422" y="42" width="376" height="148" rx="10" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+            <!-- EOF 화살표 -->
+            <line x1="444" y1="62" x2="774" y2="62" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+            <text x="610" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">전체 EOF 이동 방향 (음극 - 방향) →</text>
+
+            <!-- 친수성 중성물질 a (미셀 밖, 빠름) -->
+            <circle cx="718" cy="116" r="14" fill="#059669"/>
+            <text x="718" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">a</text>
+            <text x="718" y="145" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">덜 소수성 a</text>
+            <text x="718" y="158" text-anchor="middle" font-size="8.5" fill="#047857">(먼저 용출)</text>
+
+            <!-- SDS 음전하 미셀 + 소수성 중성물질 b (미셀 안, 느림) -->
+            <circle cx="540" cy="118" r="34" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 3"/>
+            <circle cx="540" cy="118" r="13" fill="#e11d48"/>
+            <text x="540" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">b</text>
+            <text x="540" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#312e81">SDS 미셀 (-)</text>
+            <line x1="504" y1="118" x2="444" y2="118" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+            <text x="474" y="112" text-anchor="middle" font-size="8.5" font-weight="800" fill="#312e81">양극(+) 끌림</text>
+            <text x="540" y="168" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">강한 소수성 b (미셀 분배 → 늦게 용출)</text>
+
+            <!-- 하단 요약 -->
+            <rect x="422" y="200" width="376" height="46" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+            <text x="610" y="218" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">SDS (CMC 이상 첨가) → 음전하 미셀 형성 = 가짜 고정상 (유사고정상)</text>
+            <text x="610" y="235" text-anchor="middle" font-size="9.2" fill="#4338ca">비이온성(중성) 물질을 소수성 상호작용 차이로 분리!</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 모세관 전기영동의 5가지 분석 모드 ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 4</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">모세관 전기영동의 5가지 분석 모드 비교표</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">분석 모드 (약어)</th>
+                <th class="py-2.5 px-3 font-bold">원리 · 분리 대상 · 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">1) 모세관 구역 전기영동법<br>(CZE, Capillary Zone Electrophoresis)</td>
+                <td class="py-2.5 px-3">CE의 <strong>가장 기본 모드</strong>. 물질의 <strong>전하 대 질량비 (charge-to-mass ratio)</strong> 차이로 이온성 물질을 분리합니다.</td>
+              </tr>
+              <tr class="bg-indigo-50/40">
+                <td class="py-2.5 px-3 font-bold text-indigo-950">2) 미셀 동전기 크로마토그래피<br>(MEKC, Micellar Electrokinetic Chromatography)</td>
+                <td class="py-2.5 px-3">전기영동과 크로마토그래피의 분리 원리 결합. 전해질에 <strong>임계미셀농도 (CMC) 이상</strong>의 음이온성 계면활성제 (<strong>SDS</strong>, sodium dodecyl sulfate)를 첨가하여 미셀과 용질 간의 <strong>소수성 상호작용 차이</strong>에 의한 이동속도 차이를 이용 &rarr; <strong>비이온성 (중성) 물질 분리 가능</strong>. 음전하를 띤 미셀은 양극(+) 쪽으로 끌려 느린 속도로 음극 쪽으로 이동하며 <strong>가짜 고정상 (유사고정상, 움직이는 고정상)</strong> 역할을 수행합니다.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">3) 모세관 겔 전기영동법<br>(CGE, Capillary Gel Electrophoresis)</td>
+                <td class="py-2.5 px-3">모세관에 <strong>겔 (gel)</strong>을 채워 <strong>고분자 물질을 크기에 따라</strong> 분리합니다.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">4) 모세관 등전 집중법<br>(CIEF, Capillary Isoelectric Focusing)</td>
+                <td class="py-2.5 px-3"><strong>등전점 (pI)</strong>의 차이를 이용하여 <strong>단백질</strong>을 분리하는 방법입니다.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">5) 모세관 등속 전기영동법<br>(CITP, Capillary Isotachophoresis)</td>
+                <td class="py-2.5 px-3">서로 다른 두 가지 완충액(<strong>선도 전해질</strong>과 <strong>종료 전해질</strong>)을 사용하여 특정 전기장에서 이온성 시료의 이동성 차이에 의하여 분리하는 방법입니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 5: 시료주입방법 · 검출법 · 약어 정리 ==================== -->
+      <article id="sec-5" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 5</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">시료주입방법 (2종) · 검출법 · 주요 약어 정리</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">1) 시료주입방법 (2가지)</h3>
+            <p><strong>① 유체역학주입 (Hydrodynamic injection):</strong> 모세관 양쪽의 <strong>압력을 서로 다르게</strong> 하여(압력 차 또는 수두 높이 차) 시료를 주입합니다.</p>
+            <p><strong>② 계면동전기주입 (Electrokinetic injection):</strong> 모세관 양단에 시료를 분리할 때의 <strong>1/3 ~ 1/5</strong> 정도의 전기장을 걸어 시료가 전하(및 EOF)에 의해 이동하도록 주입합니다.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">2) 검출법 (HPLC와 유사)</h3>
+            <p>• <strong>사용 가능:</strong> <strong>UV/Vis 흡광검출법</strong>, <strong>형광검출법</strong>, <strong>방사선검출법</strong>, <strong>질량분석기 (MS)</strong>, <strong>전기화학검출기</strong>.</p>
+            <p class="text-rose-700 font-semibold">• 사용 불가: GC 전용인 불꽃이온화검출기 (FID) 등은 사용할 수 없습니다.</p>
+          </div>
+        </div>
+
+        <!-- 주요 약어 친절 정리 박스 -->
+        <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-4 space-y-2">
+          <p class="font-extrabold text-indigo-950 text-sm">📖 주요 약어 친절 정리</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs text-slate-700">
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>CE:</strong> 모세관 전기영동</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>EPF:</strong> 전기영동흐름</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>EOF:</strong> 전기삼투흐름</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>CZE:</strong> 모세관 구역 전기영동</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>MEKC:</strong> 미셀 동전기 크로마토그래피</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>CMC:</strong> 임계미셀농도</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>SDS:</strong> 음이온성 계면활성제</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>CGE:</strong> 모세관 겔 전기영동</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>CIEF:</strong> 모세관 등전 집중법</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-2"><strong>CITP:</strong> 모세관 등속 전기영동</div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 11문항 풀기 &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 21장 (11문항 전체) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 6문항 풀기 &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 21장 (6문항 전체) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+        <button onclick="setPenColor('#059669')" id="pen-green"
+          class="w-6 h-6 rounded-full bg-emerald-600 transition" title="초록"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          📌 하단 고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 21장 전체 (21-1 ~ 21-11, 총 11문항 OX 클릭형)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "21-1", type: "OX", question: "모세관 전기영동 분석법에서 용융실리카 표면의 실란올기의 이온화 정도는 전력공급장치의 전압에 의해 조절된다.", options: ["O", "X"], answer: 1, explanation: "용융실리카 표면의 실란올기 이온화 정도는 <strong>전해질 용액의 pH</strong>에 의해 조절되며, 전력공급장치의 전압과 상관없습니다." },
+      { id: "21-2", type: "OX", question: "모세관 전기영동 분석법에서 구형의 이온에 대한 전기영동이동도는 이온의 전하량에 비례한다.", options: ["O", "X"], answer: 0, explanation: "<span class='math-var'>μ</span><sub>e</sub> = <span class='math-var">q</span> / (6π<span class='math-var'>ηr</span>) 식에 따라 구형 이온의 전기영동이동도는 전하량(<span class='math-var'>q</span>)에 비례합니다." },
+      { id: "21-3", type: "OX", question: "이상적인 조건에서 모세관 전기영동법의 이론단 높이(plate height)에는 좌우세로방향확산(longitudinal diffusion)만이 영향을 미치므로 액체크로마토그래피보다 분리능이 좋지 않다.", options: ["O", "X"], answer: 1, explanation: "CE에서는 전하의 불균형이 용액의 접촉면에서만 일어나므로 EOF가 수직흐름(flat flow)의 양상으로 나타납니다. 수직흐름으로 인해 CE에서는 HPLC보다 분리대의 확산이 적어 <strong>훨씬 높은 분리능</strong>을 가지게 됩니다." },
+      { id: "21-4", type: "OX", question: "전해질용액 이송용 펌프는 모세관 전기영동법의 장치 중 하나이다.", options: ["O", "X"], answer: 1, explanation: "CE는 모세관을 분리칼럼으로 하여 양단에 고전압을 걸어 전기삼투흐름(EOF)으로 용액을 이동시키므로 <strong>펌프가 필요 없습니다</strong>." },
+      { id: "21-5", type: "OX", question: "모세관 전기영동법에서 모세관 양쪽의 압력을 서로 다르게 하여 주입하는 방법을 유체역학주입법이라고 한다.", options: ["O", "X"], answer: 0, explanation: "모세관 양쪽의 압력 차를 이용하는 방식이 유체역학주입법이며, 분리 전압의 1/3~1/5 전기장을 거는 방식이 계면동전기주입법입니다." },
+      { id: "21-6", type: "OX", question: "불꽃이온화검출법은 모세관 전기영동법에서 사용 가능한 검출방법 중 하나이다.", options: ["O", "X"], answer: 1, explanation: "CE에 사용 가능한 검출법은 HPLC와 유사하며 UV/Vis, 형광, 방사선, 질량분석, 전기화학검출법 등이 있습니다. 불꽃이온화검출법(FID)은 GC 전용 검출방법입니다." },
+      { id: "21-7", type: "OX", question: "모세관 전기영동 분석법에서 전해질 용액의 pH가 높을수록 전기삼투흐름(EOF)은 감소한다.", options: ["O", "X"], answer: 1, explanation: "전해질 용액의 pH가 높을수록 용융실리카 내벽의 실란올기 이온화가 촉진되어 음전하 밀도와 제타전위가 커지므로 <strong>EOF는 증가</strong>합니다." },
+      { id: "21-8", type: "OX", question: "모세관 전기영동 분석법에서 구형의 이온에 대한 전기영동 이동도는 이온의 반경에 반비례한다.", options: ["O", "X"], answer: 0, explanation: "<span class='math-var'>μ</span><sub>e</sub> = <span class='math-var">q</span> / (6π<span class='math-var'>ηr</span>) 식에 따라 이온의 반경(<span class='math-var'>r</span>)에 반비례합니다." },
+      { id: "21-9", type: "OX", question: "모세관 전기영동 분석법 중 가장 기본적인 분석모드로서 물질의 전하 대 질량비의 차로 분석하는 모세관 전기영동 분석법은 모세관 구역 전기영동법이다.", options: ["O", "X"], answer: 0, explanation: "모세관 구역 전기영동법(CZE)이 CE의 가장 기본 모드입니다." },
+      { id: "21-10", type: "OX", question: "모세관 전기영동 분석법에서 등전점(pI)의 차이를 이용하여 단백질을 분리하는 방법을 모세관 등전 집중법이라고 한다.", options: ["O", "X"], answer: 0, explanation: "모세관 등전 집중법(CIEF)은 등전점(pI) 차이를 이용해 단백질을 분리합니다." },
+      { id: "21-11", type: "OX", question: "모세관 젤 전기영동법은 모세관에 겔을 채워 고분자 물질을 크기에 따라 분리하는 방법이다.", options: ["O", "X"], answer: 0, explanation: "모세관 겔 전기영동법(CGE)은 모세관 내부에 겔을 채워 체 효과로 고분자 물질을 크기에 따라 분리합니다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 21장 전체 (총 6문항, 74회 15번 인라인 SVG 포함)
+    // =========================================================================
+    const svg74_15 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3 overflow-x-auto">
+        <p class="text-[11px] font-bold text-slate-600 mb-1.5">📊 [74회 15번 참고 그림] 비이온성 소수성 의약품 a, b의 피크 분리 도식</p>
+        <svg viewBox="0 0 460 170" class="w-full h-auto max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- 위쪽: 겹친 피크 (a+b) -->
+          <rect x="20" y="8" width="420" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+          <line x1="36" y1="54" x2="424" y2="54" stroke="#334155" stroke-width="1.4"/>
+          <path d="M 164 54 C 176 54, 182 18, 192 18 C 202 18, 208 54, 220 54" fill="rgba(225,29,72,0.14)" stroke="#e11d48" stroke-width="2.2"/>
+          <text x="192" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">a + b (단일 피크 겹침)</text>
+          <text x="380" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">일반 CZE</text>
+
+          <!-- 화살표 -->
+          <line x1="230" y1="70" x2="230" y2="94" stroke="#4f46e5" stroke-width="2.2"/>
+          <polygon points="225,92 235,92 230,100" fill="#4f46e5"/>
+          <text x="242" y="87" font-size="9.5" font-weight="800" fill="#312e81">분석 조건 변화 (?)</text>
+
+          <!-- 아래쪽: 분리된 피크 (a, b) -->
+          <rect x="20" y="104" width="420" height="58" rx="7" fill="#ffffff" stroke="#818cf8"/>
+          <line x1="36" y1="150" x2="424" y2="150" stroke="#334155" stroke-width="1.4"/>
+          <path d="M 172 150 C 180 150, 184 118, 192 118 C 200 118, 204 150, 212 150" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2.2"/>
+          <path d="M 272 150 C 280 150, 284 118, 292 118 C 300 118, 304 150, 312 150" fill="rgba(79,70,229,0.14)" stroke="#4f46e5" stroke-width="2.2"/>
+          <text x="192" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">a</text>
+          <text x="292" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">b</text>
+          <text x="380" y="132" text-anchor="middle" font-size="9" font-weight="800" fill="#4338ca">두 피크 분리!</text>
+        </svg>
+      </div>
+    `;
+
+    const pastQuestions = [
+      {
+        id: "2015 1차 모평 14번",
+        type: "MC",
+        question: "모세관 전기영동에 대한 설명으로 옳은 것은?",
+        options: [
+          "① 동일 pH에서 이온의 이동속도는 전기영동 전해질의 성분에 영향을 받지 않는다.",
+          "② 전기장 강도를 높이면 전기삼투흐름 속도는 작아진다.",
+          "③ 주로 이온화하지 않은 물질 분리에 사용한다.",
+          "④ 전기영동 유체의 흐름은 수직흐름으로 이론단수가 크다.",
+          "⑤ 전기영동 이동도는 pH에 의존하지 않는다."
+        ],
+        answer: 3,
+        explanation: "④ 전하의 불균형이 용액과 모세관 내벽의 접촉면에서만 일어나므로 EOF가 <strong>수직흐름 (flat flow)</strong>의 양상으로 나타나 분리대의 확산이 적고 이론단수(<span class='math-var'>N</span>)가 커서 분리능이 우수합니다.<br>① 전해질 성분(점도·이온강도·유기변형제 등)에 영향을 받습니다. ② <span class='math-var'>v</span><sub>EOF</sub> = (<span class='math-var'>εζ</span>/<span class='math-var'>η</span>)<span class='math-var'>E</span>이므로 전기장 강도(<span class='math-var'>E</span>)를 높이면 EOF 속도는 커집니다. ③ 이온성 및 비이온성 물질 모두 분리에 사용합니다. ⑤ pH는 이온의 전하 상태와 실란올기 이온화에 직접 영향을 줍니다."
+      },
+      {
+        id: "2015 2차 모평 12번",
+        type: "MC",
+        question: "모세관 전기영동 분석법에서 이온성 물질의 이동속도에 관한 설명으로 옳은 것은?",
+        options: [
+          "① 이온성 물질의 반경에 비례",
+          "② 전기삼투흐름(EOF) 속도에 반비례",
+          "③ 이온성 물질의 전하량에 비례",
+          "④ 용액의 점도에 비례",
+          "⑤ 전기장 강도에 반비례"
+        ],
+        answer: 2,
+        explanation: "<span class='math-var'>v</span> = <span class='math-var'>μ</span><sub>e</sub><span class='math-var'>E</span>, <span class='math-var'>μ</span><sub>e</sub> = <span class='math-var">q</span>/(6π<span class='math-var'>ηr</span>)이므로 이온성 물질의 이동속도는 <strong>전하량(<span class='math-var'>q</span>)과 전기장 강도(<span class='math-var'>E</span>)에 비례</strong>하고, 이온 반경(<span class='math-var'>r</span>)과 용액의 점도(<span class='math-var'>η</span>)에 반비례합니다."
+      },
+      {
+        id: "69회 16번",
+        type: "MC",
+        question: "용융실리카로 모세관 전기영동 시 가장 먼저 용출되는 것은?",
+        options: [
+          "① 수화반경이 4Å인 1가 음이온",
+          "② 수화반경이 8Å인 1가 음이온",
+          "③ 수화반경이 4Å인 2가 양이온",
+          "④ 수화반경이 8Å인 2가 양이온",
+          "⑤ 수화반경이 4Å인 1가 양이온"
+        ],
+        answer: 2,
+        explanation: "EOF 방향 기준 최종 용출 순서는 <strong>양이온 &gt; 중성물질 &gt; 음이온</strong>이며, 양이온 중에서는 <span class='math-var'>μ</span><sub>e</sub> = <span class='math-var">q</span>/(6π<span class='math-var'>ηr</span>)에 의해 전하량(<span class='math-var'>q</span>)이 크고 수화반경(<span class='math-var'>r</span>)이 작을수록 빠르므로 <strong>수화반경이 4Å인 2가 양이온</strong>이 가장 먼저 용출됩니다."
+      },
+      {
+        id: "70회 14번",
+        type: "MC",
+        question: "미셀 동전기 크로마토그래피에서 계면활성제 sodium dodecylsulfate (SDS)의 역할은?",
+        options: [
+          "① 중성물질의 양이온화를 촉진한다.",
+          "② 음이온성 물질을 중성물질화 한다.",
+          "③ 양이온성 물질의 이온화를 억제한다.",
+          "④ 중성물질을 소수성의 차이에 따라 분리한다.",
+          "⑤ 음이온성 물질을 양이온성 물질로 변화시킨다."
+        ],
+        answer: 3,
+        explanation: "MEKC는 전해질 용액에 CMC 이상의 음이온성 계면활성제(SDS)를 첨가하여 유사고정상 역할을 하는 미셀을 형성하고, <strong>비이온성(중성) 물질을 미셀과의 소수성 상호작용 차이에 따라 분리</strong>합니다."
+      },
+      {
+        id: "74회 15번",
+        type: "MC",
+        question: `비이온성 소수성 의약품 a와 b가 모세관 전기영동 분석법에 의해 아래 그림과 같이 두 개의 피크로 분리되도록 하는 방법은?${svg74_15}`,
+        options: [
+          "① 모세관 길이를 늘인다.",
+          "② 이동상 용액의 이온세기를 높인다.",
+          "③ 이동상 용액의 pH가 2 이하가 되게 한다.",
+          "④ 전기장 강도를 높여 전기영동속도를 높인다.",
+          "⑤ 이동상 용액에 이온성 계면활성제를 임계미셀농도 이상이 되도록 넣는다."
+        ],
+        answer: 4,
+        explanation: "비이온성(중성) 물질은 일반 CZE에서는 모두 EOF 속도로 같이 이동해 분리되지 않습니다. 이동상 전해질에 SDS 같은 <strong>이온성 계면활성제를 임계미셀농도(CMC) 이상 첨가</strong>하여 MEKC 모드로 전환해야 소수성 차이에 의해 a, b가 두 개의 피크로 분리됩니다."
+      },
+      {
+        id: "76회 14번",
+        type: "MC",
+        question: "여러 개의 비이온성 저분자 물질로 이루어진 혼합물을 임계미셀농도 이상의 음이온계 계면활성제를 넣고 분리분석하고자 할 때, 적합한 모세관 전기영동 분석법은?",
+        options: [
+          "① 모세관겔 전기영동법",
+          "② 모세관구역 전기영동법",
+          "③ 모세관등속 전기영동법",
+          "④ 모세관등전점 전기영동법",
+          "⑤ 미셀동전기크로마토그래피"
+        ],
+        answer: 4,
+        explanation: "⑤ <strong>미셀동전기크로마토그래피 (MEKC):</strong> CMC 이상의 음이온성 계면활성제(SDS)를 첨가해 유사고정상 미셀을 형성하여 비이온성(중성) 물질을 소수성 차이로 분리합니다.<br>① CGE: 모세관에 겔을 채워 고분자 크기 분리 / ② CZE: 전하 대 질량비 차이로 이온성 물질 분리(기본 모드) / ③ CITP: 선도·종료 두 완충액 사용, 이동성 차이 분리 / ④ CIEF: 등전점(pI) 차이로 단백질 분리."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_sep_3_5_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_sep_3_5_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      const unanswered = grandTotal - answered;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">진도 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+          <span class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-md font-bold">미풀이 ${unanswered}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-indigo-600 text-white border border-indigo-700 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "🪟 플로팅";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "📌 하단 고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = {
+        "#1e293b": "pen-black",
+        "#1d4ed8": "pen-blue",
+        "#dc2626": "pen-red",
+        "#059669": "pen-green"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

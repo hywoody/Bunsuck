@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 정성분석 1-3. 침전 (완전판)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > span:last-child {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radical {
+      font-size: 1.2em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 700;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 4px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 깔끔한 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-500 font-medium">정성분석 · 3장 침전 / 6장 난용성염과 침전적정법</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            정성분석 1-3. 침전
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700">
+          📘 1. 술빵 개념 완전정복 (누락 0%)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          ✍️ 2. 개념 확인 OX (12문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          🎯 3. 단원별 기출문제 (15문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-3-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3-1. 침전의 생성·용해 &amp; 용해도곱</a>
+        <a href="#sec-3-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3-2. 분자용해도(S)와 일반식</a>
+        <a href="#sec-3-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3-3. 침전 생성 영향 인자 3가지</a>
+        <a href="#sec-3-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3-4. 침전의 형성 (분별·유도·황화물)</a>
+      </div>
+
+      <!-- ==================== Section 3-1. 침전의 생성과 용해 & 용해도곱(Ksp) ==================== -->
+      <article id="sec-3-1" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3-1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">침전의 생성과 용해 &amp; 용해도곱 (<span class="math-var">K</span><sub>sp</sub>)</h2>
+        </div>
+
+        <!-- 정의 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">1) 용해도곱 (Solubility product, <span class="math-var">K</span><sub>sp</sub>)의 정의</h3>
+          <p class="text-slate-700 leading-relaxed">
+            난용성염의 <strong>포화용액 1 L</strong> 중에 존재하는 양이온과 음이온의 <strong>몰농도의 곱</strong>을 말하며, <strong>온도, 압력, 이온세기</strong>와 연관이 있습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs pt-1">
+            <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">K</span><sub>sp</sub></strong>: 용해도곱 상수 (온도·압력 일정 시 일정값)</span>
+            <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">Q</span></strong>: 임의 상태에서의 이온 몰농도곱 (이온곱)</span>
+            <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">S</span></strong>: 분자용해도 / 몰용해도 (mol/L)</span>
+          </div>
+        </div>
+
+        <!-- 특징 5가지 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">2) 용해도곱 (<span class="math-var">K</span><sub>sp</sub>)의 특징 5가지</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-slate-700">
+              <p><strong>① 일정성:</strong> 온도와 압력이 일정한 경우 각 난용성염은 일정한 <span class="math-var">K</span><sub>sp</sub> 값을 가집니다.</p>
+              <p><strong>② <span class="math-var">Q</span>(이온곱)와 <span class="math-var">K</span><sub>sp</sub> 비교:</strong>
+                <br>• <span class="math-var">Q</span> &lt; <span class="math-var">K</span><sub>sp</sub> &rarr; <strong>불포화 상태</strong> (침전 안 됨)
+                <br>• <span class="math-var">Q</span> = <span class="math-var">K</span><sub>sp</sub> &rarr; <strong>포화 상태</strong> (평형)
+                <br>• <span class="math-var">Q</span> &gt; <span class="math-var">K</span><sub>sp</sub> &rarr; <strong>과포화 상태 &middot; 침전 석출</strong></p>
+              <p><strong>③ 결정형 의존성:</strong> 같은 화학식이라도 <strong>결정형</strong>에 따라 <span class="math-var">K</span><sub>sp</sub> 값이 매우 다를 수 있습니다.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-slate-700">
+              <p><strong>④ 침전시약의 양:</strong> 완전한 침전을 얻기 위해 침전시약은 용해도곱을 <strong>충분히 넘는 과량</strong>을 사용합니다.</p>
+              <p><strong>⑤ 금속 황화물의 <span class="math-var">K</span><sub>sp</sub> 차이:</strong> 양이온 제2족과 제3족 금속 황화물은 <span class="math-var">K</span><sub>sp</sub> 차이가 매우 커서 pH 조절을 통한 분별침전에 이용됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 대표 예시 -->
+        <div class="space-y-2.5 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">3) 2:1 형 난용성염의 용해도곱 예시</h3>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-1.5">
+              <p class="font-bold text-indigo-950">예시 1) B<sub>2</sub>A &rightleftharpoons; 2B<sup>+</sup> + A<sup>2-</sup></p>
+              <p class="math-eq text-slate-900">
+                <span class="math-var">K</span><sub>sp</sub> = [B<sup>+</sup>]<sup>2</sup>[A<sup>2-</sup>] = (2<span class="math-var">S</span>)<sup>2</sup> &times; <span class="math-var">S</span> = 4<span class="math-var">S</span><sup>3</sup>
+              </p>
+              <p class="text-xs sm:text-sm text-indigo-900">
+                &rarr; [B<sup>+</sup>] = 2<span class="math-var">S</span> = 2 &times; &#8731;(<span class="math-var">K</span><sub>sp</sub> / 4)
+              </p>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-1.5">
+              <p class="font-bold text-indigo-950">예시 2) Ag<sub>2</sub>CrO<sub>4</sub> &rightleftharpoons; 2Ag<sup>+</sup> + CrO<sub>4</sub><sup>2-</sup></p>
+              <p class="math-eq text-slate-900">
+                <span class="math-var">K</span><sub>sp</sub> = [Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2-</sup>] = (2<span class="math-var">S</span>)<sup>2</sup> &times; <span class="math-var">S</span> = 4<span class="math-var">S</span><sup>3</sup>
+              </p>
+              <p class="text-xs sm:text-sm text-indigo-900">
+                &rarr; 침전 석출 조건: 4<span class="math-var">S</span><sup>3</sup> &gt; <span class="math-var">K</span><sub>sp</sub>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Diagram 1: Q vs Ksp 상태 구간 & AgI vs AgCl 분별침전 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. 이온곱(<span class="math-var">Q</span>)과 용해도곱(<span class="math-var">K</span><sub>sp</sub>) 상태 구간 및 Ag<sup>+</sup> 용액의 분별침전 순서 (AgI &rarr; AgCl)</p>
+          <svg viewBox="0 0 740 250" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이온곱 Q와 용해도곱 Ksp 구간 및 분별침전 도식">
+            <defs>
+              <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+
+            <!-- 상단 패널: Q vs Ksp -->
+            <rect x="10" y="10" width="720" height="105" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="26" y="32" font-size="12.5" font-weight="800" fill="#1e293b">1) 이온곱 (Q) vs 용해도곱 (Ksp) 상태 판별</text>
+
+            <!-- 3개 상태 박스 -->
+            <rect x="26" y="44" width="215" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="133" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">Q &lt; Ksp (불포화)</text>
+            <text x="133" y="86" text-anchor="middle" font-size="11" fill="#1e40af">침전 생성 안 됨 (더 녹을 수 있음)</text>
+
+            <rect x="262" y="44" width="215" height="56" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="369" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">Q = Ksp (포화 · 평형)</text>
+            <text x="369" y="86" text-anchor="middle" font-size="11" fill="#065f46">용해 속도 = 석출 속도</text>
+
+            <rect x="498" y="44" width="215" height="56" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="605" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">Q &gt; Ksp (과포화)</text>
+            <text x="605" y="86" text-anchor="middle" font-size="11" fill="#9f1239">초과분 침전 석출!</text>
+
+            <line x1="243" y1="72" x2="258" y2="72" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+            <line x1="479" y1="72" x2="494" y2="72" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+            <!-- 하단 패널: 분별침전 순서 -->
+            <rect x="10" y="128" width="720" height="112" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+            <text x="26" y="150" font-size="12.5" font-weight="800" fill="#92400e">2) 분별침전 예시: Cl⁻ 와 I⁻ 공존 용액에 Ag⁺ 적가 시 (Ksp가 작을수록 먼저 침전)</text>
+
+            <!-- 수평 진행선 -->
+            <line x1="40" y1="195" x2="700" y2="195" stroke="#b45309" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+            <text x="700" y="216" text-anchor="end" font-size="11" font-weight="700" fill="#92400e">첨가된 [Ag⁺] 증가 &rarr;</text>
+
+            <!-- 1단계: AgI 침전 -->
+            <circle cx="200" cy="195" r="7" fill="#d97706"/>
+            <rect x="80" y="158" width="240" height="28" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+            <text x="200" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">① AgI 먼저 침전 (Ksp ≈ 8.5×10⁻¹⁷)</text>
+            <text x="200" y="217" text-anchor="middle" font-size="10.5" fill="#78350f">Ksp 매우 작음 → 적은 [Ag⁺]로 즉시 석출</text>
+
+            <!-- 2단계: AgCl 침전 -->
+            <circle cx="510" cy="195" r="7" fill="#4f46e5"/>
+            <rect x="390" y="158" width="240" height="28" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="510" y="176" text-anchor="middle" font-size="11.5" font-weight="800" fill="#312e81">② AgCl 나중 침전 (Ksp ≈ 1.8×10⁻¹⁰)</text>
+            <text x="510" y="217" text-anchor="middle" font-size="10.5" fill="#3730a3">I⁻가 거의 침전된 뒤 더 높은 [Ag⁺]에서 석출</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== Section 3-2. 분자용해도(S)와 일반식 ==================== -->
+      <article id="sec-3-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3-2</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">분자용해도 (<span class="math-var">S</span>)와 일반식</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+          <p>• <strong>정의:</strong> 난용성염의 포화용액 <strong>1 L</strong> 중에 녹아 있는 용질의 <strong>mol 수</strong>로 표시되는 용해도입니다 (단위: <strong>mol/L</strong>).</p>
+          <p>• <strong>유도:</strong> 난용성염 해리 평형 <strong>BA(aq) &rightleftharpoons; B<sup>+</sup> + A<sup>-</sup></strong> 에서 포화용액 중 [BA(aq)]가 일정하므로, <strong><span class="math-var">K</span><sub>sp</sub> = <span class="math-var">K</span>[BA(aq)] = [B<sup>+</sup>][A<sup>-</sup>]</strong>가 성립합니다.</p>
+          <p>• <strong>일반형:</strong> <strong>B<sub><span class="math-var">m</span></sub>A<sub><span class="math-var">n</span></sub> &rightleftharpoons; <span class="math-var">m</span>B<sup><span class="math-var">n</span>+</sup> + <span class="math-var">n</span>A<sup><span class="math-var">m</span>-</sup></strong> &nbsp;&rarr;&nbsp; <strong><span class="math-var">K</span><sub>sp</sub> = [B<sup><span class="math-var">n</span>+</sup>]<sup><span class="math-var">m</span></sup> [A<sup><span class="math-var">m</span>-</sup>]<sup><span class="math-var">n</span></sup></strong></p>
+        </div>
+
+        <!-- 4가지 공식 정리표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">유형 구분</th>
+                <th class="py-2.5 px-3 font-bold">핵심 공식</th>
+                <th class="py-2.5 px-3 font-bold w-1/3">변수 · 단위 · 예시</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="py-3 px-3 font-bold text-slate-900">① 질량으로부터 계산</td>
+                <td class="py-3 px-3 math-eq text-indigo-950">
+                  <span class="math-var">S</span> =
+                  <span class="frac">
+                    <span>포화용액 1 L 중 용질의 g 수</span>
+                    <span>난용성염의 분자량 (g/mol)</span>
+                  </span>
+                </td>
+                <td class="py-3 px-3 text-slate-600">
+                  <span class="math-var">S</span>: 분자용해도 (mol/L)
+                </td>
+              </tr>
+              <tr class="bg-indigo-50/30">
+                <td class="py-3 px-3 font-bold text-indigo-950">② 일반식 (B<sub><span class="math-var">m</span></sub>A<sub><span class="math-var">n</span></sub>)</td>
+                <td class="py-3 px-3 math-eq text-indigo-950">
+                  <span class="math-var">S</span> =
+                  ( <span class="frac"><span><span class="math-var">K</span><sub>sp</sub></span><span><span class="math-var">m</span><sup><span class="math-var">m</span></sup> &times; <span class="math-var">n</span><sup><span class="math-var">n</span></sup></span></span> )<sup>1 / (<span class="math-var">m</span> + <span class="math-var">n</span>)</sup>
+                </td>
+                <td class="py-3 px-3 text-slate-600">
+                  <span class="math-var">m, n</span>: 해리되는 양이온·음이온 계수
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-slate-900">③ 1 : 1 난용성염<br><span class="text-xs font-normal text-slate-500">(해리이온 2개, 전리도 큰 경우)</span></td>
+                <td class="py-3 px-3 math-eq text-indigo-950">
+                  <span class="math-var">K</span><sub>sp</sub> = <span class="math-var">S</span><sup>2</sup> &nbsp;&rarr;&nbsp;
+                  <span class="math-var">S</span> = <span class="sqrt-wrap"><span class="sqrt-radical">&radic;</span><span class="sqrt-body"><span class="math-var">K</span><sub>sp</sub></span></span>
+                </td>
+                <td class="py-3 px-3 text-slate-600">
+                  예: CuS, PbSO<sub>4</sub>, CaCO<sub>3</sub>, AgCl
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-bold text-slate-900">④ 1 : 2 또는 2 : 1 난용성염<br><span class="text-xs font-normal text-slate-500">(해리이온 3개)</span></td>
+                <td class="py-3 px-3 math-eq text-indigo-950">
+                  <span class="math-var">K</span><sub>sp</sub> = 4<span class="math-var">S</span><sup>3</sup> &nbsp;&rarr;&nbsp;
+                  <span class="math-var">S</span> = &#8731;( <span class="frac"><span><span class="math-var">K</span><sub>sp</sub></span><span>4</span></span> )
+                </td>
+                <td class="py-3 px-3 text-slate-600">
+                  예: Ag<sub>2</sub>CrO<sub>4</sub>, Mg(OH)<sub>2</sub>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ==================== Section 3-3. 침전 생성에 영향을 미치는 인자 (3가지) ==================== -->
+      <article id="sec-3-3" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3-3</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">침전 생성에 영향을 미치는 인자 (3가지)</h2>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <!-- (1) 용해도곱 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-indigo-950 text-base">(1) 용해도곱 (<span class="math-var">K</span><sub>sp</sub>)</h3>
+            <p class="text-slate-700 leading-relaxed">
+              이온농도곱(<span class="math-var">Q</span>) &gt; <span class="math-var">K</span><sub>sp</sub> 일 때 초과분이 침전됩니다. <span class="math-var">K</span><sub>sp</sub>가 작으면 적은 시약으로도 쉽게 침전되지만, <span class="math-var">K</span><sub>sp</sub>가 크면 다량의 시약이 필요합니다. 이때 <strong>알코올</strong> 등을 가해 용해도를 감소시키면 쉽게 침전시킬 수 있습니다.
+            </p>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs sm:text-sm text-slate-800">
+              <strong>예시:</strong> Pb<sup>2+</sup> + SO<sub>4</sub><sup>2-</sup> 혼합액에 <strong>알코올</strong>을 첨가하면 PbSO<sub>4</sub>의 용해도가 감소하여 침전이 쉽게 생성됩니다.
+            </div>
+          </div>
+
+          <!-- (2) 공통이온의 영향 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-indigo-950 text-base">(2) 공통이온의 영향</h3>
+            <p class="text-slate-700 leading-relaxed">
+              침전을 형성하는 이온과 같은 이온이 용액에 이미 녹아 있으면, <strong>공통이온 효과(르샤틀리에 법칙)</strong>로 평형이 왼쪽(고체 침전 방향)으로 이동하여 <strong>난용성염의 용해도가 감소</strong>합니다.
+            </p>
+            <div class="grid md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-1">
+                <p class="font-bold text-slate-900">예시 1) Ag<sub>2</sub>CrO<sub>4</sub> &rightleftharpoons; 2Ag<sup>+</sup> + CrO<sub>4</sub><sup>2-</sup></p>
+                <p class="text-slate-700">AgNO<sub>3</sub>를 첨가하면 [Ag<sup>+</sup>]가 증가하여 평형이 왼쪽으로 이동 &rarr; Ag<sub>2</sub>CrO<sub>4</sub>의 용해도 감소.</p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-1">
+                <p class="font-bold text-slate-900">예시 2) Fe<sup>2+</sup> 용액의 H<sub>2</sub>S 침전</p>
+                <p class="text-slate-700">HAc 산성에서 H<sub>2</sub>S를 포화시켰을 때 FeS가 침전되지 않으면 <strong>NaAc를 첨가</strong> 후 포화시킵니다. NaAc가 공통이온 효과로 HAc 해리를 억제 &rarr; [H<sup>+</sup>] 감소 &rarr; [S<sup>2-</sup>] 증가 &rarr; <strong>FeS 침전 생성!</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- (3) pH의 영향 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-indigo-950 text-base">(3) pH의 영향</h3>
+            <p class="text-slate-700 leading-relaxed">
+              H<sup>+</sup>나 OH<sup>-</sup>가 침전 성분의 공통이온이 될 때 용해도가 변화합니다.
+            </p>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs sm:text-sm text-slate-800">
+              <strong>예시:</strong> Mg(OH)<sub>2</sub> &rightleftharpoons; Mg<sup>2+</sup> + 2OH<sup>-</sup> 에서 pH를 높여 [OH<sup>-</sup>]를 증가시키면 공통이온 효과로 평형이 왼쪽으로 이동하여 Mg(OH)<sub>2</sub>의 용해도가 감소합니다.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== Section 3-4. 침전의 형성 ==================== -->
+      <article id="sec-3-4" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3-4</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">침전의 형성 — 분별침전, 유도침전, 금속황화물 침전</h2>
+        </div>
+
+        <!-- (1) 분별침전 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-sm">
+          <h3 class="font-extrabold text-indigo-950 text-base">(1) 분별침전 (Fractional precipitation)</h3>
+          <p class="text-slate-700 leading-relaxed">
+            두 종류 이상의 이온이 공존할 때 각 침전의 <strong>용해도곱(<span class="math-var">K</span><sub>sp</sub>) 차이</strong>를 이용해 분리 침전시키는 방법입니다. <strong><span class="math-var">K</span><sub>sp</sub> 값이 작을수록 먼저 침전</strong>합니다.<br>
+            • <strong>예시:</strong> Ag<sup>+</sup> 용액에 Cl<sup>-</sup>와 I<sup>-</sup>가 공존할 때 <span class="math-var">K</span><sub>sp</sub>가 더 작은 <strong>AgI</strong>가 AgCl보다 먼저 침전합니다.
+          </p>
+        </div>
+
+        <!-- (2) 유도침전 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+          <h3 class="font-extrabold text-indigo-950 text-base">(2) 유도침전 (유발침전, Induced precipitation)</h3>
+          <p class="text-slate-700">침전 요건이 갖춰지지 않은 물질이 다른 물질이 침전할 때 함께 침전되는 현상입니다.</p>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <p class="font-bold text-slate-900">• 공침 (Coprecipitation)</p>
+              <p class="text-slate-700 mt-1">다른 침전이 <strong>형성될 때 같이 묻혀서</strong> 침전되는 현상</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3">
+              <p class="font-bold text-slate-900">• 후침 (Postprecipitation)</p>
+              <p class="text-slate-700 mt-1">다른 침전이 <strong>모두 생성된 후 그 표면에 뒤따라</strong> 침전되는 현상</p>
+            </div>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 space-y-1">
+            <p class="font-bold">● 유도침전 최소화 방법 4가지</p>
+            <p>① 용액 및 침전시약을 묽게 하고, 시약을 천천히 조금씩 가하며 잘 저어줍니다.</p>
+            <p>② 생성된 침전을 오래 방치하지 말고 <strong>바로 여과</strong>합니다 (후침 방지).</p>
+            <p>③ 여과한 침전을 다시 용매에 녹여 <strong>재침전</strong>합니다.</p>
+            <p>④ 침전을 모액 중에서 약간 <strong>가온(숙성)</strong>합니다.</p>
+          </div>
+        </div>
+
+        <!-- (3) 금속황화물 침전 & 대한약전 중금속 시험법 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+          <h3 class="font-extrabold text-indigo-950 text-base">(3) 금속황화물 침전 &amp; 대한약전 중금속 시험법</h3>
+          <p class="text-slate-700 leading-relaxed">
+            금속 황화물은 <span class="math-var">K</span><sub>sp</sub> 범위가 매우 넓고 <strong>pH 변화로 [S<sup>2-</sup>] 농도를 조절</strong>할 수 있어 금속이온의 침전 분리에 매우 유용합니다(주로 H<sub>2</sub>S 수용액 사용).
+          </p>
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-center math-eq text-indigo-950 text-base">
+            [S<sup>2-</sup>] &approx;
+            <span class="frac">
+              <span>1.0 &times; 10<sup>-23</sup></span>
+              <span>[H<sup>+</sup>]<sup>2</sup></span>
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>[S<sup>2-</sup>]</strong>: 황화이온 몰농도 (mol/L)</span>
+            <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>[H<sup>+</sup>]</strong>: 수소이온 몰농도 (mol/L, pH로 조절)</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+            <strong>📌 대한약전 중금속 시험법:</strong><br>
+            금속 이온을 황화물로 침전시켜 <strong>납(Pb) 표준액</strong>과 색조·탁도를 비교합니다. <strong>Na<sub>2</sub>S(황화나트륨)</strong>에 의해 침전하는 금속성 혼재물 시험으로 <strong>중금속 총량의 한도</strong>를 결정하며, 색깔이 있는 유기화합물은 <strong>회화</strong> 등으로 제거합니다.
+          </div>
+        </div>
+
+        <!-- SVG Diagram 2: pH 변화에 따른 [S²⁻] 농도 및 제2족/3족 분별침전 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. 용액의 pH([H<sup>+</sup>]) 조절에 따른 [S<sup>2-</sup>] 농도 변화 및 제2족 &middot; 제3족 금속황화물 분별침전 원리</p>
+          <svg viewBox="0 0 700 260" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pH에 따른 황화이온 농도와 제2족 제3족 분별침전 도식">
+            <!-- 배경 -->
+            <rect x="65" y="22" width="590" height="185" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+            <!-- 산성 영역 (제2족 침전) -->
+            <rect x="65" y="22" width="230" height="185" fill="#fff1f2" opacity="0.65"/>
+            <text x="180" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">산성 영역 (낮은 pH · 높은 [H⁺])</text>
+            <text x="180" y="62" text-anchor="middle" font-size="10.5" fill="#9f1239">[S²⁻] 극미량 → Ksp가 매우 작은</text>
+            <text x="180" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">양이온 제2족 황화물만 침전</text>
+            <text x="180" y="94" text-anchor="middle" font-size="10" fill="#881337">(예: CuS, PbS, HgS, CdS 등)</text>
+
+            <!-- 중성·염기성 영역 (제3족 침전) -->
+            <rect x="295" y="22" width="360" height="185" fill="#ecfdf5" opacity="0.6"/>
+            <text x="475" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">중성 · 염기성 영역 (높은 pH · 낮은 [H⁺])</text>
+            <text x="475" y="62" text-anchor="middle" font-size="10.5" fill="#065f46">[S²⁻] 급격히 증가 → Ksp가 비교적 큰</text>
+            <text x="475" y="77" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">양이온 제3족 황화물 침전</text>
+            <text x="475" y="94" text-anchor="middle" font-size="10" fill="#064e3b">(예: FeS, ZnS, MnS, NiS, CoS 등)</text>
+
+            <!-- 경계선 -->
+            <line x1="295" y1="22" x2="295" y2="207" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+            <!-- log[S²⁻] 상승 직선 (pH 1 증가 시 [S²⁻] 100배 증가) -->
+            <line x1="85" y1="192" x2="625" y2="55" stroke="#4f46e5" stroke-width="3.2"/>
+            <circle cx="180" cy="168" r="5" fill="#e11d48"/>
+            <circle cx="475" cy="93" r="5" fill="#059669"/>
+            <text x="360" y="148" font-size="11.5" font-weight="800" fill="#312e81">pH 1 증가 &rarr; [S²⁻] 100배(10²) 증가</text>
+
+            <!-- 좌표축 -->
+            <line x1="65" y1="207" x2="660" y2="207" stroke="#334155" stroke-width="2"/>
+            <line x1="65" y1="18" x2="65" y2="207" stroke="#334155" stroke-width="2"/>
+
+            <!-- 축 라벨 -->
+            <text x="24" y="115" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b" transform="rotate(-90 24 115)">log [S²⁻] 농도</text>
+            <text x="110" y="226" text-anchor="middle" font-size="11" fill="#475569">pH 1 (강산)</text>
+            <text x="295" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">pH 조절 경계</text>
+            <text x="580" y="226" text-anchor="middle" font-size="11" fill="#475569">pH 9~10 (염기)</text>
+            <text x="360" y="248" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">용액의 pH 증가 &rarr;</text>
+          </svg>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 개념 확인 OX 12문항 풀기 &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 개념 확인 OX (12문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <!-- 솔직한 안내 배너 -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 leading-relaxed">
+        <strong>※ 안내:</strong> 업로드하신 「핵심의약품분석학 6판 연습문제」 파일은 1~2장 및 9~21장만 수록되어 있어 3장(침전) 연습문제가 포함되어 있지 않습니다. 이에 술빵 원문의 모든 세부 항목을 빠짐없이 점검할 수 있도록 <strong>12개의 개념 확인 OX 문항</strong>을 구성했습니다.
+      </div>
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 15문항 풀기 &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 전체 (15문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 개념 확인 OX (12문항)
+    // =========================================================================
+    const practiceQuestions = [
+      {
+        id: "개념 OX 1",
+        type: "OX",
+        question: "용해도곱(<span class='math-var'>K</span><sub>sp</sub>)은 온도 &middot; 압력 &middot; 이온세기와 관련 있으며 결정형에 따라 달라질 수 있다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "용해도곱은 온도, 압력, 이온세기와 연관이 있으며 같은 화학식이라도 결정형에 따라 매우 다를 수 있습니다."
+      },
+      {
+        id: "개념 OX 2",
+        type: "OX",
+        question: "이온농도의 곱(<span class='math-var'>Q</span>)이 용해도곱(<span class='math-var'>K</span><sub>sp</sub>)보다 작을 때 과포화 상태가 되어 침전이 석출된다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "<span class='math-var'>Q</span> &lt; <span class='math-var'>K</span><sub>sp</sub>는 <strong>불포화 상태</strong>로 침전이 생기지 않으며, <span class='math-var'>Q</span> &gt; <span class='math-var'>K</span><sub>sp</sub>일 때 과포화 상태가 되어 초과분이 침전 석출됩니다."
+      },
+      {
+        id: "개념 OX 3",
+        type: "OX",
+        question: "Ag<sub>2</sub>CrO<sub>4</sub>의 분자용해도가 <span class='math-var'>S</span>일 때 용해도곱 <span class='math-var'>K</span><sub>sp</sub>는 2<span class='math-var'>S</span><sup>3</sup>이다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "Ag<sub>2</sub>CrO<sub>4</sub> &rightleftharpoons; 2Ag<sup>+</sup> + CrO<sub>4</sub><sup>2-</sup> 이므로 <span class='math-var'>K</span><sub>sp</sub> = [Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2-</sup>] = (2<span class='math-var'>S</span>)<sup>2</sup> &times; <span class='math-var'>S</span> = <strong>4<span class='math-var'>S</span><sup>3</sup></strong>입니다."
+      },
+      {
+        id: "개념 OX 4",
+        type: "OX",
+        question: "Pb<sup>2+</sup>와 SO<sub>4</sub><sup>2-</sup>의 혼합액에 알코올을 가하면 PbSO<sub>4</sub>의 용해도가 증가하여 침전이 억제된다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "알코올을 첨가하면 유전율이 낮아져 이온성 난용성염인 PbSO<sub>4</sub>의 <strong>용해도가 감소</strong>하므로 침전이 쉽게 생성됩니다."
+      },
+      {
+        id: "개념 OX 5",
+        type: "OX",
+        question: "Mg(OH)<sub>2</sub> 침전 평형에서 용액의 pH를 높여 [OH<sup>-</sup>]를 증가시키면 공통이온 효과로 Mg(OH)<sub>2</sub>의 용해도가 감소한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "Mg(OH)<sub>2</sub> &rightleftharpoons; Mg<sup>2+</sup> + 2OH<sup>-</sup> 에서 [OH<sup>-</sup>]가 증가하면 공통이온 효과(르샤틀리에 법칙)로 평형이 왼쪽으로 이동해 용해도가 감소합니다."
+      },
+      {
+        id: "개념 OX 6",
+        type: "OX",
+        question: "Fe<sup>2+</sup> 용액에 HAc 산성 하에서 H<sub>2</sub>S를 포화시켰으나 침전이 안 될 때, NaAc를 가하면 [H<sup>+</sup>]가 감소하고 [S<sup>2-</sup>]가 증가하여 침전이 생성된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "NaAc가 공통이온(Ac<sup>-</sup>) 효과로 HAc의 해리를 억제하여 [H<sup>+</sup>]가 감소하고, 이에 따라 [S<sup>2-</sup>]가 증가하여 FeS 침전이 생성됩니다."
+      },
+      {
+        id: "개념 OX 7",
+        type: "OX",
+        question: "Ag<sup>+</sup> 용액에 Cl<sup>-</sup>와 I<sup>-</sup>가 공존할 때 용해도곱이 더 큰 침전이 먼저 석출된다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "분별침전에서는 용해도곱(<span class='math-var'>K</span><sub>sp</sub>) 값이 <strong>더 작은</strong> 침전(AgI)이 먼저 석출됩니다."
+      },
+      {
+        id: "개념 OX 8",
+        type: "OX",
+        question: "침전 요건이 갖춰지지 않은 물질이 다른 침전이 모두 생성된 후에 뒤따라 침전되는 현상을 공침이라 한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "다른 침전이 모두 생성된 후 표면에 뒤따라 침전되는 현상은 <strong>후침(postprecipitation)</strong>입니다. 공침(coprecipitation)은 침전 형성 시 같이 묻혀 침전되는 현상입니다."
+      },
+      {
+        id: "개념 OX 9",
+        type: "OX",
+        question: "유도침전을 최소화하려면 생성된 침전을 오래 방치하여 충분히 굳힌 뒤 여과하는 것이 좋다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "생성된 침전을 오래 방치하면 후침이 증가하므로, <strong>오래 방치하지 말고 바로 여과</strong>해야 합니다."
+      },
+      {
+        id: "개념 OX 10",
+        type: "OX",
+        question: "유도침전을 줄이기 위해 용액과 시약을 묽게 하여 천천히 가하거나, 재침전 또는 모액 중 가온을 활용할 수 있다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "유도침전 최소화 4대 방법: ① 묽은 용액·시약 천천히 가하며 교반, ② 바로 여과, ③ 재침전, ④ 모액 중 약간 가온(숙성)."
+      },
+      {
+        id: "개념 OX 11",
+        type: "OX",
+        question: "금속황화물 침전에서 용액의 pH를 조절([H<sup>+</sup>] 조절)하면 [S<sup>2-</sup>] 농도가 변하므로 금속황화물의 분별침전이 가능하다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "[S<sup>2-</sup>] &approx; (1.0 &times; 10<sup>-23</sup>) / [H<sup>+</sup>]<sup>2</sup> 이므로 pH 조절로 [S<sup>2-</sup>]를 정밀 제어해 제2족과 제3족 금속황화물을 분별침전할 수 있습니다."
+      },
+      {
+        id: "개념 OX 12",
+        type: "OX",
+        question: "대한약전 중금속 시험법은 Na<sub>2</sub>S에 의해 침전하는 금속성 혼재물을 납(Pb) 표준액과 비교하며, 색깔 있는 유기화합물은 회화 등으로 제거한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "대한약전 중금속 시험법은 Na<sub>2</sub>S 시액으로 중금속을 황화물 침전(현탁)시켜 납 표준액과 비교하여 중금속 총량 한도를 판정하며, 유색 유기물은 회화 등으로 제거합니다."
+      }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 전체 (6장 난용성염과 침전적정법, 15문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2014 모평 2번",
+        type: "MC",
+        question: "Mg(OH)<sub>2</sub>의 몰용해도는 1 &times; 10<sup>-4</sup> mol/L이다. 용해도곱(<span class='math-var'>K</span><sub>sp</sub>)은?",
+        options: [
+          "① 1 &times; 10<sup>-8</sup>",
+          "② 4 &times; 10<sup>-8</sup>",
+          "③ 1 &times; 10<sup>-4</sup>",
+          "④ 1 &times; 10<sup>-12</sup>",
+          "⑤ 4 &times; 10<sup>-12</sup>"
+        ],
+        answer: 4,
+        explanation: "Mg(OH)<sub>2</sub> &rightleftharpoons; Mg<sup>2+</sup> + 2OH<sup>-</sup> (1:2형 염)이므로 <span class='math-var'>K</span><sub>sp</sub> = 4<span class='math-var'>S</span><sup>3</sup> = 4 &times; (1 &times; 10<sup>-4</sup>)<sup>3</sup> = <strong>4 &times; 10<sup>-12</sup></strong>입니다."
+      },
+      {
+        id: "2014 모평 6번",
+        type: "MC",
+        question: "Fluorescein을 지시약으로 하여 AgNO<sub>3</sub> 표준액으로 정량 가능한 것은?",
+        options: ["① H<sub>3</sub>PO<sub>4</sub>", "② H<sub>2</sub>O<sub>2</sub>", "③ HgO", "④ NaI", "⑤ ZnO"],
+        answer: 3,
+        explanation: "Fajans법은 흡착지시약 Fluorescein(중성, 황녹색 &rarr; 홍색)을 사용하여 AgNO<sub>3</sub> 표준액으로 할로겐화물(Cl<sup>-</sup>, Br<sup>-</sup>, I<sup>-</sup>) 및 CN<sup>-</sup>, SCN<sup>-</sup>을 정량하는 방법입니다. 따라서 <strong>NaI</strong>가 적합합니다."
+      },
+      {
+        id: "2015 2차 모평 2번",
+        type: "MC",
+        question: "Ag<sub>2</sub>CrO<sub>4</sub>의 용해도가 <span class='math-var'>S</span> (mol/L)라면 용해도적(<span class='math-var'>K</span><sub>sp</sub>)은?",
+        options: [
+          "① <span class='math-var'>S</span><sup>2</sup>",
+          "② 2<span class='math-var'>S</span><sup>2</sup>",
+          "③ 4<span class='math-var'>S</span><sup>3</sup>",
+          "④ 2<span class='math-var'>S</span>",
+          "⑤ 2<span class='math-var'>S</span><sup>3</sup>"
+        ],
+        answer: 2,
+        explanation: "Ag<sub>2</sub>CrO<sub>4</sub> &rightleftharpoons; 2Ag<sup>+</sup> + CrO<sub>4</sub><sup>2-</sup> 이므로 <span class='math-var'>K</span><sub>sp</sub> = [Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2-</sup>] = (2<span class='math-var'>S</span>)<sup>2</sup> &times; <span class='math-var'>S</span> = <strong>4<span class='math-var'>S</span><sup>3</sup></strong>입니다."
+      },
+      {
+        id: "66회 2번",
+        type: "MC",
+        question: "CuS의 포화용액 중 존재하는 [S<sup>2-</sup>]의 농도는? (단, CuS의 <span class='math-var'>K</span><sub>sp</sub> = 8.1 &times; 10<sup>-45</sup>)",
+        options: [
+          "① 4.5 &times; 10<sup>-24</sup>",
+          "② 6.6 &times; 10<sup>-22</sup>",
+          "③ 6.6 &times; 10<sup>-44</sup>",
+          "④ 9.0 &times; 10<sup>-23</sup>",
+          "⑤ 9.0 &times; 10<sup>-22</sup>"
+        ],
+        answer: 3,
+        explanation: "CuS는 1:1 난용성염이므로 [Cu<sup>2+</sup>] = [S<sup>2-</sup>] = <span class='math-var'>S</span> = &radic;<span class='math-var'>K</span><sub>sp</sub> = &radic;(8.1 &times; 10<sup>-45</sup>) = &radic;(81 &times; 10<sup>-46</sup>) = <strong>9.0 &times; 10<sup>-23</sup> mol/L</strong>입니다."
+      },
+      {
+        id: "66회 5번",
+        type: "MC",
+        question: "AgNO<sub>3</sub>를 질산 산성 하에서 0.1 mol/L NH<sub>4</sub>SCN으로 적정할 때 알맞은 지시약은?",
+        options: ["① Fe<sup>3+</sup>", "② fluorescein", "③ K<sub>2</sub>CrO<sub>4</sub>", "④ KI", "⑤ 페놀프탈레인"],
+        answer: 0,
+        explanation: "Volhard법은 질산 산성 조건에서 NH<sub>4</sub>SCN 표준액으로 Ag<sup>+</sup>를 적정하며, 황산철(III)암모늄(NH<sub>4</sub>Fe(SO<sub>4</sub>)<sub>2</sub>)의 <strong>Fe<sup>3+</sup></strong>을 지시약으로 사용합니다(종말점에서 적갈색 Fe(SCN)<sup>2+</sup> 착이온 생성)."
+      },
+      {
+        id: "67회 1번",
+        type: "MC",
+        question: "Ag<sub>2</sub>CrO<sub>4</sub>의 용해도곱을 <span class='math-var'>K</span><sub>sp</sub>, Ag<sub>2</sub>CrO<sub>4</sub>의 용해도를 <span class='math-var'>s</span>라고 할 때 침전하기 위한 조건은?",
+        options: [
+          "① <span class='math-var'>s</span><sup>2</sup> &gt; <span class='math-var'>K</span><sub>sp</sub>",
+          "② 2<span class='math-var'>s</span><sup>2</sup> &gt; <span class='math-var'>K</span><sub>sp</sub>",
+          "③ 2<span class='math-var'>s</span><sup>3</sup> &gt; <span class='math-var'>K</span><sub>sp</sub>",
+          "④ 4<span class='math-var'>s</span><sup>2</sup> &gt; <span class='math-var'>K</span><sub>sp</sub>",
+          "⑤ 4<span class='math-var'>s</span><sup>3</sup> &gt; <span class='math-var'>K</span><sub>sp</sub>"
+        ],
+        answer: 4,
+        explanation: "Ag<sub>2</sub>CrO<sub>4</sub>의 이온곱 <span class='math-var'>Q</span> = (2<span class='math-var'>s</span>)<sup>2</sup> &times; <span class='math-var'>s</span> = 4<span class='math-var'>s</span><sup>3</sup> 이므로, <strong>4<span class='math-var'>s</span><sup>3</sup> &gt; <span class='math-var'>K</span><sub>sp</sub></strong>일 때 침전이 석출됩니다."
+      },
+      {
+        id: "67회 4번",
+        type: "MC",
+        question: "0.1 mol/L AgNO<sub>3</sub>를 표정할 때 1차 표준물질로 적합한 것은?",
+        options: ["① NaCl", "② NH<sub>4</sub>Fe(SO<sub>4</sub>)<sub>2</sub>", "③ K<sub>2</sub>CrO<sub>4</sub>", "④ KHCO<sub>3</sub>", "⑤ Fe(OH)<sub>2</sub>"],
+        answer: 0,
+        explanation: "AgNO<sub>3</sub> 표준액의 표정에 사용하는 대표적인 1차 표준물질은 순수하고 건조하기 쉬운 <strong>NaCl(염화나트륨)</strong>입니다."
+      },
+      {
+        id: "68회 3번",
+        type: "MC",
+        question: "분별침전은 다음 중 물질의 어떤 성질의 차이를 이용한 것인가?",
+        options: ["① 전하량 차이", "② 점도 차이", "③ 분자량 차이", "④ 형태 차이", "⑤ 용해도곱 차이"],
+        answer: 4,
+        explanation: "분별침전은 공존하는 이온들이 생성하는 난용성염의 <strong>용해도곱(<span class='math-var'>K</span><sub>sp</sub>) 차이</strong>를 이용하며, <span class='math-var'>K</span><sub>sp</sub>가 작을수록 먼저 침전합니다."
+      },
+      {
+        id: "69회 2번",
+        type: "MC",
+        question: "Pb<sup>2+</sup> 농도가 1.0 &times; 10<sup>-4</sup> mol/L이다. 여기에 H<sub>2</sub>SO<sub>4</sub>을 첨가하여 PbSO<sub>4</sub> 침전물을 만들고 난 후, [SO<sub>4</sub><sup>2-</sup>]를 10<sup>-2</sup> mol/L로 맞췄다. [Pb<sup>2+</sup>]는? (단, PbSO<sub>4</sub>의 <span class='math-var'>K</span><sub>sp</sub> = 1.0 &times; 10<sup>-8</sup>)",
+        options: [
+          "① 1.0 &times; 10<sup>-8</sup>",
+          "② 1.0 &times; 10<sup>-7</sup>",
+          "③ 1.0 &times; 10<sup>-6</sup>",
+          "④ 1.0 &times; 10<sup>-5</sup>",
+          "⑤ 1.0 &times; 10<sup>-4</sup>"
+        ],
+        answer: 2,
+        explanation: "<span class='math-var'>K</span><sub>sp</sub> = [Pb<sup>2+</sup>][SO<sub>4</sub><sup>2-</sup>] = 1.0 &times; 10<sup>-8</sup> 이므로,<br>[Pb<sup>2+</sup>] = (1.0 &times; 10<sup>-8</sup>) &divide; 10<sup>-2</sup> = <strong>1.0 &times; 10<sup>-6</sup> mol/L</strong>입니다."
+      },
+      {
+        id: "69회 6번",
+        type: "MC",
+        question: "Liebig법을 이용하여 0.1 mol/L 농도의 1 L AgNO<sub>3</sub>를 적정할 때 필요한 NaCN의 몰수는?",
+        options: ["① 0.05", "② 0.1", "③ 0.2", "④ 0.4", "⑤ 0.5"],
+        answer: 2,
+        explanation: "Liebig법의 반응식은 Ag<sup>+</sup> + 2CN<sup>-</sup> &rarr; [Ag(CN)<sub>2</sub>]<sup>-</sup> 로 Ag<sup>+</sup>와 CN<sup>-</sup>가 <strong>1 : 2 몰비</strong>로 반응합니다.<br>AgNO<sub>3</sub> 0.1 mol을 적정하려면 NaCN은 0.1 &times; 2 = <strong>0.2 mol</strong>이 필요합니다."
+      },
+      {
+        id: "72회 1번",
+        type: "MC",
+        question: "25℃에서 탄산칼슘(CaCO<sub>3</sub>, 분자량 100.0) 70 mg을 전부 녹이는 데에 필요한 물의 최소량(L)은? (단, CaCO<sub>3</sub>의 <span class='math-var'>K</span><sub>sp</sub> = 4.9 &times; 10<sup>-9</sup>)",
+        options: ["① 0.001", "② 0.01", "③ 0.1", "④ 1", "⑤ 10"],
+        answer: 4,
+        explanation: "CaCO<sub>3</sub> 70 mg = 0.07 g &rarr; 몰수 = 0.07 g &divide; 100.0 g/mol = 7 &times; 10<sup>-4</sup> mol.<br>물 <span class='math-var'>x</span> L에 전부 녹으려면 (7 &times; 10<sup>-4</sup> / <span class='math-var'>x</span>)<sup>2</sup> &le; 4.9 &times; 10<sup>-9</sup> (= 49 &times; 10<sup>-10</sup>) 이어야 합니다.<br>양변에 제곱근을 취하면 7 &times; 10<sup>-4</sup> / <span class='math-var'>x</span> &le; 7 &times; 10<sup>-5</sup> &rarr; <span class='math-var'>x</span> &ge; <strong>10 L</strong>입니다."
+      },
+      {
+        id: "73회 3번",
+        type: "MC",
+        question: "[Mg<sup>2+</sup>]가 1.0 &times; 10<sup>-3</sup> mol/L인 용액에 NH<sub>4</sub>OH를 넣어 [NH<sub>4</sub>OH]가 0.1 mol/L가 되도록 할 때, Mg(OH)<sub>2</sub> 침전 생성을 방지하기 위해 넣는 NH<sub>4</sub>Cl의 필요한 최소농도(mol/L)는? (단, Mg(OH)<sub>2</sub>의 <span class='math-var'>K</span><sub>sp</sub> = 1.0 &times; 10<sup>-13</sup>, NH<sub>4</sub>OH의 <span class='math-var'>K</span><sub>b</sub> = 1.0 &times; 10<sup>-5</sup>)",
+        options: ["① 0.01", "② 0.02", "③ 0.03", "④ 0.1", "⑤ 0.3"],
+        answer: 3,
+        explanation: "1단계: 침전이 생기지 않는 최대 [OH<sup>-</sup>] 계산<br>[Mg<sup>2+</sup>][OH<sup>-</sup>]<sup>2</sup> &le; 1.0 &times; 10<sup>-13</sup> &rarr; [OH<sup>-</sup>]<sup>2</sup> &le; 1.0 &times; 10<sup>-10</sup> &rarr; [OH<sup>-</sup>]<sub>max</sub> = 1.0 &times; 10<sup>-5</sup> mol/L.<br>2단계: NH<sub>4</sub>OH의 염기해리평형식에 대입<br><span class='math-var'>K</span><sub>b</sub> = [NH<sub>4</sub><sup>+</sup>][OH<sup>-</sup>] / [NH<sub>4</sub>OH] &rarr; 1.0 &times; 10<sup>-5</sup> = ([NH<sub>4</sub><sup>+</sup>] &times; 1.0 &times; 10<sup>-5</sup>) / 0.1 &rarr; [NH<sub>4</sub><sup>+</sup>] = <strong>0.1 mol/L</strong>입니다."
+      },
+      {
+        id: "73회 4번",
+        type: "MC",
+        question: "질산은 점안액에 들어 있는 질산은(AgNO<sub>3</sub>) 함량을 폴하르트(Volhard)법으로 분석할 때, 0.1 mol/L NH<sub>4</sub>SCN 100 mL에 대응하는 질산은의 mol 수는?",
+        options: ["① 0.01", "② 0.05", "③ 0.1", "④ 0.5", "⑤ 1.0"],
+        answer: 0,
+        explanation: "Volhard법에서 Ag<sup>+</sup> + SCN<sup>-</sup> &rarr; AgSCN&darr; 로 1 : 1 반응합니다.<br>소비된 NH<sub>4</sub>SCN 몰수 = 0.1 mol/L &times; 0.1 L = <strong>0.01 mol</strong>이므로 대응하는 AgNO<sub>3</sub>도 0.01 mol입니다."
+      },
+      {
+        id: "76회 2번",
+        type: "MC",
+        question: "5 &times; 10<sup>-3</sup> mol/L Pb<sup>2+</sup> 수용액에 K<sub>2</sub>CrO<sub>4</sub>를 가하여 PbCrO<sub>4</sub>를 침전시킨 다음, K<sub>2</sub>CrO<sub>4</sub>를 계속 추가하여 용액 중의 [CrO<sub>4</sub><sup>2-</sup>]를 0.03 mol/L로 하였다. 이 용액의 [Pb<sup>2+</sup>]는? (단, PbCrO<sub>4</sub>의 <span class='math-var'>K</span><sub>sp</sub> = 1.8 &times; 10<sup>-14</sup>, 부피 변화 무시)",
+        options: [
+          "① 6.0 &times; 10<sup>-11</sup>",
+          "② 1.8 &times; 10<sup>-13</sup>",
+          "③ 6.0 &times; 10<sup>-13</sup>",
+          "④ 3.0 &times; 10<sup>-16</sup>",
+          "⑤ 5.4 &times; 10<sup>-16</sup>"
+        ],
+        answer: 2,
+        explanation: "<span class='math-var'>K</span><sub>sp</sub> = [Pb<sup>2+</sup>][CrO<sub>4</sub><sup>2-</sup>] = 1.8 &times; 10<sup>-14</sup> 이므로,<br>[Pb<sup>2+</sup>] = (1.8 &times; 10<sup>-14</sup>) &divide; 0.03 = <strong>6.0 &times; 10<sup>-13</sup> mol/L</strong>입니다."
+      },
+      {
+        id: "76회 5번",
+        type: "MC",
+        question: "행인수에 들어 있는 시안화수소(HCN)를 정량하기 위하여 요오드화칼륨시액 2 mL와 암모니아시액 1 mL를 넣은 후, 0.1 mol/L AgNO<sub>3</sub>로 적정할 때, 종말점 확인에 사용되는 것은?",
+        options: [
+          "① AgI 침전",
+          "② Ag<sub>2</sub>O 침전",
+          "③ AgCN 침전",
+          "④ AgSCN 침전",
+          "⑤ Ag[Ag(CN)<sub>2</sub>] 침전"
+        ],
+        answer: 0,
+        explanation: "Liebig-Denigès법에서는 시료에 KI(요오드화칼륨)와 암모니아시액을 첨가하여 적정합니다. 당량점 직후 과량의 Ag<sup>+</sup>가 I<sup>-</sup>와 반응하여 황백색의 <strong>AgI 침전</strong>이 생성되는 지점을 종말점으로 판정합니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_qual_1_3_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_qual_1_3_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-700">전체 진도 <strong class="text-indigo-700">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">
+            전체 초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답만 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 연습장 (필압 · 드래그 · 리사이즈 · 하단도킹)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = { "#1e293b": "pen-black", "#1d4ed8": "pen-blue", "#dc2626": "pen-red" };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

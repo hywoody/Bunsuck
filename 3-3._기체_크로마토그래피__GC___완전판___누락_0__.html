@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 3-3. 기체 크로마토그래피 (GC) (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML/CSS 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-teal-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 14-3 · 문제집 19장 (40문항) · 기출 (19문항)</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            3-3. 기체 크로마토그래피 (GC)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-emerald-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📖 1. 술빵 개념 완전정복
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✏️ 2. 요약집 연습문제 19장 (40문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 3. 단원별 기출문제 (19문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">1. 개요 (GLC/GSC)</a>
+        <a href="#sec-2" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">2. 기기 구성</a>
+        <a href="#sec-3" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">3. 이동상(운반기체)</a>
+        <a href="#sec-4" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">4. 최적유속·주입기</a>
+        <a href="#sec-5" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">5. 시료주입법 4종</a>
+        <a href="#sec-6" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">6. 칼럼·온도프로그래밍</a>
+        <a href="#sec-7" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">7. 액체 정지상 조건</a>
+        <a href="#sec-8" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">8. 검출기 7종·약전·Kovats</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 개요 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">1. 개요</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">기체 크로마토그래피 (GC, Gas Chromatography) 개요 및 분류</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <p><strong>• 정의:</strong> 이동상으로 <strong>비활성 기체 (운반기체)</strong>를 사용하여 열에 안정한 시료를 운반·분리하는 분석방법입니다. 정지상의 물리적 상태에 따라 <strong>GLC</strong>와 <strong>GSC</strong>로 분류합니다.</p>
+            <p><strong>• GSC (기체-고체 크로마토그래피, Gas-Solid Chromatography):</strong> 고정상이 용질을 <strong>흡착</strong>하는 고체 입자입니다.</p>
+            <p><strong>• GLC (기체-액체 크로마토그래피, Gas-Liquid Chromatography):</strong> <strong>분배</strong> 기전을 이용합니다. 고정상은 미세 고체 지지체 위 혹은 칼럼 내부 벽면에 입혀진 <strong>비휘발성 액체</strong>입니다.</p>
+          </div>
+
+          <div class="bg-teal-50/50 border border-teal-200 rounded-xl p-4 space-y-2.5 text-slate-800">
+            <p><strong>• 원리:</strong> 시료를 기화시켜 칼럼에 주입 &rarr; 이동상인 기체의 흐름으로 용리합니다. 이동상은 시료와 반응하지 않으며 <strong>이동시키는 기능만 수행</strong>합니다. 분리 원리는 각 성분의 <strong>정지상에 대한 친화력</strong>과 <strong>끓는점(비점) 차이</strong>입니다.</p>
+            <p><strong>• 정성분석:</strong> 머무름시간 (<strong><span class="math-var">t</span><sub>R</sub></strong>, retention time [min 또는 sec]) 및 <strong>Kovats 머무름 지수 (<span class="math-var">I</span>)</strong>.</p>
+            <p><strong>• 정량분석:</strong> 피크 <strong>높이</strong> 또는 <strong>면적</strong>.</p>
+            <p><strong>• 특징 및 응용:</strong> 기체 상태 또는 열에 안정한 휘발성 시료의 정성/정량 분석이 가능하며, 의약품, 농약, 생약, 잔류유기용매 등 응용 범위가 넓습니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 기기의 기본적 구성과 기능 + SVG 1 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2. 기기 구성</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">GC 기기의 기본적 구성 순서와 기능</h2>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-xl p-3.5 text-center text-xs sm:text-sm font-extrabold tracking-wide">
+          ① 기체 공급장치 &nbsp;&rarr;&nbsp; ② 유량조절기 &nbsp;&rarr;&nbsp; ③ 시료주입부 &nbsp;&rarr;&nbsp; ④ 오븐 (칼럼) &nbsp;&rarr;&nbsp; ⑤ 검출기 &nbsp;&rarr;&nbsp; ⑥ 자료처리장치
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-700">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-teal-900">① 기체 공급장치 &amp; ② 유량조절기 (Flow Controller)</p>
+            <p class="mt-1">운반기체(He, N<sub>2</sub>, H<sub>2</sub>)를 공급하고 유속을 정밀 제어합니다. <strong>별도의 펌프(왕복피스톤펌프 X) 없이 가스실린더의 고압</strong>을 이용해 이동상을 흘려보냅니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-teal-900">③ 시료주입부 (Injector)</p>
+            <p class="mt-1">액체 또는 기체 시료를 고온에서 신속히 기화시켜 운반기체와 혼합해 칼럼으로 도입합니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-teal-900">④ 오븐 (Oven · 칼럼 장착) &amp; ⑤ 검출기 (Detector)</p>
+            <p class="mt-1">오븐은 칼럼에 필요한 최적 온도를 유지(정확도·정밀도에 영향)하며, <strong>검출기는 오븐 외부에 연결</strong>됩니다.</p>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 1: GC 장치 구성도 및 4종 시료주입법 요약 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-teal-800 mb-2">📐 도식 1. (A) GC 기기 기본 구성도 &nbsp;|&nbsp; (B) 시료 주입 방법 4종 비교 요약</p>
+          <svg viewBox="0 0 820 275" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GC 기기 기본 구성도 및 시료 주입 방법 4종 요약">
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+            </defs>
+
+            <!-- (A) 상단: GC 장치 구성도 -->
+            <rect x="8" y="8" width="804" height="128" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="27" font-size="11.5" font-weight="800" fill="#1e293b">(A) 기체 크로마토그래피 (GC) 장치 구성 — 펌프 없이 가스실린더 고압 이용 · 검출기는 오븐 외부</text>
+
+            <!-- 1. 가스실린더 -->
+            <rect x="24" y="42" width="102" height="78" rx="10" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.8"/>
+            <text x="75" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">가스실린더</text>
+            <text x="75" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">He · N₂ · H₂</text>
+            <text x="75" y="100" text-anchor="middle" font-size="8.5" fill="#0f766e">(고압 공급 · 펌프 X)</text>
+            <line x1="128" y1="81" x2="152" y2="81" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+            <!-- 2. 유량조절기 -->
+            <rect x="156" y="52" width="96" height="58" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+            <text x="204" y="77" text-anchor="middle" font-size="10" font-weight="800" fill="#1e293b">유량조절기</text>
+            <text x="204" y="93" text-anchor="middle" font-size="8.5" fill="#64748b">Flow Controller</text>
+            <line x1="254" y1="81" x2="278" y2="81" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+            <!-- 3. 시료주입부 -->
+            <rect x="282" y="42" width="116" height="78" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="340" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">시료주입부</text>
+            <text x="340" y="84" text-anchor="middle" font-size="8.8" fill="#b45309">고온 기화실</text>
+            <text x="340" y="100" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">(최고비점 + 50℃)</text>
+            <line x1="400" y1="81" x2="424" y2="81" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+            <!-- 4. 칼럼 오븐 -->
+            <rect x="428" y="38" width="142" height="86" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="499" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">칼럼 오븐 (Oven)</text>
+            <ellipse cx="499" cy="86" rx="46" ry="22" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+            <ellipse cx="499" cy="86" rx="38" ry="17" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="499" y="90" text-anchor="middle" font-size="9" font-weight="800" fill="#312e81">모세관/충전 칼럼</text>
+            <line x1="572" y1="81" x2="598" y2="81" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+            <!-- 5. 검출기 (오븐 외부) -->
+            <rect x="602" y="42" width="104" height="78" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.8"/>
+            <text x="654" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">검출기</text>
+            <text x="654" y="84" text-anchor="middle" font-size="8.8" fill="#be123c">FID·TCD·ECD</text>
+            <text x="654" y="100" text-anchor="middle" font-size="8.5" font-weight="800" fill="#be123c">(오븐 외부 연결)</text>
+            <line x1="708" y1="81" x2="726" y2="81" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+            <!-- 6. 자료처리 -->
+            <rect x="730" y="52" width="70" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+            <text x="765" y="77" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">자료처리</text>
+            <text x="765" y="93" text-anchor="middle" font-size="8.5" fill="#475569">크로마토그램</text>
+
+            <!-- (B) 하단: 시료 주입 방법 4종 요약 -->
+            <rect x="8" y="148" width="804" height="119" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="168" font-size="11.5" font-weight="800" fill="#1e293b">(B) GC 시료 주입 방법 4종 요약</text>
+
+            <rect x="20" y="180" width="186" height="76" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+            <text x="113" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">① 분할 주입 (Split)</text>
+            <text x="113" y="214" text-anchor="middle" font-size="9" fill="#334155">0.1~10%만 모세관 칼럼 도입</text>
+            <text x="113" y="229" text-anchor="middle" font-size="9" fill="#475569">(나머지 배기 폐기)</text>
+            <text x="113" y="245" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">→ 고농도 시료 적합</text>
+
+            <rect x="218" y="180" width="186" height="76" rx="9" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4"/>
+            <text x="311" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">② 비분할 주입 (Splitless)</text>
+            <text x="311" y="214" text-anchor="middle" font-size="9" fill="#334155">분할 없이 주입량 그대로 도입</text>
+            <text x="311" y="229" text-anchor="middle" font-size="9" fill="#475569">(저비점 용매 + 고비점 용질)</text>
+            <text x="311" y="245" text-anchor="middle" font-size="9" font-weight="800" fill="#4338ca">→ 미량·정량 분석 적합</text>
+
+            <rect x="416" y="180" width="186" height="76" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+            <text x="509" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">③ 냉각 포집 (Cold Trapping)</text>
+            <text x="509" y="216" text-anchor="middle" font-size="9" fill="#334155">기화된 성분을 냉각제로 식힌</text>
+            <text x="509" y="231" text-anchor="middle" font-size="9" fill="#334155">모세관 칼럼 앞부분에 응축</text>
+            <text x="509" y="246" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">→ 띠 집중·휘발성 포집</text>
+
+            <rect x="614" y="180" width="186" height="76" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+            <text x="707" y="198" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">④ 칼럼 내 주입 (On-Column)</text>
+            <text x="707" y="214" text-anchor="middle" font-size="9" fill="#334155">기화실 없이 바로 칼럼 내 주입</text>
+            <text x="707" y="229" text-anchor="middle" font-size="9" fill="#475569">(고비점 용매 적합)</text>
+            <text x="707" y="245" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">→ 열불안정 용질 적합</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 이동상(운반기체)의 종류와 선택 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3. 이동상 (운반기체)</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">이동상(운반기체, Carrier Gas)의 종류와 구비 조건 5가지</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-3">
+          <p><strong>• 대표 운반기체:</strong> <strong>He (헬륨, 이상적)</strong>, <strong>N<sub>2</sub> (질소, 일반적으로 사용)</strong>, <strong>H<sub>2</sub> (수소)</strong> 등.</p>
+          <div class="space-y-1.5 text-xs sm:text-sm">
+            <p class="font-extrabold text-slate-900">● 운반기체의 구비 조건 5가지</p>
+            <p><strong>① 비활성:</strong> 시료분자나 정지상에 대해 화학적으로 비활성이어야 합니다.</p>
+            <p><strong>② 안전성:</strong> 인체에 무해하며 안정성(폭발 위험 낮음)이 높아야 합니다.</p>
+            <p><strong>③ 검출기 적합성:</strong> 사용할 검출기에 적합해야 합니다 (칼럼·검출기 성능에 영향).</p>
+            <p><strong>④ 낮은 점도:</strong> 시료분자의 확산을 최소화하기 위해 <strong>점도가 낮아야</strong> 합니다.</p>
+            <p><strong>⑤ 고순도:</strong> 순도 <strong>99.999% 이상</strong>이어야 합니다 (불순물은 고정상 성능 저하 유발).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4 & 5: 최적 유속 · 시료 주입기 · 시료 주입 방법 4종 ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4~5. 유속 · 주입기</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">이동상의 최적 유속, 시료 주입기, 유도체화 및 4종 주입법</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">4-1) 이동상의 최적 유속</h3>
+            <p>• GC는 LC보다 <strong>최적 유속 구간이 넓습니다</strong>. van Deemter 곡선에서 <strong>최소 단높이 (<span class="math-var">H</span>)</strong> 또는 <strong>최대 유효이론단수 (<span class="math-var">N</span>)</strong>에 해당하는 유속을 유지합니다.</p>
+            <p>• 칼럼 내경에 따라 범위가 결정되며 (모세관 칼럼은 최적 유속이 칼럼 내경에 비례), 칼럼마다 실험적으로 측정해야 합니다.</p>
+            <div class="bg-white border border-teal-200 rounded-xl p-3 text-center math-eq text-teal-950 text-sm">
+              평균 유속 <span class="math-var">u</span> =
+              <span class="frac"><span class="num"><span class="math-var">L</span></span><span class="den"><span class="math-var">t</span><sub>M</sub></span></span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">u</span>:</strong> 평균 길이 유속 (cm/sec)</span>
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">L</span>:</strong> 칼럼 길이 (cm)</span>
+              <span class="bg-white border border-slate-200 px-2 py-0.5 rounded"><strong><span class="math-var">t</span><sub>M</sub>:</strong> 이동상(보통 메탄) 머무름시간 (sec)</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">4-2) 시료 주입기 및 유도체화</h3>
+            <p>• 띠 넓어짐 방지를 위해 시료량을 최소화하고 <strong>증기로 신속 주입</strong>합니다.</p>
+            <p>• <strong>시료주입구 온도:</strong> 시료 중 가장 휘발성이 작은 성분의 끓는점보다 <strong>50℃ 더 고온</strong>으로 유지합니다. 고체 시료는 일반적으로 용액 상태로 주입합니다.</p>
+            <p>• <strong>전처리 없이 분석 가능 (휘발성):</strong> 저급 탄화수소, 에스테르(ester)류, CH<sub>2</sub>Cl<sub>2</sub> 등.</p>
+            <p>• <strong>유도체화 필요 (비휘발성):</strong> 당류, 아미노산, 스테로이드, 알칼로이드 → <strong>실릴화 · 아실화</strong> 등으로 극성기(-OH, -NH)의 수소결합을 제거하여 <strong>휘발성을 증가</strong>시킵니다.</p>
+          </div>
+        </div>
+
+        <!-- 5. 시료 주입 방법 4종 비교표 -->
+        <div id="sec-5" class="space-y-2 scroll-mt-36">
+          <h3 class="font-extrabold text-slate-900 text-base">5. 시료 주입 방법 4종 비교표</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/4">주입 방법</th>
+                  <th class="py-2.5 px-3 font-bold">원리 및 적용 대상</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-900">① 분할 주입법<br><span class="text-xs font-normal text-slate-500">(Split injection)</span></td>
+                  <td class="py-2 px-3">주입 시료를 분할하여 투입. 모세관 칼럼은 <strong>0.1 ~ 10%만 칼럼 도달</strong>(나머지 폐기). <strong>고농도 시료</strong>에 적합.</td>
+                </tr>
+                <tr class="bg-indigo-50/30">
+                  <td class="py-2 px-3 font-bold text-indigo-950">② 비분할 주입법<br><span class="text-xs font-normal text-indigo-700">(Splitless injection)</span></td>
+                  <td class="py-2 px-3">분할 없이 주입량 그대로 칼럼 도입. 끓는점이 낮은 용매에 녹아 있는 끓는점이 높은 용질의 <strong>미량 성분 분석 및 정량분석</strong>에 분할주입보다 적합.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-900">③ 냉각 포집법<br><span class="text-xs font-normal text-slate-500">(Cold trapping)</span></td>
+                  <td class="py-2 px-3">기화된 성분을 냉각제로 냉각시킨 모세관 칼럼의 처음 부분에 응축시킴.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-bold text-slate-900">④ 칼럼 내 주입<br><span class="text-xs font-normal text-slate-500">(On-column injection)</span></td>
+                  <td class="py-2 px-3">시료 용액을 기화실 없이 바로 칼럼 내로 주입. <strong>열적으로 불안정한 용질</strong>과 <strong>끓는점이 높은 용매</strong>에 적합.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 6 & 7: 칼럼 · 온도프로그래밍 · 액체정지상 + SVG 2 ==================== -->
+      <article id="sec-6" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">6~7. 칼럼 · 정지상</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">칼럼 (온도 프로그래밍 · 충전 vs 열린관) &amp; 액체 정지상 5대 특성</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">6-1) 실란화 · 분리능 인자 · 온도 프로그래밍</h3>
+            <p>• <strong>실란올기 노출 및 실란화:</strong> 칼럼이 오래되면 고정상이 벗겨져 표면 실란올기(Si-OH)가 노출되어 <strong>꼬리끌기(tailing)</strong>가 증가합니다. 용질의 흡착은 칼럼 충전물을 <strong>실란화 (silanization)</strong>시켜 최소화합니다.</p>
+            <p>• <strong>분리능 영향 인자:</strong> 칼럼 길이(길수록↑), 칼럼 내경(좁을수록↑), 칼럼 온도/온도프로그래밍, 운반기체 종류·유속, 고정상 종류.</p>
+            <p>• <strong>칼럼 온도 조절:</strong> 칼럼 온도↑ &rarr; 용질 증기압↑(분자운동 활발) &rarr; <strong>머무름시간(<span class="math-var">t</span><sub>R</sub>)↓</strong>.</p>
+            <p>• <strong>온도 프로그래밍 (Temperature Programming):</strong> 용리 도중 칼럼 온도를 연속적/단계적으로 증가시키는 기술. 끓는점·극성 범위가 넓은 혼합물에서 각 성분의 <span class="math-var">k</span>'(용량인자) 최적화, <strong>분리효율↑, 피크 예리화, 분석시간 단축</strong> 목적입니다.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">6-2) 칼럼의 종류 (충전칼럼 vs 열린관 칼럼)</h3>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-1">
+              <p class="font-bold text-slate-900">• 충전칼럼 (Packed column)</p>
+              <p>분리능은 다소 떨어지나, <strong>분취용(대량 시료 분리, 내경 4 mm 이상)</strong> 및 머무름이 약한 <strong>저비점 기체 분리</strong>에 유용합니다.</p>
+            </div>
+            <div class="bg-white border border-teal-200 rounded-lg p-3 space-y-1">
+              <p class="font-bold text-teal-900">• 열린관 칼럼 (Open tubular / Capillary column, 모세관 칼럼)</p>
+              <p>충전칼럼보다 <strong>분리능 높음(<span class="math-var">A</span> = 0)</strong>, 짧은 분리시간, 큰 감도, 시료 용량은 낮음.<br>
+              - <strong>WCOT</strong> (Wall-Coated Open Tubular): 분리능 우수<br>
+              - <strong>SCOT</strong> (Support-Coated Open Tubular): 분취용 적절</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. 액체 정지상 5대 특성 -->
+        <div id="sec-7" class="bg-teal-50/50 border border-teal-200 rounded-xl p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 scroll-mt-36">
+          <p class="font-extrabold text-teal-950 text-sm">7. 액체 정지상이 갖추어야 할 5가지 기본 특성</p>
+          <p><strong>①</strong> 고온에서도 시료 성분에 <strong>화학적으로 비활성</strong>일 것</p>
+          <p><strong>②</strong> 모든 시료 성분을 용해하는 용매 (분배계수 큼, <strong>분리 성분과 극성 유사</strong>)</p>
+          <p><strong>③</strong> 각 시료 성분에 대해 <strong>상이한 용해도</strong>를 갖는 선택성 용매 (분배계수가 서로 다름)</p>
+          <p><strong>④</strong> <strong>비휘발성 (높은 끓는점)</strong> → 고열 손상 · 칼럼 누설 방지 (예: phenylmethylsiloxane)</p>
+          <p><strong>⑤</strong> 고온에서도 <strong>큰 열안정성</strong>을 가질 것</p>
+        </div>
+
+        <!-- HIGH-RES SVG 2: 등온 vs 온도 프로그래밍 비교 & 검출기 선택 맵 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-teal-800 mb-2">📈 도식 2. (A) 등온 분석 vs 온도 프로그래밍 크로마토그램 비교 &nbsp;|&nbsp; (B) GC 검출기 선택 맵 (대상 물질별 매칭)</p>
+          <svg viewBox="0 0 820 275" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="등온 분석 대 온도 프로그래밍 크로마토그램 비교 및 GC 검출기 선택 맵">
+            <!-- (A) 좌측: 등온 vs 온도 프로그래밍 -->
+            <rect x="8" y="8" width="420" height="259" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="218" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(A) 등온 조건 vs 온도 프로그래밍 크로마토그램</text>
+
+            <!-- 상단: 등온 조건 (150℃ 고정) -->
+            <rect x="24" y="40" width="388" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="34" y="56" font-size="10" font-weight="800" fill="#be123c">등온 조건 (예: 150℃ 일정) — 저비점 밀집 · 고비점 피크 퍼짐</text>
+            <line x1="34" y1="120" x2="398" y2="120" stroke="#334155" stroke-width="1.5"/>
+            <!-- 저비점 밀집 (1,2,3) -->
+            <path d="M 48 120 L 54 68 L 59 112 L 64 72 L 70 112 L 75 76 L 82 120" fill="none" stroke="#e11d48" stroke-width="2"/>
+            <!-- 중간 (4) -->
+            <path d="M 140 120 Q 154 78, 168 120" fill="none" stroke="#e11d48" stroke-width="2"/>
+            <!-- 고비점 퍼짐 (5, 6) -->
+            <path d="M 225 120 Q 252 96, 280 120" fill="none" stroke="#e11d48" stroke-width="2"/>
+            <path d="M 315 120 Q 354 106, 392 120" fill="none" stroke="#e11d48" stroke-width="2"/>
+            <text x="64" y="132" text-anchor="middle" font-size="8.5" fill="#be123c">저비점 겹침</text>
+            <text x="354" y="132" text-anchor="middle" font-size="8.5" fill="#be123c">고비점 넓어짐·지연</text>
+
+            <!-- 하단: 온도 프로그래밍 (50℃ → 250℃) -->
+            <rect x="24" y="148" width="388" height="106" rx="8" fill="#ffffff" stroke="#5eead4"/>
+            <text x="34" y="164" font-size="10" font-weight="800" fill="#0f766e">온도 프로그래밍 (50℃ → 250℃ 상승) — 균일 분리 · 예리 · 단축</text>
+            <line x1="34" y1="234" x2="398" y2="234" stroke="#334155" stroke-width="1.5"/>
+            <!-- 온도 상승 점선 -->
+            <line x1="40" y1="230" x2="360" y2="176" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="368" y="180" font-size="8.5" font-weight="800" fill="#d97706">온도↑</text>
+            <!-- 균일하게 분리된 6개 예리한 피크 -->
+            <path d="M 52 234 L 60 182 L 68 234 M 96 234 L 104 180 L 112 234 M 142 234 L 150 184 L 158 234 M 188 234 L 196 182 L 204 234 M 234 234 L 242 184 L 250 234 M 280 234 L 288 182 L 296 234" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="175" y="248" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">분석 시간 (t) 단축 · 모든 피크 예리하게 완전 분리</text>
+
+            <!-- (B) 우측: GC 검출기 선택 맵 -->
+            <rect x="440" y="8" width="372" height="259" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="626" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(B) GC 검출기 선택 맵 (시료별 최적 검출기)</text>
+
+            <rect x="454" y="40" width="344" height="36" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+            <text x="466" y="55" font-size="10" font-weight="800" fill="#065f46">TCD (열전도도) — 만능 · 비파괴 (시료 회수 O)</text>
+            <text x="466" y="69" font-size="9" fill="#047857">• 유기물 + 무기기체 (CO, N₂O, N₂, O₂, CO₂ 등 모두 가능)</text>
+
+            <rect x="454" y="83" width="344" height="36" rx="8" fill="#eef2ff" stroke="#6366f1"/>
+            <text x="466" y="98" font-size="10" font-weight="800" fill="#312e81">FID (불꽃이온화) — 연소 유기물 고감도 (파괴형)</text>
+            <text x="466" y="112" font-size="9" fill="#4338ca">• 탄화수소·유기물 (※ H₂O, CO₂, N₂O, SO₂ 감응 X)</text>
+
+            <rect x="454" y="126" width="344" height="36" rx="8" fill="#fff1f2" stroke="#f43f5e"/>
+            <text x="466" y="141" font-size="10" font-weight="800" fill="#9f1239">ECD (전자포획) / PDD (주기적방전) — 할로겐 · 농약</text>
+            <text x="466" y="155" font-size="9" fill="#be123c">• Cl 등 할로겐·니트로기 (ECD: 방사성 필요 / PDD: 방사선 X)</text>
+
+            <rect x="454" y="169" width="344" height="36" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="466" y="184" font-size="10" font-weight="800" fill="#92400e">NPD(TID): N·P 선택  |  FPD: S·P 선택  |  SCD: S 특이</text>
+            <text x="466" y="198" font-size="9" fill="#b45309">• 질소·인(NPD/TID), 황·인(FPD, H₂S), 황(SCD) 고감도</text>
+
+            <rect x="454" y="213" width="344" height="42" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+            <text x="466" y="229" font-size="10" font-weight="800" fill="#1e293b">MSD (질량분석): GC · HPLC 공통 사용 가능</text>
+            <text x="466" y="245" font-size="9" font-weight="700" fill="#be123c">※ GC 불가 (HPLC 전용): UV/Vis, 형광, RID, ELSD, 전기화학</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 8: 검출기 7종 · 약전 수재 약물 · Kovats 지수 · 정리 팁 ==================== -->
+      <article id="sec-8" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">8. 검출기 · 약전</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">검출기 구비 조건 · 7종 완전 비교표 · Kovats 지수 · 약전 수재 약물</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-2">
+          <p><strong>• 검출기 구비 조건 5가지:</strong> ① 높은 검출감도, ② 넓은 농도 범위의 직선성, ③ 가능하면 모든 시료에 같은 응답신호, ④ 짧은 응답시간·적은 잡음, ⑤ 검출기 내 시료 머무는 부피(불용부피)가 작을 것.</p>
+          <p><strong>• 감응인자 (Response factor):</strong> 주입된 성분 무게(양)에 대한 전기적 신호의 비율 (보통 피크 면적비로 표시).</p>
+        </div>
+
+        <!-- 검출기 7종 완전 비교표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">검출기 명칭 (약어)</th>
+                <th class="py-2.5 px-3 font-bold w-1/6">구분</th>
+                <th class="py-2.5 px-3 font-bold">원리 · 검출 대상 · 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900">1) 불꽃이온화 검출기<br>(FID, Flame Ionization Detector)</td>
+                <td class="py-2 px-3 font-semibold text-indigo-700">선택적<br>(파괴형)</td>
+                <td class="py-2 px-3">수소-공기 불꽃 연소 시 양이온·전자 생성(불꽃 이온화). 수소가스 필요, 시료 파괴(회수 불가). 연소·이온화되는 유기물(CH<sub>4</sub> 등, 물/N/S 산화물 오염 유기시료 포함)에 고감도. <strong>H<sub>2</sub>O, CO<sub>2</sub>, SO<sub>2</sub>, NO<sub>x</sub>, N<sub>2</sub>O 등 비연소 무기기체에는 감응 X</strong>.</td>
+              </tr>
+              <tr class="bg-emerald-50/40">
+                <td class="py-2 px-3 font-bold text-emerald-950">2) 열전도도 검출기<br>(TCD, Thermal Conductivity Detector)</td>
+                <td class="py-2 px-3 font-bold text-emerald-800">일반적(만능)<br>비파괴형</td>
+                <td class="py-2 px-3">운반기체와 시료의 열전도도 차이 이용. <strong>비파괴형(시료 회수 가능)</strong>. 유기물 및 무기기체(<strong>CO, N<sub>2</sub>O, N<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub></strong> 등) 모두 검출 가능.</td>
+              </tr>
+              <tr class="bg-rose-50/30">
+                <td class="py-2 px-3 font-bold text-rose-950">3) 전자포획 검출기<br>(ECD, Electron Capture Detector)</td>
+                <td class="py-2 px-3 font-semibold text-rose-700">선택적<br>(방사성 필요)</td>
+                <td class="py-2 px-3"><strong>방사성 물질 필요</strong>. 할로겐, 니트로 등 전기음성도(전자친화력) 큰 작용기에 초고감도 선택적(주로 Cl 포함 유기염소계 살충제/농약). 아민·알코올·탄화수소에는 감응 X.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900">4) 질소/인 검출기 (NPD)<br>= 열이온 검출기 (TID)</td>
+                <td class="py-2 px-3 font-semibold text-amber-800">선택적</td>
+                <td class="py-2 px-3"><strong>N, P 포함 화합물</strong>에 선택적 고감도 (수소가스 이용, 오존 사용 X).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900">5) 불꽃광도 검출기<br>(FPD, Flame Photometric Detector)</td>
+                <td class="py-2 px-3 font-semibold text-amber-800">선택적</td>
+                <td class="py-2 px-3"><strong>S, P 포함 화합물</strong>에 선택적 고감도 (초미량 H<sub>2</sub>S 측정 등).</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900">6) 주기적 방전 검출기<br>(PDD, Pulsed Discharge Detector)</td>
+                <td class="py-2 px-3 font-semibold text-teal-800">선택적<br>(방사선 X)</td>
+                <td class="py-2 px-3"><strong>방사선 미사용</strong> 안전한 검출기. 잔류농약·할로겐 분석 시 기존 ECD 대체. UV에 이온화되는 화합물 검출.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900">7) 황 분석 검출기<br>(SCD, Sulfur Chemiluminescence Detector)</td>
+                <td class="py-2 px-3 font-semibold text-amber-800">선택적</td>
+                <td class="py-2 px-3"><strong>S (황) 포함 화합물</strong> 특이적 검출.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <p><strong>• 그 외 GC 검출기:</strong> 알칼리이온화 검출기, 알칼리불꽃 검출기, 황화학발광 검출기, 원자방출 검출기 (AED), 질량분석 검출기 (MSD, GC/HPLC 공통).</p>
+            <p class="text-rose-700 font-semibold">• 주의 (GC 사용 불가 · HPLC 전용): UV/Vis, 형광, 굴절률(RID), 증기화광산란(ELSD), 전기화학검출기.</p>
+            <p><strong>• 대한민국약전 GC 수재 대표 약물:</strong> 구연산디에칠카바마진, 펜토바비탈나트륨, 프로피온산드로스타놀론, 프리미돈, 황산아트로핀 (+ 멘톨, 아산화질소 등).</p>
+          </div>
+
+          <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 space-y-2 text-sky-950">
+            <p class="font-extrabold text-sky-900">💡 Kovats 머무름 지수 (<span class="math-var">I</span>) &amp; 헷갈리기 쉬운 대비 정리</p>
+            <p>• <strong>Kovats 머무름 지수 (<span class="math-var">I</span>):</strong> 직쇄 알케인(n-alkane)의 <span class="math-var">I</span> = <strong>탄소수 × 100</strong> (예: 헥산 C<sub>6</sub> = 600, 옥탄 C<sub>8</sub> = 800). 미지 성분이 인접한 두 n-alkane 사이에 용리될 때 대수 보간으로 구하는 정성 지표입니다.</p>
+            <p>• <strong>Split vs Splitless vs 온도프로그래밍:</strong> 고농도 = <strong>Split</strong> / 미량·정량 = <strong>Splitless</strong> / 분리효율↑·시간단축·피크 예리화 = <strong>온도프로그래밍</strong>.</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 40문항 풀기 &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 19장 (40문항 전체) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 19문항 풀기 &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (19문항 전체) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-teal-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-teal-600 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-slate-900 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-teal-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+        <button onclick="setPenColor('#059669')" id="pen-green"
+          class="w-6 h-6 rounded-full bg-emerald-600 transition" title="초록"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-teal-700 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 19장 전체 (19-1 ~ 19-40, 총 40문항 OX 클릭형)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "19-1", type: "OX", question: "기체크로마토그래피는 기본적으로 이동상을 기체로 사용하지만, 시료가 열분해 가능성이 있을 경우, 액체 이동상을 사용하기도 한다.", options: ["O", "X"], answer: 1, explanation: "GC는 항상 기체를 이동상으로 사용하며 고정상에 따라 GLC, GSC로 분류합니다." },
+      { id: "19-2", type: "OX", question: "기체크로마토그래피에서 시료주입부로 주입된 시료는 이동상과 함께 검출기 내부로 들어간다.", options: ["O", "X"], answer: 1, explanation: "시료주입부로 주입된 시료는 성분 분리가 일어나는 <strong>칼럼 내부</strong>로 먼저 들어갑니다." },
+      { id: "19-3", type: "OX", question: "기체크로마토그래피의 이동상은 시료분자나 고정상에 활성이어야 한다.", options: ["O", "X"], answer: 1, explanation: "이동상(운반기체)은 시료분자나 고정상에 대해 화학적으로 <strong>비활성</strong>이어야 합니다." },
+      { id: "19-4", type: "OX", question: "기체크로마토그래피의 불꽃광도검출기(FPD)는 황이나 인을 포함한 화합물에 선택적으로 높은 감도를 나타내는 검출기이다.", options: ["O", "X"], answer: 0, explanation: "FPD(불꽃광도검출기)는 S(황)와 P(인) 포함 화합물에 선택적으로 높은 감도를 나타냅니다." },
+      { id: "19-5", type: "OX", question: "기체크로마토그래피 검출기에서 감응인자는 주입된 성분의 양에 대한 전기적 신호의 비율로 보통 피크 면적비로 나타낸다.", options: ["O", "X"], answer: 0, explanation: "감응인자(Response factor)는 주입된 성분의 무게(양)에 대한 전기적 신호의 비율로 보통 피크 면적비로 나타냅니다." },
+      { id: "19-6", type: "OX", question: "기체크로마토그래피에서는 이동상을 칼럼에 흘려보내기 위하여 왕복피스톤 펌프를 사용한다.", options: ["O", "X"], answer: 1, explanation: "GC는 별도의 펌프 없이 가스실린더의 고압을 이용합니다. 왕복피스톤 펌프는 HPLC에서 사용합니다." },
+      { id: "19-7", type: "OX", question: "질량분석 검출기는 기체크로마토그래피와 액체크로마토그래피 모두에서 사용할 수 있는 검출기이다.", options: ["O", "X"], answer: 0, explanation: "질량분석 검출기(MSD)는 GC-MS, LC-MS 모두에서 사용할 수 있습니다." },
+      { id: "19-8", type: "OX", question: "전자포획 검출기(ECD)는 할로겐 화합물을 함유한 물질에 선택적으로 높은 감도를 보이는 검출기이다.", options: ["O", "X"], answer: 0, explanation: "ECD는 할로겐, 니트로기 등 전기음성도가 큰 작용기에 초고감도로 선택 감응합니다." },
+      { id: "19-9", type: "OX", question: "기체크로마토그래피의 오븐 온도를 높여서 분석할 경우, 물질의 피크 머무름 시간은 전혀 변함이 없다.", options: ["O", "X"], answer: 1, explanation: "오븐 온도를 높이면 용질의 증기압이 증가하여 칼럼을 빨리 통과하므로 머무름 시간(<span class='math-var'>t</span><sub>R</sub>)이 감소합니다." },
+      { id: "19-10", type: "OX", question: "전자포획 검출기(ECD)는 기체크로마토그래피의 검출기로 방사성 물질이 필요하다.", options: ["O", "X"], answer: 0, explanation: "ECD는 전자 방출을 위해 방사성 물질이 필요합니다(방사선 미사용 대체 검출기는 PDD)." },
+      { id: "19-11", type: "OX", question: "기체크로마토그래피에서 고정상의 종류가 달라지면 분리능에 영향을 줄 수 있다.", options: ["O", "X"], answer: 0, explanation: "고정상의 종류(극성 등)는 성분과의 친화력을 바꾸어 분리능에 직접적인 영향을 줍니다." },
+      { id: "19-12", type: "OX", question: "기체크로마토그래피에서 오븐의 온도를 높이면 머무름 시간은 증가한다.", options: ["O", "X"], answer: 1, explanation: "오븐 온도를 높이면 기화가 촉진되어 칼럼을 빨리 통과하므로 머무름 시간은 <strong>감소</strong>합니다." },
+      { id: "19-13", type: "OX", question: "굴절률 검출기(RID)는 기체크로마토그래피의 검출기로 사용하지 않는다.", options: ["O", "X"], answer: 0, explanation: "굴절률 검출기(RID)는 액체크로마토그래피(HPLC) 전용 검출기입니다." },
+      { id: "19-14", type: "OX", question: "할로겐을 함유하고 있는 분자에 민감하여 살충제 분석 시 많이 사용되는 기체크로마토그래피 검출기는 전자포획 검출기(ECD)이다.", options: ["O", "X"], answer: 0, explanation: "ECD는 할로겐 포함 유기염소계 살충제·농약 분석에 널리 사용됩니다." },
+      { id: "19-15", type: "OX", question: "기체크로마토그래피에서 이동상의 종류는 분리능에 영향을 주지 않는다.", options: ["O", "X"], answer: 1, explanation: "이동상(운반기체)의 종류와 유속은 용질 확산 및 분리능에 영향을 줍니다." },
+      { id: "19-16", type: "OX", question: "기체크로마토그래피의 이동상으로는 He, N<sub>2</sub> 혹은 H<sub>2</sub> 등의 기체를 사용한다.", options: ["O", "X"], answer: 0, explanation: "GC의 대표적인 운반기체는 He, N<sub>2</sub>, H<sub>2</sub>입니다." },
+      { id: "19-17", type: "OX", question: "기체크로마토그래피의 시료주입구로 주입되는 시료는 항상 기체상태여야 한다.", options: ["O", "X"], answer: 1, explanation: "일반적으로 액체(용액) 또는 기체 상태로 주입한 뒤 고온의 시료주입구에서 기화시킵니다." },
+      { id: "19-18", type: "OX", question: "액체크로마토그래피와 달리 기체크로마토그래피에서는 피크 면적을 이용한 정량분석이 불가능하다.", options: ["O", "X"], answer: 1, explanation: "GC에서도 피크 면적과 높이를 이용한 정량분석이 가능합니다." },
+      { id: "19-19", type: "OX", question: "기체크로마토그래피에서 검출기는 칼럼오븐 내부에 위치하고 있다.", options: ["O", "X"], answer: 1, explanation: "오븐 내부에는 칼럼이 위치하고, 검출기는 오븐 외부에 연결됩니다." },
+      { id: "19-20", type: "OX", question: "기체크로마토그래피를 이용한 화합물의 정성분석 시 흡수극대파장을 이용한다.", options: ["O", "X"], answer: 1, explanation: "GC 정성분석에는 피크의 머무름 시간(<span class='math-var'>t</span><sub>R</sub>) 또는 Kovats 머무름 지수(<span class='math-var">I</span>)를 이용합니다." },
+      { id: "19-21", type: "OX", question: "기체크로마토그래피 분석 시, 시료 주입량을 늘리면 관측되는 피크의 머무름 시간을 감소시킬 수 있다.", options: ["O", "X"], answer: 1, explanation: "일정 범위 내 시료 주입량은 머무름 시간(<span class='math-var'>t</span><sub>R</sub>)과 거의 무관하며 과량 주입 시 피크 넓어짐만 유발합니다." },
+      { id: "19-22", type: "OX", question: "기체크로마토그래피에서 운반기체는 시료나 고정상에 대하여 비활성이어야 한다.", options: ["O", "X"], answer: 0, explanation: "운반기체는 시료나 고정상과 반응하지 않는 비활성 기체여야 합니다." },
+      { id: "19-23", type: "OX", question: "기체크로마토그래피의 불꽃이온화 검출기(FID)는 시료의 회수가 가능한 기체크로마토그래피 검출기이다.", options: ["O", "X"], answer: 1, explanation: "FID는 시료를 불꽃에서 연소시키는 파괴형이므로 회수가 불가능합니다. 비파괴 회수 가능 검출기는 TCD입니다." },
+      { id: "19-24", type: "OX", question: "UV/Vis 검출기는 기체크로마토그래피의 검출기로 사용할 수 없다.", options: ["O", "X"], answer: 0, explanation: "UV/Vis 검출기는 HPLC용 검출기이며 GC에서는 사용하지 않습니다." },
+      { id: "19-25", type: "OX", question: "기체크로마토그래피로 혼합물의 정성 및 정량 분석이 가능하다.", options: ["O", "X"], answer: 0, explanation: "머무름 시간으로 정성분석, 피크 면적·높이로 정량분석이 가능합니다." },
+      { id: "19-26", type: "OX", question: "전자포획 검출기(ECD)는 아민, 알코올, 탄화수소와 같은 화합물에는 별로 감응하지 않고 할로겐, 니트로와 같은 전기음성도가 큰 작용기에 대하여 감도가 크다.", options: ["O", "X"], answer: 0, explanation: "ECD는 전기음성도가 큰 할로겐, 니트로기 등에 선택적으로 매우 민감합니다." },
+      { id: "19-27", type: "OX", question: "기체크로마토그래피에서 분석시료는 시료 주입구를 통해서 증기 상태로 운반기체와 혼합되어 칼럼 내로 주입된다.", options: ["O", "X"], answer: 0, explanation: "시료주입구에서 신속히 기화되어 운반기체와 함께 칼럼으로 도입됩니다." },
+      { id: "19-28", type: "OX", question: "박층크로마토그래피는 이동상으로 기체를, 고정상으로 액체 혹은 고체를 사용하여 기체 혹은 휘발성 액체를 분리하는 크로마토그래피이다.", options: ["O", "X"], answer: 1, explanation: "이는 박층크로마토그래피(TLC)가 아니라 <strong>기체크로마토그래피(GC)</strong>에 대한 설명입니다." },
+      { id: "19-29", type: "OX", question: "기체크로마토그래피의 운반기체는 점도가 높아야 좋다.", options: ["O", "X"], answer: 1, explanation: "운반기체는 시료 확산을 최소화하고 원활히 흐르도록 <strong>점도가 낮고</strong> 비활성이며 안정성이 높아야 합니다." },
+      { id: "19-30", type: "OX", question: "기체크로마토그래피의 칼럼에서 칼럼 내경만 다를 경우, 칼럼의 분리능은 동일하다.", options: ["O", "X"], answer: 1, explanation: "칼럼 내경이 작을수록(좁을수록) 분리능이 높아집니다." },
+      { id: "19-31", type: "OX", question: "기체크로마토그래피에서 분리능을 증가하고 분석시간을 단축하기 위해 비분할 주입법(splitless injection)을 사용한다.", options: ["O", "X"], answer: 1, explanation: "분리능 증가 및 분석시간 단축은 칼럼오븐의 <strong>온도프로그래밍</strong> 목적입니다. 비분할 주입법은 미량 시료를 분할 없이 많이 주입할 때 사용합니다." },
+      { id: "19-32", type: "OX", question: "물은 기체크로마토그래피 불꽃이온화검출기(FID)에서 검출이 된다.", options: ["O", "X"], answer: 1, explanation: "FID는 불꽃에서 연소·이온화되는 유기물만 검출하며, 물(H<sub>2</sub>O), CO<sub>2</sub>, N<sub>2</sub>O 등 비연소 무기물은 검출되지 않습니다." },
+      { id: "19-33", type: "OX", question: "열전도도 검출기(TCD)는 운반기체와 열전도도 차이가 있는 화합물을 검출하는 검출기이다.", options: ["O", "X"], answer: 0, explanation: "TCD는 운반기체와 시료 성분의 열전도도 차이를 이용하는 만능·비파괴 검출기입니다." },
+      { id: "19-34", type: "OX", question: "불꽃광도검출기(FPD)는 초미량의 할로겐 화합물 분석에 사용되는 기체크로마토그래피의 검출기이다.", options: ["O", "X"], answer: 1, explanation: "FPD는 P(인), S(황) 포함 화합물 특이적 검출기입니다. 할로겐 화합물은 ECD 또는 PDD를 사용합니다." },
+      { id: "19-35", type: "OX", question: "기체크로마토그래피에서 액체고정상은 분리할 성분의 극성과 유사하고 비점이 높아야 한다.", options: ["O", "X"], answer: 0, explanation: "액체정지상은 분리 성분과 극성이 유사해 잘 용해하면서도 고온에서 휘발되지 않도록 비점이 높아야 합니다." },
+      { id: "19-36", type: "OX", question: "일반적으로 기체크로마토그래피 기기구성에서 검출기는 시료 주입부와 오븐 사이에 연결되어 있다.", options: ["O", "X"], answer: 1, explanation: "기체공급장치 - 시료주입부 - 오븐(칼럼) - 검출기 - 자료처리장치 순으로, 검출기는 오븐(칼럼) 뒤에 연결됩니다." },
+      { id: "19-37", type: "OX", question: "기체크로마토그래피의 검출기 종류가 달라지면 동일한 검액을 동일 농도로 주입하더라도 피크의 크기가 달라질 수 있다.", options: ["O", "X"], answer: 0, explanation: "검출기마다 성분에 대한 감응인자(감도·선택성)가 다르므로 피크 크기가 달라집니다." },
+      { id: "19-38", type: "OX", question: "기체크로마토그래피에서 저급탄화수소는 일반적으로 전처리 없이 분석될 수 있다.", options: ["O", "X"], answer: 0, explanation: "저급탄화수소, 에스테르류 등 휘발성이고 열에 안정한 시료는 별도 유도체화 전처리 없이 분석할 수 있습니다." },
+      { id: "19-39", type: "OX", question: "기체크로마토그래피의 운반기체는 불활성 기체가 주로 이용된다.", options: ["O", "X"], answer: 0, explanation: "시료나 고정상과 반응하지 않는 He, N<sub>2</sub> 등 불활성 기체가 주로 이용됩니다." },
+      { id: "19-40", type: "OX", question: "불꽃광도검출기(FPD)는 거의 모든 유기화합물을 검출할 수 있는 만능검출기이다.", options: ["O", "X"], answer: 1, explanation: "FPD는 S, P 포함 화합물에 높은 선택성을 가진 선택적 검출기입니다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 19장 전체 (총 19문항, 5지선다 클릭형)
+    // =========================================================================
+    const svg76_12 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3 overflow-x-auto">
+        <p class="text-[11px] font-bold text-slate-600 mb-1.5">🧪 [76회 12번 참고] 극성기(-OH, -NH)의 실릴화 · 아실화 유도체화 반응</p>
+        <svg viewBox="0 0 480 86" class="w-full h-auto max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="136" height="58" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.4"/>
+          <text x="76" y="38" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">R—OH / R—NH₂</text>
+          <text x="76" y="56" text-anchor="middle" font-size="9" fill="#be123c">수소결합↑ · 비휘발성</text>
+
+          <line x1="150" y1="43" x2="258" y2="43" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="256,38 266,43 256,48" fill="#0f766e"/>
+          <text x="206" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">실릴화 (-Si(CH₃)₃)</text>
+          <text x="206" y="60" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">아실화 (-COR')</text>
+
+          <rect x="272" y="14" width="200" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="372" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">R—O—Si(CH₃)₃ / R—NHCOR'</text>
+          <text x="372" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">수소결합 제거 → 휘발성 증가!</text>
+        </svg>
+      </div>
+    `;
+
+    const pastQuestions = [
+      {
+        id: "2014 모평 16번",
+        type: "MC",
+        question: "크로마토그래피를 기체크로마토그래피와 액체크로마토그래피로 구분하는 요소는?",
+        options: ["① 이동상", "② 주입기", "③ 정지상", "④ 컬럼 내경", "⑤ 검출기"],
+        answer: 0,
+        explanation: "이동상의 물리적 상태가 기체이면 기체크로마토그래피(GC), 액체이면 액체크로마토그래피(LC), 초임계유체이면 SFC로 구분합니다."
+      },
+      {
+        id: "2015 1차 모평 11번",
+        type: "MC",
+        question: "GC 검출기의 특성으로 옳은 것은?",
+        options: [
+          "① 감응인자는 주입된 성분 무게에 대한 전기적 신호의 비율로 보통 봉우리 면적비로 나타낸다.",
+          "② 특정성분의 검출한계는 검출기 종류에 상관없이 일정하다.",
+          "③ 직선성은 감응인자가 성분농도에 비례하는 관계이다.",
+          "④ 잡신호는 검출기 온도와 운반기체 유속 변화에 대한 검출기의 규칙적 감응이다.",
+          "⑤ 감응선택성은 운반기체 종류에 의해 결정되는 요소이다."
+        ],
+        answer: 0,
+        explanation: "① 감응인자(Response factor)는 주입된 성분 무게(양)에 대한 전기적 신호의 비율로 보통 피크 면적비로 나타냅니다.<br>② 검출한계는 검출기 종류에 따라 크게 다릅니다. ③ 직선성은 검출기 응답신호가 농도에 비례(감응인자가 일정)하는 관계입니다."
+      },
+      {
+        id: "2015 2차 모평 10번",
+        type: "MC",
+        question: "기체크로마토그래피 검출기에 관한 설명 중 옳은 것은?",
+        options: [
+          "① 전자친화력을 갖는 원자를 포함하는 화합물에 선택적인 검출기는 열전도도검출기이다.",
+          "② 질소/인 검출기에는 오존이 사용된다.",
+          "③ 주기적방전검출기는 잔류농약 및 할로겐 물질 분석 시 이용될 수 있다.",
+          "④ 전자포획검출기는 거의 모든 성분을 검출할 수 있는 검출기이다.",
+          "⑤ 불꽃이온화검출기는 시료의 회수가 가능한 검출기이다."
+        ],
+        answer: 2,
+        explanation: "③ 주기적방전검출기(PDD)는 방사선을 쓰지 않아 안전하며 잔류농약·할로겐 물질 분석 시 기존 ECD를 대체해 이용됩니다.<br>① 전자친화력 선택 검출기는 ECD. ② NPD는 수소가스 사용(오존 X). ④ 만능검출기는 TCD. ⑤ FID는 파괴형(회수 가능은 TCD)."
+      },
+      {
+        id: "66회 3번",
+        type: "MC",
+        question: "할로겐 포함 화합물을 기체크로마토그래피를 통해 분리 분석 시 적절한 검출기는?",
+        options: [
+          "① 열전도도 검출기",
+          "② 전자포획 검출기",
+          "③ 증기광산란 검출기",
+          "④ 전기화학 검출기",
+          "⑤ 질량분석 검출기"
+        ],
+        answer: 1,
+        explanation: "할로겐 등 전기음성도가 큰 원자를 포함한 화합물에 초고감도로 선택 감응하는 검출기는 <strong>전자포획 검출기 (ECD)</strong>입니다."
+      },
+      {
+        id: "67회 13번",
+        type: "MC",
+        question: "포장용기에 잔존하는 유기용매의 검출법으로 적절한 것은?",
+        options: [
+          "① 박층 크로마토그래피",
+          "② 기체 크로마토그래피",
+          "③ 이온화 크로마토그래피",
+          "④ 모세관 영동 크로마토그래피",
+          "⑤ 초임계 유체 크로마토그래피"
+        ],
+        answer: 1,
+        explanation: "잔류유기용매처럼 휘발성이 크고 열에 안정한 성분의 정성·정량 분석에는 <strong>기체 크로마토그래피 (GC)</strong>가 가장 적합합니다."
+      },
+      {
+        id: "67회 14번",
+        type: "MC",
+        question: "가스크로마토그래피에서 불꽃이온화 검출기(FID) 작동원리 관련(원문 복원: 유기물을 이온화전처리하는 이유는?)",
+        options: [
+          "① 형광물질 선택 검출",
+          "② 온도 민감",
+          "③ 칼럼 보호",
+          "④ 유기화합물이 연소될 때 양이온과 전자가 생성되는 불꽃 이온화 현상을 이용하기 위함이다.",
+          "⑤ 활동전극 산화"
+        ],
+        answer: 3,
+        explanation: "FID는 수소-공기 불꽃에서 유기화합물이 연소될 때 양이온과 전자가 생성되는 불꽃 이온화 현상을 이용합니다.<br><span class='text-xs text-slate-600'>※ 참고: 원문 복원 오류로 기출문제집에 '보기 없음'으로 표기되었으나, FID의 핵심 작동원리는 ④번 내용입니다.</span>"
+      },
+      {
+        id: "69회 10번",
+        type: "MC",
+        question: "할로겐을 함유하고 있는 분자에 민감하여 살충제 분석 시 많이 사용되는 기체크로마토그래피 검출기는?",
+        options: [
+          "① 열전도도 검출기(TCD)",
+          "② 불꽃이온화 검출기(FID)",
+          "③ 전자포획 검출기(ECD)",
+          "④ 원자방출 검출기(AED)",
+          "⑤ 굴절률 검출기(RID)"
+        ],
+        answer: 2,
+        explanation: "할로겐 함유 살충제 분석에 널리 쓰이는 GC 검출기는 <strong>전자포획 검출기 (ECD)</strong>입니다."
+      },
+      {
+        id: "69회 13번",
+        type: "MC",
+        question: "미지의 천연물을 추출하여 기체크로마토그래프를 이용하여 분석하였다. 그 결과 헥산과 옥탄 사이에 존재하는 물질이었으며, 이는 Kovats 머무름 값(<span class='math-var">I</span>) 중 얼마에 해당하는가?",
+        options: ["① 61.4", "② 71.4", "③ 81.4", "④ 714", "⑤ 814"],
+        answer: 3,
+        explanation: "n-alkane의 Kovats 머무름 지수 <span class='math-var'>I</span> = 탄소수 × 100입니다. 헥산(C<sub>6</sub>)은 600, 옥탄(C<sub>8</sub>)은 800이므로 그 사이에 용리되는 물질의 값은 <strong>714</strong>입니다."
+      },
+      {
+        id: "70회 10번",
+        type: "MC",
+        question: "달걀에 미량으로 잔류된 유기염소계 살충제 성분인 피프로닐(fipronil)을 선택적으로 측정할 수 있는 기체크로마토그래피 검출기는?",
+        options: [
+          "① 열이온검출기(TID)",
+          "② 전자포획검출기(ECD)",
+          "③ 열전도도검출기(TCD)",
+          "④ 불꽃광도검출기(FPD)",
+          "⑤ 불꽃이온화검출기(FID)"
+        ],
+        answer: 1,
+        explanation: "유기염소계(할로겐 Cl 포함) 살충제 피프로닐의 미량 선택적 측정에는 <strong>전자포획검출기 (ECD)</strong>가 적합합니다."
+      },
+      {
+        id: "71회 13번",
+        type: "MC",
+        question: "기체크로마토그래피 칼럼에 대한 설명으로 옳은 것은?",
+        options: [
+          "① 칼럼의 길이가 길수록 분리능은 감소한다.",
+          "② 분취용 칼럼으로 분리된 대량 시료를 얻을 수 있다.",
+          "③ 칼럼의 성능은 이동상의 유속에 영향을 받지 않는다.",
+          "④ 칼럼의 온도를 높이면 시료의 머무름 시간은 증가한다.",
+          "⑤ 칼럼의 액체고정상은 시료 성분에 대해 화학적으로 반응할수록 좋다."
+        ],
+        answer: 1,
+        explanation: "② 충전칼럼(내경 4 mm 이상)이나 SCOT 같은 분취용 칼럼으로 분리된 대량 시료를 얻을 수 있습니다.<br>① 길이↑ → 분리능↑. ③ 유속은 van Deemter 식에 따라 성능에 영향. ④ 온도↑ → 머무름시간↓. ⑤ 액체고정상은 시료에 비활성이어야 합니다."
+      },
+      {
+        id: "71회 14번",
+        type: "MC",
+        question: "기체크로마토그래프법에서 온도프로그래밍의 목적으로 옳은 것은?",
+        options: [
+          "① 극성 증가",
+          "② 분석시간 연장",
+          "③ 분리효율 증가",
+          "④ 피크 면적 증가",
+          "⑤ 피크 대칭성 감소"
+        ],
+        answer: 2,
+        explanation: "온도프로그래밍은 끓는점·극성 범위가 넓은 혼합물에서 각 성분의 <span class='math-var'>k</span>'를 최적화하여 <strong>분리효율 증가</strong>, 피크 예리화, 분석시간 단축을 목적으로 합니다."
+      },
+      {
+        id: "72회 12번",
+        type: "MC",
+        question: "수입 구기자 중에 미량으로 존재하는 유기염소계 농약을 기체크로마토그래피를 이용하여 선택적으로 정량하기에 적합한 고감도 검출기는?",
+        options: [
+          "① 전기화학검출기",
+          "② 전자포획검출기(ECD)",
+          "③ 불꽃이온화검출기(FID)",
+          "④ 질소인검출기(NPD)",
+          "⑤ 열전도도검출기(TCD)"
+        ],
+        answer: 1,
+        explanation: "유기염소계 농약(Cl 포함)의 미량 선택적 고감도 정량에는 <strong>전자포획검출기 (ECD)</strong>가 가장 적합합니다."
+      },
+      {
+        id: "73회 13번",
+        type: "MC",
+        question: "기체크로마토그래피에 대한 설명으로 옳은 것은?",
+        options: [
+          "① 형광 유도체화 시약은 미량분석에 유용하다.",
+          "② 이동상은 시료분자나 고정상과 반응성이 있을수록 좋다.",
+          "③ 굴절률 검출기는 시료의 화학구조에 제한 없이 사용될 수 있다.",
+          "④ 개방 모세관 칼럼은 충전 칼럼에 비해 높은 분리능뿐만 아니라 분취용으로도 유용하다.",
+          "⑤ 극성에 큰 차이가 나는 성분들의 시료를 분석할 때, 온도 프로그래밍을 통하여 분석 시간을 단축하고 피크를 예리하게 할 수 있다."
+        ],
+        answer: 4,
+        explanation: "⑤ 옳습니다. ① 형광검출기는 HPLC용. ② 이동상은 비활성이어야 함. ③ RID는 HPLC용. ④ 분취용(대량 시료)은 충전 칼럼이 유용하며 개방 모세관 칼럼은 시료 용량이 낮습니다."
+      },
+      {
+        id: "73회 14번",
+        type: "MC",
+        question: "일산화탄소 중독으로 의심되는 환자의 혈액시료 내 일산화탄소 함량을 기체크로마토그래피로 측정하고자 할 때 사용할 수 있는 검출기는?",
+        options: [
+          "① 열전도도 검출기",
+          "② 전자포획 검출기",
+          "③ 전기화학 검출기",
+          "④ 불꽃광도 검출기",
+          "⑤ 증기화광산란 검출기"
+        ],
+        answer: 0,
+        explanation: "일산화탄소(CO) 같은 무기 기체를 GC로 검출할 때는 만능 검출기인 <strong>열전도도 검출기 (TCD)</strong>를 사용합니다."
+      },
+      {
+        id: "74회 13번",
+        type: "MC",
+        question: "기체크로마토그래피에 사용되는 검출기 중, 분석 대상 시료의 종류에 관계없이 사용할 수 있으며, 시료 비파괴형인 검출기는?",
+        options: [
+          "① 열전도도 검출기",
+          "② 전자포획 검출기",
+          "③ 질량분석 검출기",
+          "④ 불꽃이온화 검출기",
+          "⑤ 주기적 방전 검출기"
+        ],
+        answer: 0,
+        explanation: "<strong>열전도도 검출기 (TCD)</strong>는 만능(일반적) 검출기이자 시료 회수가 가능한 비파괴형 검출기입니다."
+      },
+      {
+        id: "75회 18번",
+        type: "MC",
+        question: "펜토바르비탈나트륨 캡슐 GC 정량에 사용한 불꽃이온화검출기(FID)에 관한 설명으로 옳은 것은?",
+        options: [
+          "① 불활성기체에 민감한 감응을 나타낸다.",
+          "② 연소될 때 이온을 생성하는 물질에 감응한다.",
+          "③ 신호 크기는 시료의 탄소 원자 수에 반비례한다.",
+          "④ 검출한계가 열전도도 검출기보다 100배 정도로 크다.",
+          "⑤ 유기화합물이 연소될 때 생성되는 수분의 반응에 근거한다."
+        ],
+        answer: 1,
+        explanation: "② FID는 수소-공기 불꽃에서 <strong>연소될 때 이온을 생성하는 유기물질에 감응</strong>합니다. ① 불활성기체·무기기체에는 감응하지 않으며, ③ 탄소 원자 수에 비례하고, ④ 검출한계가 TCD보다 훨씬 낮아(감도가 높음) 미량 분석에 유리합니다."
+      },
+      {
+        id: "76회 12번",
+        type: "MC",
+        question: `약물 A(-OH, -NH 포함)를 기체크로마토그래피로 분석하기 위하여 실릴화 및 아실화 유도체화 반응을 시키는 이유는?${svg76_12}`,
+        options: [
+          "① 휘발성 증가",
+          "② 피크폭 증가",
+          "③ 산화력 감소",
+          "④ 분리능 감소",
+          "⑤ 열적 안정성 감소"
+        ],
+        answer: 0,
+        explanation: "-OH, -NH 같은 극성기의 수소결합을 실릴화·아실화 유도체화로 제거하면 끓는점이 낮아져 GC 분석에 적합하도록 <strong>휘발성이 증가</strong>하고 열안정성이 향상됩니다."
+      },
+      {
+        id: "77회 11번",
+        type: "MC",
+        question: "대한민국약전에 수재된 멘톨을 기체크로마토그래피로 분석하고자 할 때 옳은 것은?",
+        options: [
+          "① 멘톨과 화학반응하는 이동상을 사용한다.",
+          "② 선택적 검출 분석을 위해 멘톨을 형광 유도체화 한다.",
+          "③ 비분할 시료주입법은 분할법보다 미량분석에 적합하다.",
+          "④ 모세관 칼럼은 충전 칼럼보다 시료분취에 더 효율적이다.",
+          "⑤ 멘톨의 검출감도 향상을 위해 전기화학검출기를 사용한다."
+        ],
+        answer: 2,
+        explanation: "③ <strong>비분할 시료주입법(Splitless)</strong>은 주입량 그대로 칼럼에 도입하므로 분할법(Split)보다 미량분석 및 정량분석에 적합합니다.<br>① 비활성 이동상 사용. ② 형광검출기 및 ⑤ 전기화학검출기는 HPLC용. ④ 시료 분취는 충전 칼럼이 더 효율적입니다."
+      },
+      {
+        id: "77회 12번",
+        type: "MC",
+        question: "대한민국약전에 수재된 흡입마취제 아산화질소(N<sub>2</sub>O)를 기체크로마토그래피로 정량하고자 할 때 적합한 검출기는?",
+        options: [
+          "① 불꽃광도검출기(FPD)",
+          "② 열전도도검출기(TCD)",
+          "③ 전자포획검출기(ECD)",
+          "④ 불꽃이온화검출기(FID)",
+          "⑤ 증기화광산란검출기(ELSD)"
+        ],
+        answer: 1,
+        explanation: "아산화질소(N<sub>2</sub>O)는 연소하지 않는 무기 기체이므로 FID에 감응하지 않으며, 유기물과 무기 기체를 모두 검출하는 <strong>열전도도검출기 (TCD)</strong>가 적합합니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_sep_3_3_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_sep_3_3_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">풀이 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md font-bold">정답 ${correct} (${accuracy}%)</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-teal-700">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-teal-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-teal-50 hover:border-teal-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-teal-700 text-white border border-teal-800 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-teal-50", "text-teal-800", "border-teal-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-teal-50", "text-teal-800", "border-teal-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = {
+        "#1e293b": "pen-black",
+        "#1d4ed8": "pen-blue",
+        "#dc2626": "pen-red",
+        "#059669": "pen-green"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-teal-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-teal-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

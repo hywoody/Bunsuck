@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 2-6. 적외선 분광광도법 (IR) (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML/CSS 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .nu-bar {
+      text-decoration: overline;
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radical {
+      font-size: 1.25em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 700;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 2px 4px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 13-6 · 연습문제 14장 · 단원별 기출</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            2-6. 적외선 분광광도법 (IR)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-indigo-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📖 1. 술빵 개념 완전정복 (누락 0%)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✏️ 2. 요약집 연습문제 전체 (41문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 3. 단원별 기출문제 전체 (7문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">1. 개요</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2. 장치 (순서 주의)</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3. 원리 (분자진동·Hooke)</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4. 시료 조제법 (8종)</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5. 스펙트럼 응용</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 개요 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">1. 개요</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">정의 · 응용 · 파장범위 및 파수 환산 · 상호작용</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <p><strong>1) 정의:</strong> <strong>쌍극자 모멘트 (dipole moment)</strong>를 가지고 있는 시료에만 적외선(술빵 원문 표기: 원적외선 / 실제 분석 영역: 중적외선 <strong>2.5 ~ 25 μm</strong>)을 조사하여 파수에 따른 <strong>흡광도 (<span class="math-var">A</span>)</strong> 또는 <strong>투광도 (%<span class="math-var">T</span>)</strong>를 측정하는 방법입니다.</p>
+            <p><strong>2) 응용:</strong> 적외선 스펙트럼을 해석하여 원자 결합의 종류나 분자 내의 <strong>작용기 (관능기)</strong> 등에 대한 정보로 구조를 추정할 수 있으며, 물질의 <strong>확인(정성)</strong> 또는 제한적으로 <strong>정량</strong>에도 이용됩니다.</p>
+            <p><strong>3) 상호작용:</strong> <strong>분자 진동 운동의 전이</strong> (및 회전 운동 포함). 전체 분자의 크기보다 분자 내 원자간 결합에 특징적이므로 작용기(관능기) 정보를 얻습니다.</p>
+          </div>
+
+          <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-3 text-slate-800">
+            <p><strong>4) 파장범위 및 스펙트럼 축:</strong><br>
+              • 파장: <strong>2.5 ~ 25 μm</strong> &harr; 파수(wavenumber, 카이저, cm<sup>-1</sup>): 약 <strong>4,000 ~ 635 cm<sup>-1</sup></strong> (연습문제 기준 <strong>4,000 ~ 400 cm<sup>-1</sup></strong>)<br>
+              • IR에서는 일반적으로 빛의 흡수대를 <strong>파수 (cm<sup>-1</sup>)</strong>로 나타냅니다.<br>
+              • <strong>스펙트럼 축:</strong> X축 = <strong>파수 (cm<sup>-1</sup>, 보통 왼쪽 4,000 → 오른쪽 400)</strong>, Y축 = <strong>투과율 (%<span class="math-var">T</span>) 또는 흡광도 (<span class="math-var">A</span>)</strong>.</p>
+
+            <div class="bg-white border border-indigo-200 rounded-xl p-3 text-center math-eq text-indigo-950 text-xs sm:text-sm space-y-1.5">
+              <div>
+                <span class="nu-bar">ν</span> (cm<sup>-1</sup>) =
+                <span class="frac"><span class="num">1</span><span class="den"><span class="math-var">λ</span> (cm)</span></span>
+                =
+                <span class="frac"><span class="num">10,000</span><span class="den"><span class="math-var">λ</span> (μm)</span></span>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <span class="math-var">λ</span> (μm) =
+                <span class="frac"><span class="num">10,000</span><span class="den"><span class="nu-bar">ν</span> (cm<sup>-1</sup>)</span></span>
+              </div>
+              <div class="text-[11px] font-normal text-slate-600">
+                (<span class="nu-bar">ν</span>: 파수 [cm<sup>-1</sup>], <span class="math-var">λ</span>: 파장 [cm 또는 μm] &middot; 예: 3,000 cm<sup>-1</sup> &rarr; 10,000 / 3,000 &approx; <strong>3.33 μm</strong>)
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 장치 + 고해상도 SVG 도식 1 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2. 장치</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">IR 분광광도계 구성 순서 (UV-Vis와 순서 차이 주의) 및 부품별 특징</h2>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-xl p-3.5 text-center text-xs sm:text-sm font-extrabold tracking-wide">
+          ① 광원 &nbsp;&rarr;&nbsp; ② 시료용기 (창판) &nbsp;&rarr;&nbsp; ③ 파장선택기 &nbsp;&rarr;&nbsp; ④ 검출기
+          <span class="block text-[11px] font-normal text-amber-300 mt-1">
+            ※ UV-Vis 등 일반 분광광도계는 '광원 &rarr; 파장선택기 &rarr; 시료셀 &rarr; 검출기'이나, IR은 시료용기가 파장선택기 앞에 위치합니다.
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">구성 장치</th>
+                <th class="py-2.5 px-3 font-bold">세부 구성 및 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">1) 광원</td>
+                <td class="py-2.5 px-3"><strong>Nernst 램프 (glower)</strong>, <strong>Globar (탄화규소 막대)</strong>, <strong>백열선</strong> 등 <span class="text-rose-700 font-semibold">(※ 중수소등 · 텅스텐등 아님)</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">2) 시료용기 (창판)</td>
+                <td class="py-2.5 px-3"><strong>NaCl, KBr</strong> 등의 알칼리 할라이드 결정<br>
+                <span class="text-xs text-rose-700">※ 유리 · 석영은 적외선을 흡수하므로 사용 불가. 수용액 시료는 물이 셀을 녹이고 강한 적외선 흡수를 나타내므로 부적합.</span></td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">3) 파장선택기</td>
+                <td class="py-2.5 px-3">주로 <strong>회절격자 (grating)</strong> &gt; 프리즘 (prism)</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">4) 검출기</td>
+                <td class="py-2.5 px-3"><strong>열전기쌍 (thermocouple)</strong>, <strong>볼로미터 (bolometer)</strong> — 적외선은 열선이므로 시료에 흡수된 만큼 열량이 줄어들고, 이를 열전기쌍이 감지하여 전기신호로 변환합니다.<br>
+                <span class="text-xs text-indigo-800 font-semibold">* PbS (황화납): 근적외선(NIR) 열선에 쓰이는 검출기.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- HIGH-RES SVG 1: IR vs UV-Vis 광학 경로 비교 + 분자 진동 방식 6종 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. (A) IR vs UV-Vis 광학 경로 순서 비교 &nbsp;|&nbsp; (B) 분자 진동 방식 (신축진동 2종 · 변각진동 4종)</p>
+          <svg viewBox="0 0 820 310" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IR과 UV-Vis 광학 경로 순서 비교 및 분자 진동 방식 다이어그램">
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+              <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+              </marker>
+            </defs>
+
+            <!-- (A) 상단: IR vs UV-Vis 순서 비교 -->
+            <rect x="8" y="8" width="804" height="118" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="27" font-size="11.5" font-weight="800" fill="#1e293b">(A) IR 분광광도계 광학 경로 (시료용기가 파장선택기 앞에 위치) vs UV-Vis 비교</text>
+
+            <!-- IR 행 -->
+            <text x="22" y="56" font-size="11" font-weight="800" fill="#be123c">IR 순서:</text>
+            <rect x="92" y="37" width="145" height="32" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="164" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">광원 (Nernst/Globar)</text>
+            <line x1="239" y1="53" x2="264" y2="53" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+            <rect x="268" y="37" width="155" height="32" rx="7" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+            <text x="345" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">시료용기 (NaCl / KBr)</text>
+            <line x1="425" y1="53" x2="450" y2="53" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+            <rect x="454" y="37" width="155" height="32" rx="7" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="531" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">파장선택기 (회절격자)</text>
+            <line x1="611" y1="53" x2="636" y2="53" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+            <rect x="640" y="37" width="158" height="32" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="719" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">검출기 (열전기쌍/볼로미터)</text>
+
+            <!-- UV-Vis 비교 행 -->
+            <text x="22" y="102" font-size="10.5" font-weight="700" fill="#64748b">UV-Vis:</text>
+            <rect x="92" y="84" width="145" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="164" y="102" text-anchor="middle" font-size="9.5" fill="#475569">광원 (D₂ / 텅스텐등)</text>
+            <line x1="239" y1="98" x2="264" y2="98" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+            <rect x="268" y="84" width="155" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="345" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">파장선택기 (먼저 통과)</text>
+            <line x1="425" y1="98" x2="450" y2="98" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+            <rect x="454" y="84" width="155" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="531" y="102" text-anchor="middle" font-size="9.5" fill="#475569">시료셀 (석영 / 유리)</text>
+            <line x1="611" y1="98" x2="636" y2="98" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+            <rect x="640" y="84" width="158" height="28" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="719" y="102" text-anchor="middle" font-size="9.5" fill="#475569">검출기 (광전증배관 PMT)</text>
+
+            <!-- (B) 하단: 분자 진동 방식 6종 -->
+            <rect x="8" y="136" width="804" height="166" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="156" font-size="11.5" font-weight="800" fill="#1e293b">(B) 분자의 진동 방식 — 신축진동 (결합 길이 변화, 파수↑) vs 변각진동 (결합 각도 변화, 면내/면외)</text>
+
+            <!-- 6개 카드 (폭 122px씩) -->
+            <!-- 1. 대칭 신축 -->
+            <rect x="20" y="168" width="122" height="122" rx="9" fill="#ffffff" stroke="#818cf8" stroke-width="1.4"/>
+            <text x="81" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">대칭 신축</text>
+            <line x1="81" y1="212" x2="54" y2="246" stroke="#334155" stroke-width="2"/>
+            <line x1="81" y1="212" x2="108" y2="246" stroke="#334155" stroke-width="2"/>
+            <circle cx="81" cy="212" r="10" fill="#4f46e5"/><text x="81" y="216" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">C</text>
+            <circle cx="54" cy="246" r="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="54" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#312e81">H</text>
+            <circle cx="108" cy="246" r="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="108" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#312e81">H</text>
+            <line x1="48" y1="254" x2="38" y2="266" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+            <line x1="114" y1="254" x2="124" y2="266" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+            <text x="81" y="283" text-anchor="middle" font-size="8.5" fill="#64748b">동시 늘어남/줄어듦</text>
+
+            <!-- 2. 비대칭 신축 -->
+            <rect x="152" y="168" width="122" height="122" rx="9" fill="#ffffff" stroke="#818cf8" stroke-width="1.4"/>
+            <text x="213" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">비대칭 신축</text>
+            <line x1="213" y1="212" x2="186" y2="246" stroke="#334155" stroke-width="2"/>
+            <line x1="213" y1="212" x2="240" y2="246" stroke="#334155" stroke-width="2"/>
+            <circle cx="213" cy="212" r="10" fill="#4f46e5"/><text x="213" y="216" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">C</text>
+            <circle cx="186" cy="246" r="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="186" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#312e81">H</text>
+            <circle cx="240" cy="246" r="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="240" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#312e81">H</text>
+            <line x1="180" y1="254" x2="170" y2="266" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+            <line x1="246" y1="254" x2="236" y2="242" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+            <text x="213" y="283" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4338ca">진동수: 비대칭 &gt; 대칭</text>
+
+            <!-- 3. 면내 가위질 -->
+            <rect x="284" y="168" width="122" height="122" rx="9" fill="#ffffff" stroke="#fb7185" stroke-width="1.4"/>
+            <text x="345" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">면내 가위질</text>
+            <line x1="345" y1="212" x2="318" y2="246" stroke="#334155" stroke-width="2"/>
+            <line x1="345" y1="212" x2="372" y2="246" stroke="#334155" stroke-width="2"/>
+            <circle cx="345" cy="212" r="10" fill="#e11d48"/><text x="345" y="216" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">C</text>
+            <circle cx="318" cy="246" r="8" fill="#ffe4e6" stroke="#e11d48"/><text x="318" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9f1239">H</text>
+            <circle cx="372" cy="246" r="8" fill="#ffe4e6" stroke="#e11d48"/><text x="372" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9f1239">H</text>
+            <line x1="322" y1="262" x2="338" y2="262" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+            <line x1="368" y1="262" x2="352" y2="262" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+            <text x="345" y="283" text-anchor="middle" font-size="8.5" fill="#64748b">Scissoring (면내)</text>
+
+            <!-- 4. 면내 좌우흔듦 -->
+            <rect x="416" y="168" width="122" height="122" rx="9" fill="#ffffff" stroke="#fb7185" stroke-width="1.4"/>
+            <text x="477" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#9f1239">면내 좌우흔듦</text>
+            <line x1="477" y1="212" x2="450" y2="246" stroke="#334155" stroke-width="2"/>
+            <line x1="477" y1="212" x2="504" y2="246" stroke="#334155" stroke-width="2"/>
+            <circle cx="477" cy="212" r="10" fill="#e11d48"/><text x="477" y="216" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">C</text>
+            <circle cx="450" cy="246" r="8" fill="#ffe4e6" stroke="#e11d48"/><text x="450" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9f1239">H</text>
+            <circle cx="504" cy="246" r="8" fill="#ffe4e6" stroke="#e11d48"/><text x="504" y="249" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9f1239">H</text>
+            <line x1="444" y1="262" x2="460" y2="262" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+            <line x1="498" y1="262" x2="514" y2="262" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+            <text x="477" y="283" text-anchor="middle" font-size="8.5" fill="#64748b">Rocking (면내)</text>
+
+            <!-- 5. 면외 앞뒤흔듦 -->
+            <rect x="548" y="168" width="122" height="122" rx="9" fill="#ffffff" stroke="#34d399" stroke-width="1.4"/>
+            <text x="609" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">면외 앞뒤흔듦</text>
+            <line x1="609" y1="212" x2="582" y2="246" stroke="#334155" stroke-width="2"/>
+            <line x1="609" y1="212" x2="636" y2="246" stroke="#334155" stroke-width="2"/>
+            <circle cx="609" cy="212" r="10" fill="#059669"/><text x="609" y="216" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">C</text>
+            <circle cx="582" cy="246" r="9" fill="#d1fae5" stroke="#059669"/><text x="582" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">+</text>
+            <circle cx="636" cy="246" r="9" fill="#d1fae5" stroke="#059669"/><text x="636" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">+</text>
+            <text x="609" y="283" text-anchor="middle" font-size="8.5" fill="#64748b">Wagging (면외, 같은방향)</text>
+
+            <!-- 6. 면외 꼬임 -->
+            <rect x="680" y="168" width="122" height="122" rx="9" fill="#ffffff" stroke="#34d399" stroke-width="1.4"/>
+            <text x="741" y="185" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">면외 꼬임</text>
+            <line x1="741" y1="212" x2="714" y2="246" stroke="#334155" stroke-width="2"/>
+            <line x1="741" y1="212" x2="768" y2="246" stroke="#334155" stroke-width="2"/>
+            <circle cx="741" cy="212" r="10" fill="#059669"/><text x="741" y="216" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">C</text>
+            <circle cx="714" cy="246" r="9" fill="#d1fae5" stroke="#059669"/><text x="714" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">+</text>
+            <circle cx="768" cy="246" r="9" fill="#d1fae5" stroke="#059669"/><text x="768" y="250" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">-</text>
+            <text x="741" y="283" text-anchor="middle" font-size="8.5" fill="#64748b">Twisting (면외, 반대방향)</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 원리 — 분자의 진동 & Hooke의 법칙 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3. 원리</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">분자의 진동 · IR 활성 조건 · 피크 성질 · Hooke의 법칙</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">1) 진동의 종류 &amp; 2) 특징</h3>
+            <p>• <strong>신축진동 (stretching vibration):</strong> 동일 결합축 상에 있는 2개 원자 사이의 거리가 증가 또는 감소 (대칭 신축 / 비대칭 신축; 진동수: <strong>비대칭 신축 &gt; 대칭 신축</strong>).</p>
+            <p>• <strong>변각진동 (bending vibration):</strong> 원자의 결합축 상 위치가 변화, 즉 3개 이상의 원자가 이루는 <strong>결합각도</strong>가 변화 (면내: 가위질 scissoring, 좌우흔듦 rocking / 면외: 앞뒤흔듦 wagging, 꼬임 twisting).</p>
+            <p>• <strong>에너지 · 진동수 · 파수:</strong> <strong>신축진동 &gt; 변각진동</strong> &nbsp;|&nbsp; <strong>삼중결합 &gt; 이중결합 &gt; 단일결합</strong>.</p>
+            <p>• <strong>공명 흡수:</strong> 분자가 진동하고 있는 결합과 똑같은 진동수의 적외선이 조사되면 에너지가 흡수되어 분자의 <strong>진동폭이 커지며</strong>, 다시 바닥상태로 돌아가면서 열로 방출됩니다.</p>
+            <p>• <strong>IR 활성 조건:</strong> 진동 중 <strong>쌍극자 모멘트 (dipole moment)를 변화</strong>시키는 진동만 적외선 흡수를 일으킵니다. 따라서 단일원자 분자(He 등)나 동일원자로 된 2원자 분자(O<sub>2</sub>, N<sub>2</sub>, Cl<sub>2</sub> 등)는 IR 스펙트럼 측정이 불가합니다.</p>
+            <p>• <strong>흡수 세기:</strong> 쌍극자 모멘트 변화가 클수록 흡수가 강하게 일어납니다. 탄화수소(C-H, C-C)의 흡수대는 약하지만, 전기음성도가 큰 원자를 연결하는 결합(<strong>C-N, C-O, C=O, C=N</strong>)의 흡수대는 매우 강합니다.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">3) IR 피크의 성질</h3>
+            <p>• <strong>흡수피크 강도 (술빵 원문 · 연습문제 14-12 기준):</strong> <strong>변각진동 피크 &gt; 신축진동 피크</strong> <span class="text-slate-500">(참고: 파수·진동수 자체는 신축 &gt; 변각)</span>.</p>
+            <p>• <strong>배음 (overtone):</strong> 배음의 흡수대는 원래(기준진동)의 흡수대보다 <strong>강도가 약해집니다</strong>.</p>
+            <p>• <strong>관찰 피크:</strong> 기준진동 외에도 <strong>배음 (overtone)</strong>, <strong>결합음 (combination band)</strong> 등의 진동에 의한 피크가 더 관찰됩니다.</p>
+            <p>• <strong>이론적 기준진동 피크 수:</strong> 비선형 분자 = <strong>3<span class="math-var">n</span> - 6</strong>, 선형 분자 = <strong>3<span class="math-var">n</span> - 5</strong> (<span class="math-var">n</span>: 분자를 구성하는 원자 수).</p>
+            <p>• <strong>대칭성과 이성질체:</strong> 비슷한 구조라도 <strong>비대칭 분자가 대칭 분자보다 더 많은 피크</strong>를 보이므로(지문영역) 정성적 확인에 유용합니다. <strong>거울상 이성질체</strong>는 물리적·분광학적(IR) 성질이 같아 <strong>IR 스펙트럼이 서로 동일</strong>합니다.</p>
+          </div>
+        </div>
+
+        <!-- 4) Hooke의 법칙 -->
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-3 text-sm">
+          <h3 class="font-extrabold text-indigo-950 text-base">4) Hooke의 법칙과 유기화합물 작용기의 파수 (cm<sup>-1</sup>) 영향 인자 4가지</h3>
+          <div class="bg-white border border-indigo-200 rounded-xl p-3.5 text-center math-eq text-indigo-950 text-base">
+            <span class="nu-bar">ν</span> =
+            <span class="frac"><span class="num">1</span><span class="den">2π<span class="math-var">c</span></span></span>
+            &times;
+            <span class="sqrt-wrap">
+              <span class="sqrt-radical">&radic;</span>
+              <span class="sqrt-body"><span class="frac"><span class="num"><span class="math-var">k</span></span><span class="den"><span class="math-var">μ</span></span></span></span>
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="nu-bar">ν</span>:</strong> 진동 파수 (cm<sup>-1</sup>)</span>
+            <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">c</span>:</strong> 광속도 (cm/s)</span>
+            <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">k</span>:</strong> 결합의 힘상수 (결합 세기·차수에 비례)</span>
+            <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">μ</span>:</strong> 환산질량 = (<span class="math-var">m</span><sub>1</sub> &times; <span class="math-var">m</span><sub>2</sub>) / (<span class="math-var">m</span><sub>1</sub> + <span class="math-var">m</span><sub>2</sub>)</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-800 pt-1">
+            <div class="bg-white border border-indigo-100 rounded-lg p-3"><strong>① 환산질량 (<span class="math-var">μ</span>):</strong> 같은 차수 결합에서 <span class="math-var">μ</span> &uarr; (결합 원자 질량 증가) &rarr; 진동 파수 <strong>&darr;</strong></div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-3"><strong>② 공명구조:</strong> 공명 시 결합차수·힘상수(<span class="math-var">k</span>) 감소 &rarr; 진동 파수 <strong>&darr;</strong></div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-3"><strong>③ 혼성궤도:</strong> <strong>sp<sup>3</sup> &lt; sp<sup>2</sup> &lt; sp</strong> 순서로 진동 파수 <strong>&uarr;</strong> (예: -C-H &lt; =C-H &lt; &equiv;C-H)</div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-3"><strong>④ 결합차수:</strong> 결합차수 &uarr; (힘상수 <span class="math-var">k</span> &uarr;) &rarr; 진동 파수 <strong>&uarr;</strong> (C-C &lt; C=C &lt; C&equiv;C)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 시료의 조제법 (8가지) ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4. 시료 조제법</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">IR 시료의 조제법 8가지 (고체 · 액체 · 기체 모두 측정 가능)</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">순수하고 충분히 건조된 시료를 사용하며, 고체·액체뿐만 아니라 <strong>기체 시료도 모두 측정 가능</strong>합니다.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">① KBr 디스크법</p>
+            <p class="text-slate-600 mt-1">고체 시료를 KBr과 혼합·가압 성형. 제습 환경에서 실험하여 수분에 의한 피크 방지.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">② 용액법</p>
+            <p class="text-slate-600 mt-1">검액을 액체용 고정셀에 넣고 용매와 대조하여 측정.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">③ 페이스트법</p>
+            <p class="text-slate-600 mt-1">고체 시료를 누졸(Nujol) 등 유동파라핀으로 반죽하여 측정.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">④ 액막법 (샌드위치법)</p>
+            <p class="text-slate-600 mt-1">NaCl/KBr 창판 사이에 순수 액체 시료를 얇게 끼워 측정.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">⑤ 박막법</p>
+            <p class="text-slate-600 mt-1">고분자 등 시료를 얇은 막(필름)으로 만들어 측정.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">⑥ 기체검체 측정법</p>
+            <p class="text-slate-600 mt-1">기체 시료를 전용 기체셀에 채워 측정.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">⑦ ATR법</p>
+            <p class="text-slate-600 mt-1">Attenuated Total Reflectance (감쇠전반사법). 별도 전처리 없이 표면 측정.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="font-bold text-indigo-900">⑧ 확산반사법</p>
+            <p class="text-slate-600 mt-1">분말 등 고체 시료 표면의 확산 반사광을 모아 측정.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 5: 적외선 흡수스펙트럼의 응용 + SVG 2 ==================== -->
+      <article id="sec-5" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5. 스펙트럼 응용</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">3대 영역 · 주요 작용기 흡수 파수표 · 대한민국약전 확인시험</h2>
+        </div>
+
+        <!-- 3대 영역 표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">영역 구분</th>
+                <th class="py-2.5 px-3 font-bold w-1/4">파수 범위 (cm<sup>-1</sup>)</th>
+                <th class="py-2.5 px-3 font-bold">특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-indigo-900">작용기 영역</td>
+                <td class="py-2.5 px-3 font-semibold">4,000 ~ 1,300 cm<sup>-1</sup></td>
+                <td class="py-2.5 px-3">작용기 대부분이 주로 <strong>신축진동</strong>에 의해 흡수</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="py-2.5 px-3 font-bold text-amber-900">지문 영역</td>
+                <td class="py-2.5 px-3 font-semibold">1,300 ~ 900 cm<sup>-1</sup></td>
+                <td class="py-2.5 px-3">진동 양식의 상호작용으로 복잡한 흡수형태, 모든 화합물에서 서로 다른 특징적 영역</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-emerald-900">작용기 영역 (변각)</td>
+                <td class="py-2.5 px-3 font-semibold">900 ~ 650 cm<sup>-1</sup></td>
+                <td class="py-2.5 px-3">방향족과 heteroaromatic 화합물의 <strong>C-H 변각진동</strong>에 의한 약한 흡수</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 주요 작용기 흡수 파수표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">작용기</th>
+                <th class="py-2.5 px-3 font-bold w-1/4">흡수 파수 (cm<sup>-1</sup>)</th>
+                <th class="py-2.5 px-3 font-bold">피크 형태 및 세부 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2 px-3 font-bold">O-H (알코올·카르복실산)</td>
+                <td class="py-2 px-3 font-semibold text-indigo-700">3,400 ~ 2,400</td>
+                <td class="py-2 px-3">수소결합에 의한 <strong>넓은 (broad) 흡수</strong></td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold">N-H (아민·아마이드)</td>
+                <td class="py-2 px-3 font-semibold text-indigo-700">3,550 ~ 3,200</td>
+                <td class="py-2 px-3"><strong>1차 아민 (-NH<sub>2</sub>): 2개 흡수띠</strong>, 2차 아민 (-NH-): 단일 흡수띠, 3차 아민: 없음</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold">C-H (방향족)</td>
+                <td class="py-2 px-3 font-semibold">3,150 ~ 3,000</td>
+                <td class="py-2 px-3">흡수 있으나 넓지 않음</td>
+              </tr>
+              <tr class="bg-rose-50/40">
+                <td class="py-2 px-3 font-bold text-rose-900">C=O (카르보닐기)</td>
+                <td class="py-2 px-3 font-bold text-rose-700">1,820 ~ 1,660</td>
+                <td class="py-2 px-3"><strong>매우 강하고 날카로운 흡수</strong> (케톤 1,715 중심 &rarr; 알데히드·에스테르·산무수물 순 증가 / 카르복실산·아마이드[약 1,630~1,690] 순 감소)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold">C=C</td>
+                <td class="py-2 px-3 font-semibold">1,650 근처</td>
+                <td class="py-2 px-3">이중결합 신축진동 흡수</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold">C-O</td>
+                <td class="py-2 px-3 font-semibold">1,300 ~ 1,000</td>
+                <td class="py-2 px-3">약하고 날카로운 흡수</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>2) 확인시험:</strong> 대한민국약전(KP)에서 의약품의 <strong>'확인시험'</strong>에 널리 이용됩니다 (표준품과 흡수파수 및 흡수강도 비교).
+        </div>
+
+        <!-- HIGH-RES SVG 2: 4,000 ~ 650 cm⁻¹ IR 스펙트럼 영역 지도 및 주요 피크 모양 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. 4,000 ~ 650 cm<sup>-1</sup> 적외선(IR) 스펙트럼 영역 지도 및 주요 작용기별 피크 모양</p>
+          <svg viewBox="0 0 820 265" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4000에서 650 파수 적외선 스펙트럼 영역 지도 및 주요 작용기 피크">
+            <!-- 배경 영역 3분할 (X: 55 -> 4000, 790 -> 400, 약 0.204px per cm-1) -->
+            <!-- 4000~1300: x=55 ~ 606 / 1300~900: x=606 ~ 688 / 900~650: x=688 ~ 739 -->
+            <rect x="55" y="30" width="551" height="175" fill="#eef2ff" opacity="0.45"/>
+            <rect x="606" y="30" width="82" height="175" fill="#fef3c7" opacity="0.65"/>
+            <rect x="688" y="30" width="102" height="175" fill="#ecfdf5" opacity="0.55"/>
+
+            <!-- 영역 라벨 -->
+            <text x="330" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#312e81">작용기 영역 (4,000 ~ 1,300 cm⁻¹ · 주로 신축진동)</text>
+            <text x="647" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">지문 영역</text>
+            <text x="740" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">C-H 변각</text>
+
+            <!-- 상단 기준선 (%T = 100% 근처, y=46) -->
+            <!-- 넓은 O-H (3400~2400: x=177~381) + 2개 N-H (3550~3200: x=147~218) + C=O (1715: x=521) + C=C (1650: x=535) + 지문/변각 피크 -->
+            <path d="M 55 46 L 135 46
+                     L 152 108 L 164 62 L 176 112 L 190 48
+                     C 210 155, 295 162, 345 48
+                     L 488 48
+                     L 516 190 L 526 52
+                     L 538 118 L 548 52
+                     L 606 52
+                     L 618 145 L 628 72 L 642 158 L 656 80 L 672 136 L 688 55
+                     L 708 110 L 722 60 L 745 118 L 762 52 L 790 50"
+                  fill="none" stroke="#1e293b" stroke-width="2.4"/>
+
+            <!-- 주요 피크 주석 -->
+            <g font-size="9.5" font-weight="800" text-anchor="middle">
+              <text x="164" y="130" fill="#4338ca">N-H (1차: 2개)</text>
+              <text x="268" y="176" fill="#0f766e">O-H (3400~2400 넓은 흡수)</text>
+              <text x="516" y="202" fill="#be123c">C=O (1820~1660 강함)</text>
+              <text x="556" y="134" fill="#475569">C=C</text>
+              <text x="647" y="176" fill="#b45309">C-O / 지문</text>
+            </g>
+
+            <!-- 좌표축 -->
+            <line x1="55" y1="205" x2="795" y2="205" stroke="#334155" stroke-width="2"/>
+            <line x1="55" y1="28" x2="55" y2="205" stroke="#334155" stroke-width="2"/>
+
+            <!-- Y축 라벨 -->
+            <text x="48" y="48" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">100%</text>
+            <text x="48" y="204" text-anchor="end" font-size="9.5" font-weight="700" fill="#475569">0%</text>
+            <text x="18" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b" transform="rotate(-90 18 118)">투과율 (%T)</text>
+
+            <!-- X축 눈금 -->
+            <g font-size="10" font-weight="700" fill="#334155" text-anchor="middle">
+              <text x="55" y="222">4000</text>
+              <text x="259" y="222">3000</text>
+              <text x="463" y="222">2000</text>
+              <text x="606" y="222">1300</text>
+              <text x="688" y="222">900</text>
+              <text x="739" y="222">650</text>
+              <text x="790" y="222">400</text>
+            </g>
+            <text x="425" y="248" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">파수 (cm⁻¹) — 고파수(단파장) &rarr; 저파수(장파장)</text>
+          </svg>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 41문항 풀기 &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 전체 (41문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 7문항 풀기 &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 전체 (7문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+        <button onclick="setPenColor('#059669')" id="pen-green"
+          class="w-6 h-6 rounded-full bg-emerald-600 transition" title="초록"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 14장 전체 (14-1 ~ 14-21, 총 41문항)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "14-1", type: "OX", question: "적외부스펙트럼측정법에서는 분자 진동에 관한 정보를 얻을 수 있다.", options: ["O", "X"], answer: 0, explanation: "적외선(IR)은 분자의 진동 운동(및 회전 운동) 전이를 일으키므로 분자 진동에 관한 정보를 얻습니다." },
+      { id: "14-2", type: "MC", question: "적외선구간에서 흡수되는 빛의 파장(또는 파수)은 전체 분자의 크기나 분자 내 다른 구조와는 별로 관계없이 분자 내의 원자간 결합에 특징적인 것으로, 원자결합의 종류나 분자 내의 ( &nbsp;&nbsp;&nbsp; )에 대한 정보를 얻을 수 있다.", options: ["① 작용기 (관능기)", "② 분자량", "③ 광학이성질체", "④ 이온세기"], answer: 0, explanation: "적외선 스펙트럼은 원자간 결합의 종류와 분자 내 작용기(관능기)에 대한 정보를 제공합니다." },
+      { id: "14-3", type: "OX", question: "적외부스펙트럼측정법은 일반적으로 파수 4000~400 cm<sup>-1</sup>의 범위에서 측정하며 그 파장은 2.5~25 μm에 해당한다.", options: ["O", "X"], answer: 0, explanation: "파장(μm) = 10,000 / 파수(cm<sup>-1</sup>)이므로 4,000 cm<sup>-1</sup>은 2.5 μm, 400 cm<sup>-1</sup>은 25 μm에 해당합니다." },
+      { id: "14-4-(1)", type: "OX", question: "적외선 흡수 스펙트럼은 X축에 투과율 또는 흡광도를, Y축에 파수로 나타낸다.", options: ["O", "X"], answer: 1, explanation: "X축이 파수(cm<sup>-1</sup>)이고, Y축이 투과율(%T) 또는 흡광도(A)입니다." },
+      { id: "14-4-(2)", type: "OX", question: "시료용기로 사용하는 창판의 재료는 NaCl 또는 KBr가 많이 사용된다.", options: ["O", "X"], answer: 0, explanation: "유리나 석영은 적외선을 흡수하므로 적외선에 투명한 NaCl, KBr 등의 알칼리 할라이드 결정을 사용합니다." },
+      { id: "14-4-(3)", type: "OX", question: "적외부스펙트럼측정법으로 기체 시료의 측정은 할 수 없다.", options: ["O", "X"], answer: 1, explanation: "적외부스펙트럼측정법은 고체·액체뿐만 아니라 기체 시료도 전용 기체셀을 이용해 측정할 수 있습니다." },
+      { id: "14-4-(4)", type: "OX", question: "변각진동이 신축진동보다 높은 파수에서 흡수가 일어난다.", options: ["O", "X"], answer: 1, explanation: "신축진동이 변각진동보다 더 큰 에너지가 필요하므로 더 높은 진동수·파수에서 흡수가 일어납니다." },
+      { id: "14-4-(5)", type: "OX", question: "탄소의 결합 중에 단일결합보다는 이중결합이 높은 파수에서 흡수가 일어난다.", options: ["O", "X"], answer: 0, explanation: "결합차수가 증가할수록 힘상수(k)가 커져 진동 파수가 증가합니다 (C-C < C=C < C≡C)." },
+      { id: "14-5-(1)", type: "OX", question: "적외선 흡수 스펙트럼을 해석하여 물질의 확인 또는 정량에 이용한다.", options: ["O", "X"], answer: 0, explanation: "적외선 스펙트럼은 물질의 확인(정성) 및 제한적으로 정량에도 이용됩니다." },
+      { id: "14-5-(2)", type: "OX", question: "4000~1300 cm<sup>-1</sup> 영역은 지문영역으로 화합물의 특징적인 영역이다.", options: ["O", "X"], answer: 1, explanation: "4,000~1,300 cm<sup>-1</sup>은 작용기 영역이고, 지문영역은 1,300~900 cm<sup>-1</sup>입니다." },
+      { id: "14-5-(3)", type: "OX", question: "적외선 분광광도법으로는 쌍극자모멘트를 가지고 있는 시료만 측정 가능하다.", options: ["O", "X"], answer: 0, explanation: "진동 시 쌍극자 모멘트(dipole moment)의 변화가 일어나는 시료만 적외선을 흡수합니다." },
+      { id: "14-5-(4)", type: "OX", question: "적외선 분광광도법의 광원으로는 중수소 램프(deuterium lamp)를 사용한다.", options: ["O", "X"], answer: 1, explanation: "중수소 램프는 자외선(UV) 광원이며, 적외선 광원으로는 Nernst 램프, Globar, 백열선 등을 사용합니다." },
+      { id: "14-6", type: "OX", question: "분광광도법을 이용하여 유기의약품 원료의 작용기를 확인하고자 할 때 적외부스펙트럼측정법을 이용하여 구조를 확인하는 방법이 일반적으로 적용된다.", options: ["O", "X"], answer: 0, explanation: "IR은 유기화합물 내 작용기 확인과 유기의약품 원료 확인시험에 널리 적용됩니다." },
+      { id: "14-7", type: "OX", question: "적외부스펙트럼측정법은 분자의 진동, 회전에 해당하는 에너지를 주로 이용한다.", options: ["O", "X"], answer: 0, explanation: "적외선은 분자의 진동 운동(및 수반되는 회전 운동) 전이 에너지를 이용합니다." },
+      { id: "14-8", type: "OX", question: "적외부스펙트럼측정법은 유기의약품에 존재하는 특정 관능기를 확인하는데 유용하다.", options: ["O", "X"], answer: 0, explanation: "관능기별로 고유한 흡수 파수대가 나타나므로 특정 관능기 확인에 유용합니다." },
+      { id: "14-9", type: "OX", question: "적외부스펙트럼측정법에서 측정되는 빛과 시료와의 상호작용은 최외각 전자의 전이이다.", options: ["O", "X"], answer: 1, explanation: "최외각 전자 전이는 UV-Vis·형광·원자분광법이며, IR은 분자의 진동운동 전이입니다." },
+      { id: "14-10-(1)", type: "OX", question: "신축진동은 3개 이상의 원자가 형성하는 결합각도가 변화하는 진동이다.", options: ["O", "X"], answer: 1, explanation: "신축진동은 결합축 상의 두 원자 간 거리가 변하는 진동이며, 결합각도 변화는 변각진동입니다." },
+      { id: "14-10-(2)", type: "OX", question: "진동하고 있는 결합에 같은 진동수의 적외선이 조사되면 분자 진동의 진폭이 작아진다.", options: ["O", "X"], answer: 1, explanation: "같은 진동수의 적외선이 조사되면 공명 흡수가 일어나 분자 진동의 진폭이 커집니다." },
+      { id: "14-10-(3)", type: "OX", question: "비대칭 신축진동이 대칭 신축진동보다 높은 진동수에서 일어난다.", options: ["O", "X"], answer: 0, explanation: "일반적으로 비대칭 신축진동이 대칭 신축진동보다 더 높은 진동수(파수)에서 일어납니다." },
+      { id: "14-10-(4)", type: "OX", question: "일반적으로 변각진동이 신축진동보다 높은 진동수를 갖는다.", options: ["O", "X"], answer: 1, explanation: "일반적으로 신축진동이 변각진동보다 더 높은 에너지·진동수를 갖습니다." },
+      { id: "14-10-(5)", type: "OX", question: "면외 변각진동으로 앞뒤흔듦 진동과 꼬임 진동이 있다.", options: ["O", "X"], answer: 0, explanation: "면외 변각진동에는 앞뒤흔듦(wagging)과 꼬임(twisting)이, 면내 변각진동에는 가위질(scissoring)과 좌우흔듦(rocking)이 있습니다." },
+      { id: "14-11", type: "OX", question: "3000 cm<sup>-1</sup>에 해당하는 파장은 약 3.33 μm이다.", options: ["O", "X"], answer: 0, explanation: "λ(μm) = [1 / 3000] × 10,000 ≈ 3.33 μm입니다." },
+      { id: "14-12-(1)", type: "OX", question: "일반적으로 변각진동에 의한 피크가 신축진동에 의한 피크보다 강하게 나타난다.", options: ["O", "X"], answer: 0, explanation: "요약집 14-12 원문 정답 및 술빵 원문 기준 O입니다. (참고: 진동수·파수 자체는 신축 > 변각)" },
+      { id: "14-12-(2)", type: "OX", question: "일반적으로 배음의 흡수대가 원래의 흡수대보다 더 강하게 나타난다.", options: ["O", "X"], answer: 1, explanation: "배음(overtone)의 흡수대는 원래(기준진동)의 흡수대보다 강도가 약하게 나타납니다." },
+      { id: "14-12-(3)", type: "OX", question: "기준진동이란 적외부스펙트럼측정법에 의해서 관찰되는 피크들을 통칭하는 말이다.", options: ["O", "X"], answer: 1, explanation: "IR 스펙트럼에는 기준진동 외에도 배음(overtone), 결합음(combination band) 등의 피크가 더 관찰됩니다." },
+      { id: "14-12-(4)", type: "OX", question: "비슷한 구조이더라도 대칭인 분자가 비대칭인 분자보다 더 많은 피크를 보인다.", options: ["O", "X"], answer: 1, explanation: "비대칭 분자가 대칭 분자보다 쌍극자 모멘트 변화가 일어나는 진동 양식이 많아 더 많은 피크를 보입니다." },
+      { id: "14-13-(1)", type: "OX", question: "적외부스펙트럼측정법 장치는 광원-시료용기-파장선택기-검출기의 순으로 구성된다.", options: ["O", "X"], answer: 0, explanation: "IR 분광광도계는 UV-Vis와 달리 시료용기가 파장선택기 앞에 위치합니다." },
+      { id: "14-13-(2)", type: "OX", question: "적외부스펙트럼측정법의 광원으로 중수소등이 사용된다.", options: ["O", "X"], answer: 1, explanation: "IR 광원으로는 Nernst등, Globar, 백열선 등이 사용됩니다." },
+      { id: "14-13-(3)", type: "OX", question: "적외부스펙트럼측정법의 시료용기로 NaCl을 사용할 수 있다.", options: ["O", "X"], answer: 0, explanation: "NaCl, KBr 등의 알칼리 할라이드 결정은 적외선을 투과시키므로 시료용기 창판으로 사용합니다." },
+      { id: "14-13-(4)", type: "OX", question: "적외부스펙트럼측정법의 검출기는 입사광에 대하여 직각 방향에 위치한다.", options: ["O", "X"], answer: 1, explanation: "검출기가 입사광에 대해 직각(90°) 방향에 위치하는 것은 형광광도계입니다." },
+      { id: "14-14-(1)", type: "OX", question: "같은 차수의 결합에서는 환산질량이 클수록 진동 파수는 작아진다.", options: ["O", "X"], answer: 0, explanation: "Hooke의 법칙에서 환산질량(μ)이 분모에 있으므로 μ가 클수록 진동 파수는 작아집니다." },
+      { id: "14-14-(2)", type: "OX", question: "공명구조인 경우, C=O의 진동 파수는 증가한다.", options: ["O", "X"], answer: 1, explanation: "공명구조가 있으면 이중결합 성격(힘상수 k)과 진동 에너지준위가 낮아져 진동 파수가 감소합니다." },
+      { id: "14-14-(3)", type: "OX", question: "혼성궤도의 변화에 따라서 sp<sup>3</sup>, sp<sup>2</sup>, sp 순서로 진동 파수가 증가한다.", options: ["O", "X"], answer: 0, explanation: "s-성격이 커질수록 결합이 강해지므로 sp<sup>3</sup> < sp<sup>2</sup> < sp 순서로 진동 파수가 증가합니다." },
+      { id: "14-14-(4)", type: "OX", question: "결합의 차수가 증가할수록 진동 파수는 감소한다.", options: ["O", "X"], answer: 1, explanation: "결합차수가 증가하면 힘상수(k)가 커지므로 진동 파수는 증가합니다." },
+      { id: "14-15", type: "OX", question: "아스피린의 적외부스펙트럼측정법에서 3400~2400 cm<sup>-1</sup>에서 넓은 흡수를 보이는 작용기는 O-H(원문: 알코올성 OH)이다.", options: ["O", "X"], answer: 0, explanation: "3400~2400 cm<sup>-1</sup>의 넓은 흡수는 O-H 신축진동입니다. (C=O: 1820~1660 강한 흡수, C=C: 1650 근처, C-O: 1300~1000 약하고 날카로운 흡수, 방향족 C-H: 3150~3000 넓지 않음)" },
+      { id: "14-16", type: "OX", question: "'구아이페네신 원료의약품 및 이 표준품을 건조하여 적외부스펙트럼측정법의 브롬화칼륨 정제법에 따라 측정할 때 같은 파수에서 같은 강도의 흡수를 나타낸다'는 것은 '정량법'에 대한 실험방법을 설명한 것이다.", options: ["O", "X"], answer: 1, explanation: "표준품과 검체의 흡수 파수 및 강도 일치를 비교하는 것은 대한민국약전의 <strong>'확인시험'</strong>에 대한 설명입니다." },
+      { id: "14-17", type: "OX", question: "단일원자 분자나 동일원자로 된 2원자 분자의 고유한 적외부스펙트럼을 측정할 수 있다.", options: ["O", "X"], answer: 1, explanation: "쌍극자 모멘트 변화가 없는 단일원자 분자(He 등)나 동일원자 2원자 분자(O<sub>2</sub>, N<sub>2</sub> 등)는 IR 불활성으로 측정할 수 없습니다." },
+      { id: "14-18", type: "OX", question: "대한민국약전에서 적외부스펙트럼측정법에 의한 흡수파수(cm<sup>-1</sup>)와 강도는 의약품의 확인에 중요하게 이용된다.", options: ["O", "X"], answer: 0, explanation: "대한민국약전에서 IR 스펙트럼의 파수와 강도 비교는 유기의약품 확인시험에 널리 이용됩니다." },
+      { id: "14-19", type: "MC", question: "이소발레르산 ((CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>COOH)의 적외부스펙트럼에서 1710 cm<sup>-1</sup>에서 강한 흡수대를 확인할 수 있었다. 이에 해당하는 분자 내의 작용기는?", options: ["① C=O", "② C-H", "③ C-C", "④ O-H"], answer: 0, explanation: "1820~1660 cm<sup>-1</sup> 영역의 강한 흡수대(1710 cm<sup>-1</sup>)는 카르보닐기(C=O) 신축진동에 해당합니다." },
+      { id: "14-20", type: "MC", question: "프로피온아미드 (CH<sub>3</sub>CH<sub>2</sub>CONH<sub>2</sub>)의 적외부스펙트럼에서 3200~3400 cm<sup>-1</sup> 주변에서 강한 두 개의 신호가 겹치는 흡수띠를 보인다. 이에 해당하는 분자 내의 작용기는?", options: ["① -NH<sub>2</sub>", "② C=O", "③ -CH<sub>3</sub>", "④ C-C"], answer: 0, explanation: "3200~3550 cm<sup>-1</sup>에서 2개의 흡수띠(대칭·비대칭 신축)를 나타내는 것은 1차 아민/아마이드의 <strong>-NH<sub>2</sub></strong>입니다. (2차 아민은 1개, 3차 아민은 없음)" },
+      { id: "14-21", type: "OX", question: "적외부스펙트럼측정법에서 사용되는 시료는 주로 고체 또는 액체이나 기체인 경우에도 측정할 수 있다.", options: ["O", "X"], answer: 0, explanation: "고체·액체뿐만 아니라 기체 시료도 기체검체 측정법으로 측정할 수 있습니다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 14장 전체 (총 7문항, SVG 포함)
+    // =========================================================================
+    const svg73_9 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <p class="text-[11px] font-bold text-slate-600 mb-1.5">📊 [73회 9번 참고 스펙트럼] 투과도가 전 영역에서 바닥에 붙어 주요 흡수대 구분이 어려운 상태</p>
+        <svg viewBox="0 0 480 130" class="w-full h-auto max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="12" width="420" height="90" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+          <path d="M 40 24 L 68 88 L 110 96 L 170 98 L 210 92 L 260 99 L 330 98 L 380 94 L 440 99 L 460 90" fill="none" stroke="#be123c" stroke-width="2.2"/>
+          <line x1="40" y1="102" x2="460" y2="102" stroke="#334155" stroke-width="1.5"/>
+          <line x1="40" y1="12" x2="40" y2="102" stroke="#334155" stroke-width="1.5"/>
+          <text x="34" y="20" text-anchor="end" font-size="9" fill="#475569">100%</text>
+          <text x="34" y="102" text-anchor="end" font-size="9" fill="#475569">0%</text>
+          <text x="250" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">파수 (4000 → 400 cm⁻¹) · 시료 과다로 투과도 과도 저하</text>
+        </svg>
+      </div>
+    `;
+
+    const svg77_18 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <p class="text-[11px] font-bold text-slate-600 mb-1.5">🧪 [77회 18번 구조식] 리도카인 (Lidocaine) — 관능기 A (아마이드의 C=O)</p>
+        <svg viewBox="0 0 480 135" class="w-full h-auto max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- 벤젠고리 (2,6-디메틸페닐) -->
+          <polygon points="75,52 100,38 125,52 125,80 100,94 75,80" fill="#eef2ff" stroke="#334155" stroke-width="2"/>
+          <circle cx="100" cy="66" r="15" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <!-- 메틸기 2개 -->
+          <line x1="100" y1="38" x2="100" y2="18" stroke="#334155" stroke-width="1.8"/>
+          <text x="100" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">CH₃</text>
+          <line x1="100" y1="94" x2="100" y2="114" stroke="#334155" stroke-width="1.8"/>
+          <text x="100" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">CH₃</text>
+
+          <!-- -NH- -->
+          <line x1="125" y1="66" x2="162" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="178" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">NH</text>
+
+          <!-- -C(=O)- (관능기 A 강조) -->
+          <line x1="196" y1="66" x2="232" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="242" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">C</text>
+          <line x1="239" y1="54" x2="239" y2="30" stroke="#e11d48" stroke-width="2.2"/>
+          <line x1="245" y1="54" x2="245" y2="30" stroke="#e11d48" stroke-width="2.2"/>
+          <text x="242" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">O</text>
+          <!-- A 원형 하이라이트 -->
+          <rect x="220" y="10" width="44" height="66" rx="10" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <circle cx="272" cy="24" r="10" fill="#e11d48"/>
+          <text x="272" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">A</text>
+
+          <!-- -CH2-N(C2H5)2 -->
+          <line x1="252" y1="66" x2="296" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="314" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">CH₂</text>
+          <line x1="332" y1="66" x2="364" y2="66" stroke="#334155" stroke-width="2"/>
+          <text x="376" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">N</text>
+          <line x1="386" y1="60" x2="416" y2="42" stroke="#334155" stroke-width="1.8"/>
+          <text x="438" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">C₂H₅</text>
+          <line x1="386" y1="72" x2="416" y2="90" stroke="#334155" stroke-width="1.8"/>
+          <text x="438" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">C₂H₅</text>
+        </svg>
+      </div>
+    `;
+
+    const pastQuestions = [
+      {
+        id: "70회 9번",
+        type: "MC",
+        question: "적외부스펙트럼측정 시 1820~1660 cm<sup>-1</sup> 영역에서 투과도 20% 정도의 강한 흡수대가 관찰되는 화합물은?<br><span class='text-xs font-normal text-slate-500'>(카르보닐기 C=O 존재 여부 판별 문항 — ⑤번이 카르보닐기 C=O를 포함한 화합물)</span>",
+        options: [
+          "① 포화탄화수소 / 아민 유도체 (C=O 없음)",
+          "② 할로겐화 탄화수소 유도체 (C=O 없음)",
+          "③ 방향족 알코올 / 페놀 유도체 (C=O 없음)",
+          "④ 에테르 / 방향족 탄화수소 (C=O 없음)",
+          "⑤ 카르보닐기(C=O)를 포함하는 화합물"
+        ],
+        answer: 4,
+        explanation: "적외부스펙트럼(IR) 측정 시 1820~1660 cm<sup>-1</sup> 영역에서 투과도가 크게 떨어지는(강한 흡수대) 작용기는 <strong>카르보닐기 (C=O)</strong>입니다. 보기 중 카르보닐기를 가진 ⑤번 화합물이 정답입니다."
+      },
+      {
+        id: "70회 17번",
+        type: "MC",
+        question: "국소마취제로 사용되는 프로카인 (Procaine, 방향족 1차 아민 -NH<sub>2</sub> 포함)의 적외부스펙트럼 측정에서 아민기에 의한 신축진동이 관찰되는 영역(cm<sup>-1</sup>)은?",
+        options: ["① 850~700", "② 1150~1000", "③ 1750~1600", "④ 2350~2200", "⑤ 3550~3300"],
+        answer: 4,
+        explanation: "아민기의 N-H 신축진동은 <strong>3550~3300 cm<sup>-1</sup></strong> (3550~3200 cm<sup>-1</sup>) 영역에서 관찰됩니다."
+      },
+      {
+        id: "71회 11번",
+        type: "MC",
+        question: "아세트아미노펜의 카르보닐 관능기의 존재 유무를 알 수 있는 분석법은?",
+        options: [
+          "① 원자분광법",
+          "② 기체크로마토그래프법",
+          "③ 액체크로마토그래프법",
+          "④ 적외부스펙트럼측정법",
+          "⑤ 자외가시부흡광도측정법"
+        ],
+        answer: 3,
+        explanation: "분자 내 카르보닐기 등 특정 관능기의 존재 유무를 확인하는 데 가장 적합한 분석법은 <strong>적외부스펙트럼측정법 (IR)</strong>입니다."
+      },
+      {
+        id: "73회 9번",
+        type: "MC",
+        question: `벤조산 고체시료를 적외부스펙트럼측정법의 브롬화칼륨정제법으로 측정하여 스펙트럼을 얻었으나 전 영역에서 투과도가 매우 낮아(바닥에 붙어) 주요 흡수대를 구분하기 어렵다. 재분석 시 정확한 파수를 얻기 위한 방법은?${svg73_9}`,
+        options: [
+          "① 광원을 새것으로 교체한다.",
+          "② KBr 대신 NaCl을 사용한다.",
+          "③ 분석 스캔하는 횟수를 늘린다.",
+          "④ KBr에 넣는 시료의 양을 줄인다.",
+          "⑤ 측정하는 고체시료를 잘게 분쇄한다."
+        ],
+        answer: 3,
+        explanation: "전 영역에서 투과도가 바닥에 붙을 정도로 낮게 나온 것은 KBr 정제 내 시료 농도가 너무 진해 빛이 거의 투과하지 못했기 때문입니다. 따라서 <strong>KBr에 넣는 시료의 양을 줄여</strong> 재분석해야 정확한 흡수 파수를 얻을 수 있습니다."
+      },
+      {
+        id: "75회 10번",
+        type: "MC",
+        question: "적외부스펙트럼측정법에 관한 설명으로 옳은 것은?",
+        options: [
+          "① 4,000~1,300 cm⁻¹ 영역을 지문영역으로 구분한다.",
+          "② C-C 결합보다 C=C 결합에 의한 진동수가 더 크다.",
+          "③ 거울상 이성질체는 스펙트럼이 서로 다르게 나타난다.",
+          "④ 탄소에 결합한 원자의 질량이 증가하면 진동수는 커진다.",
+          "⑤ 동일 관능기에서 신축진동의 진동수가 변각진동의 진동수보다 작다."
+        ],
+        answer: 1,
+        explanation: "② 결합차수가 커질수록 힘상수(k)가 증가하여 진동수가 커집니다 (C-C < C=C < C≡C).<br>① 4,000~1,300 cm⁻¹은 작용기 영역(지문영역은 1,300~900 cm⁻¹). ③ 거울상 이성질체는 IR 스펙트럼이 서로 동일합니다. ④ 결합 원자 질량(환산질량 μ)이 증가하면 진동수는 작아집니다. ⑤ 신축진동이 변각진동보다 진동수가 큽니다."
+      },
+      {
+        id: "76회 8번",
+        type: "MC",
+        question: "적외부스펙트럼측정법에서 Hooke 법칙의 원리를 이용한 신축진동에 관한 설명으로 옳은 것은?",
+        options: [
+          "① -C-H 결합이 =C-H 결합보다 진동수가 작다.",
+          "② C와 O의 결합에서 힘상수가 커지면 진동수는 작아진다.",
+          "③ 같은 차수의 결합에서 환산질량이 커지면 진동수는 커진다.",
+          "④ C=O 결합이 공명을 이루면 그렇지 않을 때보다 진동수가 크다.",
+          "⑤ 동일 원자 간의 결합에서 결합의 차수가 증가하면 진동수가 작아진다."
+        ],
+        answer: 0,
+        explanation: "① 혼성궤도에 따라 sp<sup>3</sup>(-C-H) < sp<sup>2</sup>(=C-H) < sp(≡C-H) 순으로 진동수가 커지므로 -C-H가 =C-H보다 진동수가 작습니다.<br>② 힘상수(k)↑ → 진동수↑. ③ 환산질량(μ)↑ → 진동수↓. ④ 공명 시 힘상수 감소 → 진동수↓. ⑤ 결합차수↑ → 진동수↑."
+      },
+      {
+        id: "77회 18번",
+        type: "MC",
+        question: `리도카인 화학구조에 표시된 관능기 A(아마이드의 C=O)가 흡수하는 적외선 파수(cm<sup>-1</sup>) 예상 영역은?${svg77_18}`,
+        options: [
+          "① 650~1400",
+          "② 1450~1640",
+          "③ 1670~1700",
+          "④ 2100~2250",
+          "⑤ 3200~3300"
+        ],
+        answer: 2,
+        explanation: "관능기 A는 아마이드의 카르보닐기(C=O)입니다. 카르보닐기는 1820~1660 cm<sup>-1</sup>에서 강한 흡수를 나타내며, 아마이드는 질소의 공명 효과로 인해 일반 케톤(1715 cm<sup>-1</sup>)보다 약간 낮은 <strong>1670~1700 cm<sup>-1</sup></strong> (약 1630~1690 cm<sup>-1</sup>) 영역에서 흡수합니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_spectro_2_6_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_spectro_2_6_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">풀이 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              전체 초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-indigo-600 text-white border border-indigo-700 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = {
+        "#1e293b": "pen-black",
+        "#1d4ed8": "pen-blue",
+        "#dc2626": "pen-red",
+        "#059669": "pen-green"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

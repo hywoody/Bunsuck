@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 3-1. 분리분석법 서론 (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML/CSS 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 1px 4px 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radical {
+      font-size: 1.2em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 700;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 4px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-teal-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 14-1 · 문제집 17장 (61문항) · 기출 (22문항)</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            3-1. 분리분석법 서론 (술빵 14-1 · 문제집 17장)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-teal-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📖 1. 술빵 개념 완전정복
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✏️ 2. 요약집 연습문제 (17-1~17-53, 총 61문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 3. 단원별 기출문제 (22문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">1. 분석의 중요성·시료 조건</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">2. 시료의 전처리·추출법</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">3. 원리 및 분류 (6대 기전)</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">4. 크로마토그램·파라미터</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">5. 피크 분산·van Deemter</a>
+        <a href="#sec-6" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">6. 최적화·정량법 4종</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 분석의 중요성 & 시료의 조건 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">1. 분석의 중요성 &amp; 시료의 조건</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <p><strong>• 배경:</strong> 보건·환경 문제에 대한 관심이 증가함에 따라 분리분석법의 중요성이 대두되고 있습니다.</p>
+            <p><strong>• 분리분석 과정 3단계:</strong><br>
+              <strong>① 대표성 시료 (representative sample) 채취</strong> (균질 시료 채취, homogeneous sampling)<br>
+              <strong>② 시료 전처리</strong> (분석법 및 분석 장비에 적용 가능하도록 처리)<br>
+              <strong>③ 분광학 및 질량분석법</strong>으로 정성 / 정량 분석</p>
+          </div>
+          <div class="bg-teal-50/50 border border-teal-200 rounded-xl p-4 space-y-2 text-slate-800">
+            <p><strong>• 복합성분 시료:</strong> 크로마토그래피법으로 <strong>분리한 후</strong> 또는 <strong>분리하면서</strong> 분광분석법/질량분석법으로 분석합니다.</p>
+            <p><strong>• 시료의 조건:</strong> 크로마토그래피 분석 시 시료는 <strong>이동상에 어느 정도 녹아야 하며</strong>, 동시에 <strong>고정상과 상호작용</strong>을 가져야 합니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 시료의 전처리 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 2</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">2. 시료의 전처리 (전처리 과정 · 추출법 3종 · 용리 및 상 분류)</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p><strong>• 전처리 정의:</strong> 분석대상 성분을 방해물질로부터 선택적으로 <strong>분리, 정제, 농축</strong> 및 열 안정성과 검출성이 큰 화합물로 <strong>유도체화</strong>하는 모든 조작입니다.</p>
+          <p><strong>• 결정 기준 (물리화학적 성질):</strong> 휘발성, 분자량, 극성, 용해도, 이온화경향, 화학적 안정성.</p>
+          <p><strong>• 전처리 기법 전체:</strong> 추출(액체상, 기체상, 초임계유체상), 원심분리, 침전법, 여과법, 승화법, 분별침전, 결정법, 투석법, 삼투압법, 역류추출법, 전기영동, 착화합물생성 및 유도체화 반응.</p>
+          <p class="bg-white border border-slate-200 rounded-lg p-2.5 text-indigo-950">
+            <strong>※ 생체시료 제단백법 (Protein precipitation) 보충:</strong> 혈청·혈장 등 생체시료에 아세토니트릴(MeCN), 메탄올, 에탄올, 아세톤 같은 유기용매를 <strong>2 : 1 이상의 부피 비율</strong>로 첨가·혼합 후 원심분리하면 혈장 단백질의 98% 이상을 제거할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 추출법 3종 -->
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">① 액체추출 (LLE, Liquid-Liquid Extraction)</h3>
+            <p>• 시료 중 목적성분을 액체상으로 옮겨오는 방법입니다. 추출용매는 목적성분을 잘 녹이고 반응하지 않아야 하며, <strong>분석시료 전체를 완전히 녹일 필요는 없고</strong> 시료를 변형시키지 않는 용매를 선택합니다.</p>
+            <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1">
+              <p class="font-bold text-teal-900">pH 조절 추출 원리 (비해리형 분자가 유기용매로 잘 추출됨)</p>
+              <p>• <strong>염기성 약물 (예: methylamine):</strong> 수용액을 <strong>염기성</strong>으로 만들면 비해리형이 많아져 클로로포름(유기용매)으로 더 많이 추출됩니다.</p>
+              <p>• <strong>산성 약물 (예: benzoic acid):</strong> 수용액을 <strong>산성</strong>으로 만들면 비해리형이 많아져 톨루엔(유기용매)으로 더 잘 추출됩니다.</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1">
+              <p class="font-bold text-slate-900">• 마이크로파 추출 (MAE, Microwave-Assisted Extraction)</p>
+              <p>토양에서 살충제를 추출할 때 사용합니다. 토양 + 아세톤·헥산 혼합용매 → 테플론(Teflon) 처리 용기 → 마이크로파 <strong>150℃</strong> 가열 추출 → 크로마토그래피 분석.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+              <h3 class="font-extrabold text-slate-900 text-base">② 초임계유체 추출 (SFE, Supercritical Fluid Extraction)</h3>
+              <p>• <strong>임계압력·임계온도 이상</strong>의 유체를 이용합니다. 주로 <strong>이산화탄소 (CO<sub>2</sub>)</strong>를 사용하며(저렴, 유기용매 처리비용 없음), 메탄올 등 소량의 유기용매를 첨가하면 극성 물질의 용해도를 증가시킬 수 있습니다.</p>
+              <p>• <strong>추출 과정:</strong> 가압된 유체 → 가열 추출용기 → 압력방출 모세관 튜브를 이동하며 분석물질을 밀어냄 → CO<sub>2</sub>는 증발하고 수집용기에 분석물질만 남음.</p>
+            </div>
+
+            <div class="bg-teal-50/50 border border-teal-200 rounded-xl p-4 space-y-2">
+              <h3 class="font-extrabold text-teal-950 text-base">③ 고체상 추출 (SPE, Solid Phase Extraction)</h3>
+              <p>• <strong>적은 양의 정지상(고정상)</strong>을 충전한 소형 카트리지를 이용해 시료 중 목적성분을 고체상으로 옮겨 <strong>분리, 정제, 농축</strong>하거나 방해성분을 제거하는 방법입니다. 추출용매 소비를 줄이고 시료 농축이 가능합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 용리 방식 & 상(Phase) 분류 비교표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/5">분류</th>
+                <th class="py-2.5 px-3 font-bold w-1/4">명칭</th>
+                <th class="py-2.5 px-3 font-bold">특징 및 용출 순서</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2 px-3 font-bold bg-slate-50" rowspan="2">용리 방식</td>
+                <td class="py-2 px-3 font-bold text-slate-900">단일용리 (등용매 용리, Isocratic elution)</td>
+                <td class="py-2 px-3">처음부터 끝까지 단일 조성의 이동상을 일정하게 사용</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-indigo-800">기울기용리 (Gradient elution)</td>
+                <td class="py-2 px-3">이동상의 조성(극성)을 시간에 따라 연속적으로 변화 → <strong>극성도 범위가 넓은 혼합물</strong> 분리에 사용</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold bg-slate-50" rowspan="2">상(Phase) 분류</td>
+                <td class="py-2 px-3 font-bold text-slate-900">순상 (Normal phase)</td>
+                <td class="py-2 px-3"><strong>극성 고정상</strong>(실리카겔 등) + <strong>비극성 이동상</strong> → <strong>비극성 성분</strong>이 빨리 용출</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-teal-800">역상 (Reverse phase)</td>
+                <td class="py-2 px-3"><strong>비극성 고정상</strong>(ODS, octadecyl기 C18) + <strong>극성 이동상</strong>(물+메탄올 등) → <strong>극성 성분</strong>이 빨리 용출</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 크로마토그래피의 원리 및 분류 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 3</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">3. 크로마토그래피의 원리 및 분류 (6대 머무름 기전)</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p><strong>• 기본원리:</strong> 서로 섞이지 않는 <strong>이동상 (mobile phase)</strong>과 <strong>정지상 (stationary phase)</strong> 두 상을 이용하여 성분을 분리합니다.</p>
+          <p><strong>• 성분분리 과정 4가지:</strong><br>
+            ① 시료 성분들이 두 상 사이에서 동적 분포평형을 이루며 서로 다른 속도로 컬럼을 이동합니다.<br>
+            ② <strong>분포계수 (<span class="math-var">K</span><sub>D</sub>)</strong> = <span class="frac"><span class="num"><span class="math-var">C</span><sub>s</sub> (정지상 내 용질 농도)</span><span class="den"><span class="math-var">C</span><sub>M</sub> (이동상 내 용질 농도)</span></span><br>
+            ③ 정지상에 전혀 지체되지 않은 성분은 <strong><span class="math-var">K</span><sub>D</sub> = 0</strong>이며, <span class="math-var">K</span><sub>D</sub>가 클수록 정지상에 오래 지체하여 이동속도가 느려지고 늦게 검출됩니다.<br>
+            ④ 모든 성분은 이동상에 있을 때만 이동하므로 <strong>이동상 머무름 시간 (<span class="math-var">t</span><sub>M</sub>)은 동일</strong>하며, <strong>정지상 머무름 시간 (<span class="math-var">t</span><sub>R</sub>')</strong>에 따라 전체 분석시간이 결정됩니다.</p>
+        </div>
+
+        <!-- 물리적 상태 & 이동 방식별 분류표 -->
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-bold">물리적 상태 분류</th>
+                  <th class="py-2 px-3 font-bold">구분</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr><td class="py-2 px-3 font-bold bg-slate-50">고정상 (정지상)</td><td class="py-2 px-3">고체(흡착), 액체(분배) <span class="text-rose-700 font-semibold">(※ 기체는 정지상 불가)</span></td></tr>
+                <tr><td class="py-2 px-3 font-bold bg-slate-50">이동상</td><td class="py-2 px-3">액체(LC), 기체(GC), 초임계유체(SFC)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-bold">이동상 이동 방식</th>
+                  <th class="py-2 px-3 font-bold">해당 분석법</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr><td class="py-1.5 px-3">일정 압력 / 중력</td><td class="py-1.5 px-3 font-semibold">GC, SFC / LC</td></tr>
+                <tr><td class="py-1.5 px-3">모세관 작용 / 고압</td><td class="py-1.5 px-3 font-semibold">TLC / HPLC</td></tr>
+                <tr><td class="py-1.5 px-3">전기장 하 전기삼투</td><td class="py-1.5 px-3 font-semibold">MEKC (미셀 전기동력학적 모세관 전기영동)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6대 머무름 기전 완전 비교표 -->
+        <div class="space-y-2">
+          <h3 class="font-extrabold text-slate-900 text-base">분포평형과 머무름 기전 6종 완전 비교표</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">분리기전</th>
+                  <th class="py-2.5 px-3 font-bold">원리 · 고정상 · 특징</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">1) 흡착 크로마토그래피</td>
+                  <td class="py-2.5 px-3">고체 고정상(흡착제, 실리카겔 SiO<sub>2</sub> 등)에 대한 <strong>흡착력 차이</strong>로 분리. <strong>순상(only)</strong>으로 비극성 이동상을 사용하며, 비이온성·극성이 작은 물질 분리에 적합. 강하게 흡착되는 성분일수록 통과 시간이 오래 걸림.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">2) 분배 크로마토그래피</td>
+                  <td class="py-2.5 px-3">액체 정지상에 대한 <strong>용해도 차이(극성·분배계수 차)</strong>로 분리. <strong>순상/역상 모두 가능</strong>, 담체는 실리카겔, 극성 범위 넓으면 기울기용리 사용. 화학결합형 결합기: <strong>octadecyl (C18), cyanopropyl, phenylmethyl, aminopropyl</strong>.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">3) 이온교환 크로마토그래피</td>
+                  <td class="py-2.5 px-3">전하를 띤 고체 정지상(수지/실리카겔에 이온교환능 작용기 도입)과의 <strong>정전기적 인력 차이</strong>로 분리. 이동상의 <strong>이온강도와 pH 조절</strong>로 용출시간 조정.<br>
+                  <span class="text-xs text-indigo-800 font-semibold">※ 원리 보충: 음이온교환체(양전하 고정상)는 시료의 음이온과, 양이온교환체(음전하 고정상)는 시료의 양이온과 교환합니다(요약집 일부 오타 주의).</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">4) 이온쌍 크로마토그래피</td>
+                  <td class="py-2.5 px-3">목적 이온성 화합물을 반대 부호의 전하를 갖는 시약(<strong>이온쌍 시약</strong>, 이동상 중 첨가)과 <strong>이온쌍(중성 형태)</strong>을 형성해 분리. 이온교환수지가 아니라 <strong>대부분 역상 칼럼</strong>을 사용.</td>
+                </tr>
+                <tr class="bg-teal-50/40">
+                  <td class="py-2.5 px-3 font-bold text-teal-950">5) 크기배제 크로마토그래피 (SEC)</td>
+                  <td class="py-2.5 px-3">다공성 입자(고정상)의 <strong>세공(pore)에 대한 침투성 차이</strong>(분자 크기·입체모양 차이)로 분리. <strong>큰 분자가 세공에 들어가지 못해 먼저 용출</strong>. 고분자(단백질 등) 분자량 측정에 사용하며, <strong>극성과 무관</strong>해 기울기용리가 불필요.</td>
+                </tr>
+                <tr class="bg-indigo-50/40">
+                  <td class="py-2.5 px-3 font-bold text-indigo-950">6) 친화 크로마토그래피</td>
+                  <td class="py-2.5 px-3">고체 정지상 표면에 <strong>생물학적 특성을 가진 부위</strong>를 공유결합시켜 선택적으로 결합하는 특이적 성분만 머무르게 함 (예: <strong>효소/기질, 항원/항체, 수용체/리간드</strong>). <strong>선택성이 가장 뛰어남</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 크로마토그램 & 분리성능 파라미터 + SVG 1 ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 4</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">4. 크로마토그램 &amp; 분리성능 파라미터 완전 총정리</h2>
+        </div>
+
+        <!-- 크로마토그램 해석 4요소 -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-teal-800">피크 위치 (<span class="math-var">t</span><sub>R</sub>):</strong> 성분 확인 (정성)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-teal-800">면적 · 높이:</strong> 성분 농도 (정량)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-teal-800">피크 폭 (<span class="math-var">W</span>):</strong> 칼럼 성능 (좁을수록 우수)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-teal-800">대칭성 (<span class="math-var">AF</span>):</strong> 칼럼 성능 · 이동상 조성</div>
+        </div>
+
+        <!-- HIGH-RES SVG 1: 크로마토그램 + 피크 대칭성 3종 & 3가지 등온분포곡선 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-teal-800 mb-2">📐 도식 1. (A) 크로마토그램 주요 파라미터 모식도 &nbsp;|&nbsp; (B) 피크 대칭성 (AF) 3종 및 등온분포곡선 (선형 · 오목 · 볼록)</p>
+          <svg viewBox="0 0 820 300" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="크로마토그램 주요 파라미터 및 피크 대칭성과 등온분포곡선 도식">
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af"/>
+              </marker>
+            </defs>
+
+            <!-- (A) 좌측: 크로마토그램 -->
+            <rect x="8" y="8" width="446" height="284" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="231" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(A) 크로마토그램 (시간 tR vs 검출기 신호)</text>
+
+            <!-- 좌표축 -->
+            <line x1="48" y1="224" x2="438" y2="224" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <line x1="48" y1="224" x2="48" y2="44" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <text x="24" y="135" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b" transform="rotate(-90 24 135)">검출기 신호 (농도)</text>
+            <text x="242" y="282" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">시간 (t) 또는 이동상 부피 (V) →</text>
+
+            <!-- 주입점 inj -->
+            <line x1="58" y1="224" x2="58" y2="232" stroke="#334155" stroke-width="2"/>
+            <text x="58" y="244" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">inj</text>
+
+            <!-- tM (용매 피크) -->
+            <path d="M 96 224 Q 106 188, 116 224" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+            <line x1="106" y1="205" x2="106" y2="230" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="106" y="244" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">tM</text>
+
+            <!-- Peak 1 (중심 x=210, 높이 y=74) -->
+            <path d="M 164 224 C 186 224, 194 74, 210 74 C 226 74, 234 224, 256 224" fill="rgba(15,118,110,0.12)" stroke="#0f766e" stroke-width="2.5"/>
+            <line x1="210" y1="74" x2="210" y2="230" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="210" y="244" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">tR1</text>
+            <!-- Wh1 -->
+            <line x1="191" y1="149" x2="229" y2="149" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="210" y="143" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">Wh1</text>
+            <!-- Wb1 -->
+            <line x1="172" y1="218" x2="248" y2="218" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="210" y="213" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">Wb1</text>
+
+            <!-- Peak 2 (중심 x=346, 높이 y=90) -->
+            <path d="M 294 224 C 318 224, 328 90, 346 90 C 364 90, 374 224, 398 224" fill="rgba(30,64,175,0.12)" stroke="#1e40af" stroke-width="2.5"/>
+            <line x1="346" y1="90" x2="346" y2="230" stroke="#1e40af" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="346" y="244" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">tR2</text>
+            <!-- Wh2 -->
+            <line x1="324" y1="157" x2="368" y2="157" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="346" y="151" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">Wh2</text>
+            <!-- Wb2 -->
+            <line x1="302" y1="218" x2="390" y2="218" stroke="#1e40af" stroke-width="1.8"/>
+            <text x="346" y="213" text-anchor="middle" font-size="9" font-weight="800" fill="#1e40af">Wb2</text>
+
+            <!-- ΔtR & tR1' 표시 -->
+            <line x1="212" y1="58" x2="344" y2="58" stroke="#1e40af" stroke-width="1.8" marker-start="url(#arr-indigo)" marker-end="url(#arr-indigo)"/>
+            <text x="278" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">ΔtR = tR2 - tR1</text>
+
+            <line x1="108" y1="258" x2="208" y2="258" stroke="#0f766e" stroke-width="1.8" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+            <text x="158" y="270" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">tR1' = tR1 - tM</text>
+
+            <!-- (B) 우측: 피크 대칭성 3종 & 등온분포곡선 -->
+            <rect x="464" y="8" width="348" height="284" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="638" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(B) 피크 대칭성 (AF = A/B) &amp; 등온분포곡선</text>
+
+            <!-- 1. 대칭 (선형) -->
+            <rect x="476" y="40" width="324" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="488" y="57" font-size="10" font-weight="800" fill="#0f766e">① 대칭 (AF = 1) · 선형 등온선 (KD 일정)</text>
+            <path d="M 498 106 Q 528 58, 558 106" fill="rgba(15,118,110,0.12)" stroke="#0f766e" stroke-width="2.2"/>
+            <line x1="528" y1="68" x2="528" y2="106" stroke="#94a3b8" stroke-dasharray="2 2"/>
+            <text x="515" y="102" font-size="8.5" font-weight="700" fill="#475569">B</text>
+            <text x="536" y="102" font-size="8.5" font-weight="700" fill="#475569">A</text>
+            <!-- 선형 그래프 -->
+            <line x1="680" y1="106" x2="770" y2="106" stroke="#475569" stroke-width="1.2"/>
+            <line x1="680" y1="106" x2="680" y2="62" stroke="#475569" stroke-width="1.2"/>
+            <line x1="680" y1="106" x2="758" y2="66" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="725" y="114" text-anchor="middle" font-size="8" fill="#64748b">CM → (Cs vs CM 직선)</text>
+
+            <!-- 2. 테일링 (볼록형) -->
+            <rect x="476" y="124" width="324" height="76" rx="8" fill="#ffffff" stroke="#fda4af"/>
+            <text x="488" y="141" font-size="10" font-weight="800" fill="#be123c">② 테일링 (AF &gt; 1) · 볼록형 (농도↑→KD↓)</text>
+            <path d="M 498 190 C 508 190, 512 146, 520 146 C 532 146, 545 186, 584 190" fill="rgba(225,29,72,0.12)" stroke="#e11d48" stroke-width="2.2"/>
+            <text x="546" y="182" font-size="8.5" font-weight="800" fill="#be123c">A &gt; B (뒤로 끌림)</text>
+            <!-- 볼록 그래프 -->
+            <line x1="680" y1="190" x2="770" y2="190" stroke="#475569" stroke-width="1.2"/>
+            <line x1="680" y1="190" x2="680" y2="146" stroke="#475569" stroke-width="1.2"/>
+            <path d="M 680 190 Q 704 152, 758 150" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+            <text x="725" y="198" text-anchor="middle" font-size="8" fill="#64748b">볼록형 등온선</text>
+
+            <!-- 3. 후론팅 (오목형) -->
+            <rect x="476" y="208" width="324" height="76" rx="8" fill="#ffffff" stroke="#a5b4fc"/>
+            <text x="488" y="225" font-size="10" font-weight="800" fill="#1e40af">③ 후론팅 (AF &lt; 1) · 오목형 (농도↑→KD↑)</text>
+            <path d="M 498 274 C 538 270, 550 230, 562 230 C 570 230, 574 274, 584 274" fill="rgba(30,64,175,0.12)" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="530" y="266" font-size="8.5" font-weight="800" fill="#1e40af">A &lt; B (앞으로 끌림)</text>
+            <!-- 오목 그래프 -->
+            <line x1="680" y1="274" x2="770" y2="274" stroke="#475569" stroke-width="1.2"/>
+            <line x1="680" y1="274" x2="680" y2="230" stroke="#475569" stroke-width="1.2"/>
+            <path d="M 680 274 Q 736 270, 758 232" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+            <text x="725" y="282" text-anchor="middle" font-size="8" fill="#64748b">오목형 등온선</text>
+          </svg>
+        </div>
+
+        <!-- 분리성능 파라미터 전체 표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2 px-2.5 font-bold w-1/6">기호 (명칭)</th>
+                <th class="py-2 px-2.5 font-bold w-1/3">계산 공식</th>
+                <th class="py-2 px-2.5 font-bold">의미 · 단위 · 적정범위</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr><td class="py-1.5 px-2.5 font-bold"><span class="math-var">t</span><sub>M</sub>, <span class="math-var">t</span><sub>R</sub>, <span class="math-var">t</span><sub>R</sub>'</td><td class="py-1.5 px-2.5"><span class="math-var">t</span><sub>R</sub>' = <span class="math-var">t</span><sub>R</sub> - <span class="math-var">t</span><sub>M</sub></td><td class="py-1.5 px-2.5"><span class="math-var">t</span><sub>M</sub>: 이동상(불용공간) 머무름시간, <span class="math-var">t</span><sub>R</sub>: 머무름시간, <span class="math-var">t</span><sub>R</sub>': 보정머무름시간(고정상 머무름시간) [min]</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-bold"><span class="math-var">V</span><sub>M</sub>, <span class="math-var">V</span><sub>R</sub>, <span class="math-var">V</span><sub>R</sub>'</td><td class="py-1.5 px-2.5"><span class="math-var">V</span><sub>M</sub> = <span class="math-var">t</span><sub>M</sub>·<span class="math-var">F</span>, <span class="math-var">V</span><sub>R</sub> = <span class="math-var">t</span><sub>R</sub>·<span class="math-var">F</span>, <span class="math-var">V</span><sub>R</sub>' = <span class="math-var">t</span><sub>R</sub>'·<span class="math-var">F</span></td><td class="py-1.5 px-2.5">각각 이동상·총·보정 머무름 부피 [mL] (<span class="math-var">F</span>: 유속 [mL/min])</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-bold"><span class="math-var">W</span><sub>b</sub>, <span class="math-var">W</span><sub>h</sub>, <span class="math-var">W</span><sub>av</sub></td><td class="py-1.5 px-2.5"><span class="math-var">W</span><sub>b</sub> = 1.70 <span class="math-var">W</span><sub>h</sub>, &nbsp; <span class="math-var">W</span><sub>av</sub> = (<span class="math-var">W</span><sub>b1</sub>+<span class="math-var">W</span><sub>b2</sub>)/2</td><td class="py-1.5 px-2.5"><span class="math-var">W</span><sub>b</sub>: 기준선 피크폭, <span class="math-var">W</span><sub>h</sub>: 반높이 피크폭, <span class="math-var">W</span><sub>av</sub>: 두 피크 평균폭</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-bold"><span class="math-var">K</span><sub>D</sub>, <span class="math-var">β</span></td><td class="py-1.5 px-2.5"><span class="math-var">K</span><sub>D</sub> = <span class="math-var">C</span><sub>s</sub>/<span class="math-var">C</span><sub>M</sub> = <span class="math-var">k</span>'·<span class="math-var">β</span>, &nbsp; <span class="math-var">β</span> = <span class="math-var">V</span><sub>m</sub>/<span class="math-var">V</span><sub>s</sub></td><td class="py-1.5 px-2.5">분포계수(<span class="math-var">K</span><sub>D</sub>)와 상비(<span class="math-var">β</span> = 이동상부피 / 고정상부피)</td></tr>
+              <tr class="bg-teal-50/30"><td class="py-1.5 px-2.5 font-bold text-teal-900"><span class="math-var">k</span>' (용량인자)</td><td class="py-1.5 px-2.5 font-bold"><span class="math-var">k</span>' = <span class="frac"><span class="num"><span class="math-var">t</span><sub>R</sub>'</span><span class="den"><span class="math-var">t</span><sub>M</sub></span></span> = <span class="frac"><span class="num"><span class="math-var">t</span><sub>R</sub> - <span class="math-var">t</span><sub>M</sub></span><span class="den"><span class="math-var">t</span><sub>M</sub></span></span></td><td class="py-1.5 px-2.5">고정상에 머무른 정도. <strong>1 &lt; <span class="math-var">k</span>' &lt; 4</strong> 바람직. 고정상·이동상·온도로 변화, 검출기 무관.</td></tr>
+              <tr class="bg-teal-50/30"><td class="py-1.5 px-2.5 font-bold text-teal-900"><span class="math-var">α</span> (분리인자)</td><td class="py-1.5 px-2.5 font-bold"><span class="math-var">α</span> = <span class="frac"><span class="num"><span class="math-var">t</span><sub>R2</sub>'</span><span class="den"><span class="math-var">t</span><sub>R1</sub>'</span></span> = <span class="frac"><span class="num"><span class="math-var">k</span><sub>2</sub>'</span><span class="den"><span class="math-var">k</span><sub>1</sub>'</span></span> = <span class="frac"><span class="num"><span class="math-var">K</span><sub>2</sub></span><span class="den"><span class="math-var">K</span><sub>1</sub></span></span></td><td class="py-1.5 px-2.5">두 인접 성분의 고정상 머무름 시간 비 (선택성). <strong><span class="math-var">α</span> = 1이면 분리 불가</strong> (<span class="math-var">α</span> &gt; 1 필요).</td></tr>
+              <tr class="bg-indigo-50/30"><td class="py-1.5 px-2.5 font-bold text-indigo-900"><span class="math-var">N</span> (이론단수)</td><td class="py-1.5 px-2.5 font-bold"><span class="math-var">N</span> = 5.54(<span class="frac"><span class="num"><span class="math-var">t</span><sub>R</sub></span><span class="den"><span class="math-var">W</span><sub>h</sub></span></span>)<sup>2</sup> = (4<span class="frac"><span class="num"><span class="math-var">t</span><sub>R</sub></span><span class="den"><span class="math-var">W</span><sub>b</sub></span></span>)<sup>2</sup> = (<span class="frac"><span class="num"><span class="math-var">t</span><sub>R</sub></span><span class="den"><span class="math-var">σ</span></span></span>)<sup>2</sup></td><td class="py-1.5 px-2.5">칼럼 분리효율 (분액깔때기 수 비유, <span class="math-var">σ</span> = √(2<span class="math-var">Dt</span>)). <strong>클수록 효율 우수</strong>.</td></tr>
+              <tr class="bg-indigo-50/30"><td class="py-1.5 px-2.5 font-bold text-indigo-900"><span class="math-var">H</span> (이론단 높이)</td><td class="py-1.5 px-2.5 font-bold"><span class="math-var">H</span> (HETP) = <span class="frac"><span class="num"><span class="math-var">L</span></span><span class="den"><span class="math-var">N</span></span></span></td><td class="py-1.5 px-2.5">이론단 1단을 내는 데 필요한 칼럼 길이 [mm 또는 cm]. <strong>낮을수록 효율 우수</strong>.</td></tr>
+              <tr class="bg-amber-50/40"><td class="py-1.5 px-2.5 font-bold text-amber-950"><span class="math-var">R</span> (분리도)</td><td class="py-1.5 px-2.5 font-bold"><span class="math-var">R</span> = <span class="frac"><span class="num">Δ<span class="math-var">t</span><sub>R</sub></span><span class="den"><span class="math-var">W</span><sub>av</sub></span></span> = <span class="frac"><span class="num">1.18(<span class="math-var">t</span><sub>R2</sub> - <span class="math-var">t</span><sub>R1</sub>)</span><span class="den"><span class="math-var">W</span><sub>h1</sub> + <span class="math-var">W</span><sub>h2</sub></span></span><br>= <span class="frac"><span class="num">√<span class="math-var">N</span></span><span class="den">4</span></span> · <span class="frac"><span class="num"><span class="math-var">α</span>-1</span><span class="den"><span class="math-var">α</span></span></span> · <span class="frac"><span class="num"><span class="math-var">k</span><sub>2</sub>'</span><span class="den">1+<span class="math-var">k</span><sub>av</sub>'</span></span></td><td class="py-1.5 px-2.5">인접 두 피크의 분리 정도. <strong><span class="math-var">R</span> ≥ 1.5</strong>일 때 완전 분리로 간주하여 정량분석 가능.</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-bold"><span class="math-var">L, F, u, r</span><sub>c</sub></td><td class="py-1.5 px-2.5"><span class="math-var">F</span> = π<span class="math-var">r</span><sub>c</sub><sup>2</sup><span class="math-var">L</span> / <span class="math-var">t</span><sub>M</sub>, &nbsp; <span class="math-var">u</span> = <span class="math-var">L</span> / <span class="math-var">t</span><sub>M</sub></td><td class="py-1.5 px-2.5"><span class="math-var">L</span>: 칼럼길이, <span class="math-var">F</span>: 부피유속, <span class="math-var">u</span>: 이동상 선속도, <span class="math-var">r</span><sub>c</sub>: 칼럼 반지름</td></tr>
+              <tr><td class="py-1.5 px-2.5 font-bold"><span class="math-var">AF</span> (비대칭계수)</td><td class="py-1.5 px-2.5"><span class="math-var">AF</span> = <span class="frac"><span class="num"><span class="math-var">A</span> (오른쪽 폭)</span><span class="den"><span class="math-var">B</span> (왼쪽 폭)</span></span></td><td class="py-1.5 px-2.5">봉우리 높이 <strong>10% 지점</strong>에서 측정. <span class="math-var">AF</span>=1 대칭, <span class="math-var">AF</span>&gt;1 테일링, <span class="math-var">AF</span>&lt;1 후론팅.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 5: 피크 모양 좌우 요인 & van Deemter 식 + SVG 2 ==================== -->
+      <article id="sec-5" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 5</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">5. 피크 모양 좌우 요인 &amp; van Deemter 식</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <p class="font-extrabold text-slate-900">1) 전체 피크 분산 &amp; 컬럼 외부 불용공간</p>
+            <p>• <strong><span class="math-var">σ</span><sup>2</sup> = <span class="math-var">σ</span><sub>외부</sub><sup>2</sup> + <span class="math-var">σ</span><sub>내부</sub><sup>2</sup></strong></p>
+            <p>• <strong>컬럼 외부 불용공간:</strong> 시료주입부 (<span class="math-var">σ</span><sub>I</sub><sup>2</sup>) + 검출기 주변 (<span class="math-var">σ</span><sub>D</sub><sup>2</sup>) — 분리과정과 무관하지만 피크 폭을 넓히므로 최소화해야 합니다.</p>
+            <p>• <strong>컬럼 내 분포평형(<span class="math-var">K</span><sub>D</sub>) 변화 해결책:</strong> 후론팅(오목형, <span class="math-var">AF</span>&lt;1) 발생 시 시료량을 줄이고 시료와 고정상의 극성을 동일 방향으로 조절합니다.</p>
+          </div>
+
+          <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2 text-slate-800">
+            <p class="font-extrabold text-indigo-950">2) 컬럼 내 분포확산현상 3가지 &amp; van Deemter 식</p>
+            <div class="bg-white border border-indigo-200 rounded-lg p-2.5 text-center math-eq text-indigo-950 text-base">
+              <span class="math-var">H</span> (HETP) = <span class="frac"><span class="num"><span class="math-var">σ</span><sup>2</sup></span><span class="den"><span class="math-var">L</span></span></span> = <span class="math-var">A</span> + <span class="frac"><span class="num"><span class="math-var">B</span></span><span class="den"><span class="math-var">u</span></span></span> + <span class="math-var">C</span>·<span class="math-var">u</span>
+            </div>
+            <p>① <strong>다통로 효과 확산 (<span class="math-var">A</span>, 소용돌이 확산):</strong> <span class="math-var">σ</span><sub>MF</sub><sup>2</sup> = 2<span class="math-var">λ</span><span class="math-var">d</span><sub>p</sub><span class="math-var">L</span>. 충전제가 없는 <strong>개방 모세관 컬럼에서는 <span class="math-var">A</span> = 0</strong>.</p>
+            <p>② <strong>좌우세로방향 확산 (<span class="math-var">B</span>):</strong> <span class="math-var">σ</span><sub>L</sub><sup>2</sup> = 2<span class="math-var">D</span><sub>M</sub><span class="math-var">L</span> / <span class="math-var">u</span>. 유속(<span class="math-var">u</span>)이 느릴수록, <span class="math-var">L</span>이 길수록, <span class="math-var">D</span><sub>M</sub>이 클수록 커짐.</p>
+            <p>③ <strong>질량이동 확산 (<span class="math-var">C</span>):</strong> <span class="math-var">σ</span><sub>MT</sub><sup>2</sup> = (<span class="math-var">a</span><span class="math-var">d</span><sub>f</sub><sup>2</sup>/<span class="math-var">D</span><sub>s</sub> + <span class="math-var">b</span><span class="math-var">d</span><sub>c</sub><sup>2</sup>/<span class="math-var">D</span><sub>M</sub>)·<span class="math-var">u</span>. 정지상 두께(<span class="math-var">d</span><sub>f</sub>)·<span class="math-var">D</span><sub>s</sub>, 컬럼 내경(<span class="math-var">d</span><sub>c</sub>)·<span class="math-var">D</span><sub>M</sub>이 주된 요인.</p>
+          </div>
+        </div>
+
+        <!-- 확산현상 변수인자 9종 표 -->
+        <div class="grid sm:grid-cols-3 gap-2 text-xs text-slate-700">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">u</span>:</strong> 이동상 선속도 (cm/s)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">D</span><sub>M</sub>:</strong> 이동상 내 용질 확산계수</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">D</span><sub>s</sub>:</strong> 정지상 내 용질 확산계수</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">k</span>':</strong> 용량인자 (무단위)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">d</span><sub>p</sub>:</strong> 고체 충전입자 지름 (μm)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">d</span><sub>f</sub>:</strong> 액체 정지상 막 두께</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">d</span><sub>c</sub>:</strong> 컬럼 내경 (mm)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">L</span>:</strong> 컬럼 길이 (cm 또는 m)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2"><strong><span class="math-var">λ</span>:</strong> 충전 불균일도 상수</div>
+        </div>
+
+        <!-- HIGH-RES SVG 2: van Deemter 곡선 그래프 + A/B/C 메커니즘 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-teal-800 mb-2">📈 도식 2. (A) van Deemter 곡선 (<span class="math-var">H</span> = <span class="math-var">A</span> + <span class="math-var">B</span>/<span class="math-var">u</span> + <span class="math-var">Cu</span> 및 최적·실용 유속) &nbsp;|&nbsp; (B) A · B · C 확산 메커니즘</p>
+          <svg viewBox="0 0 820 270" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="van Deemter 곡선과 A, B, C 확산 메커니즘 시각화">
+            <!-- (A) 좌측: van Deemter 곡선 -->
+            <rect x="8" y="8" width="440" height="254" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="228" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(A) van Deemter 곡선 (H = A + B/u + Cu)</text>
+
+            <rect x="58" y="40" width="372" height="178" fill="#ffffff" stroke="#e2e8f0"/>
+            <!-- 실용 유속 음영 -->
+            <rect x="195" y="40" width="56" height="178" fill="#dcfce7" opacity="0.55"/>
+            <text x="223" y="54" text-anchor="middle" font-size="9" font-weight="800" fill="#065f46">실용 유속</text>
+
+            <!-- A (수평선) -->
+            <line x1="58" y1="184" x2="424" y2="184" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="405" y="179" font-size="9.5" font-weight="800" fill="#475569">A</text>
+
+            <!-- B/u (반비례 곡선) -->
+            <path d="M 74 58 Q 105 186, 424 210" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <text x="96" y="72" font-size="9.5" font-weight="800" fill="#0f766e">B / u</text>
+
+            <!-- Cu (원점 통과 직선) -->
+            <line x1="58" y1="218" x2="424" y2="96" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <text x="392" y="102" font-size="9.5" font-weight="800" fill="#be123c">C · u</text>
+
+            <!-- 합산 곡선 H -->
+            <path d="M 88 52 C 118 118, 152 146, 195 146 C 245 146, 330 112, 422 68" fill="none" stroke="#1e40af" stroke-width="3.2"/>
+            <text x="378" y="66" font-size="10.5" font-weight="800" fill="#1e40af">H (합산)</text>
+
+            <!-- 최솟값 u_opt -->
+            <circle cx="195" cy="146" r="5" fill="#1e40af"/>
+            <line x1="195" y1="146" x2="195" y2="218" stroke="#1e40af" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <text x="195" y="232" text-anchor="middle" font-size="10" font-weight="800" fill="#1e40af">u_opt (최적유속)</text>
+
+            <!-- 좌표축 -->
+            <line x1="58" y1="218" x2="432" y2="218" stroke="#334155" stroke-width="2"/>
+            <line x1="58" y1="36" x2="58" y2="218" stroke="#334155" stroke-width="2"/>
+            <text x="24" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b" transform="rotate(-90 24 128)">이론단 높이 (H)</text>
+            <text x="244" y="252" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">이동상 선속도 (u) →</text>
+
+            <!-- (B) 우측: A, B, C 메커니즘 -->
+            <rect x="460" y="8" width="352" height="254" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="636" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(B) 칼럼 내 3가지 띠넓어짐 (확산) 메커니즘</text>
+
+            <rect x="474" y="42" width="324" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+            <text x="486" y="60" font-size="10.5" font-weight="800" fill="#334155">① A항: 다통로 효과 (소용돌이 확산)</text>
+            <text x="486" y="76" font-size="9.2" fill="#475569">• 충전 입자 사이 서로 다른 경로 통과 → 분산</text>
+            <text x="486" y="92" font-size="9.2" font-weight="700" fill="#0f766e">• 입자 작고 균일할수록↓ / 개방모세관칼럼 A = 0</text>
+
+            <rect x="474" y="114" width="324" height="64" rx="8" fill="#ffffff" stroke="#99f6e4"/>
+            <text x="486" y="132" font-size="10.5" font-weight="800" fill="#0f766e">② B/u항: 좌우세로방향 확산 (종방향 확산)</text>
+            <text x="486" y="148" font-size="9.2" fill="#475569">• 칼럼 축 방향(고농도→저농도)으로 용질 확산</text>
+            <text x="486" y="164" font-size="9.2" font-weight="700" fill="#0f766e">• 유속(u)이 느릴수록 커짐 (u에 반비례)</text>
+
+            <rect x="474" y="186" width="324" height="64" rx="8" fill="#ffffff" stroke="#fda4af"/>
+            <text x="486" y="204" font-size="10.5" font-weight="800" fill="#be123c">③ Cu항: 질량이동 확산 (물질전달저항)</text>
+            <text x="486" y="220" font-size="9.2" fill="#475569">• 이동상 ↔ 정지상 분배평형 도달 지연</text>
+            <text x="486" y="236" font-size="9.2" font-weight="700" fill="#be123c">• 유속(u) 빠를수록, df·dc 클수록 커짐 (u에 비례)</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 6: 분석조건 최적화 & 정량법 4가지 ==================== -->
+      <article id="sec-6" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 6</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">6. 분석조건 최적화 (8인자) &amp; 정량법 4종 · 내부표준물질 조건 5가지</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="font-extrabold text-slate-900 text-sm">● 분석조건 최적화 8가지 인자</p>
+          <p><strong>① 이동상:</strong> 종류 · 순도 · 유속 (<span class="math-var">u</span>↓ → <span class="math-var">R</span>↑) &nbsp;|&nbsp; <strong>② 시료주입구:</strong> 주입량 과다 시 <span class="math-var">R</span>↓ &nbsp;|&nbsp; <strong>③ 액체정지상:</strong> 종류 · 부착상태 · 두께(<span class="math-var">d</span><sub>f</sub>) &nbsp;|&nbsp; <strong>④ 고체충전입자:</strong> 입자크기(<span class="math-var">d</span><sub>p</sub>↓ → <span class="math-var">R</span>↑) &nbsp;|&nbsp; <strong>⑤ 컬럼:</strong> 형태 · 관재료 · 길이(<span class="math-var">L</span>↑ → <span class="math-var">R</span>↑) · 내경(<span class="math-var">d</span><sub>c</sub>↓ → <span class="math-var">R</span>↑) &nbsp;|&nbsp; <strong>⑥ 연결부 불용공간</strong> &nbsp;|&nbsp; <strong>⑦ 컬럼온도</strong> &nbsp;|&nbsp; <strong>⑧ 검출기:</strong> 종류 · 내부용적 · 온도</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">크로마토그래피 정량분석법 4가지</h3>
+            <p><strong>① 절대검량선법 (표준곡선법):</strong> 단계적으로 변화시킨 표준물질 용액으로 검량선 작성 (내부표준물질 X).</p>
+            <p><strong>② 내부표준법:</strong> 시료 주입량 불확정이나 추출효율 저하 등 전처리·도입 과정의 오차 보정.</p>
+            <p><strong>③ 면적백분율법:</strong> 표준물질이 없을 때 전체 피크 면적 합에 대한 비율로 정량 (검출기 감도 다르면 보정 필요).</p>
+            <p><strong>④ 표준첨가법:</strong> 공존 방해물질(매트릭스 효과)의 영향을 감소시킬 때 사용.</p>
+          </div>
+
+          <div class="bg-teal-50/50 border border-teal-200 rounded-xl p-4 space-y-2 text-slate-800">
+            <h3 class="font-extrabold text-teal-950 text-base">내부표준물질 (Internal Standard)의 조건 5가지</h3>
+            <p><strong>①</strong> 목적성분과 반응하지 않고 순품을 쉽게 구할 수 있을 것</p>
+            <p><strong>②</strong> 목적성분과 머무름 시간(<span class="math-var">t</span><sub>R</sub>)이 비슷할 것 (너무 멀지 않을 것)</p>
+            <p><strong>③</strong> 목적성분과 피크가 겹치지 않고 완전히 분리될 것</p>
+            <p><strong>④</strong> 이동상에서 봉우리 확산이 적을 것</p>
+            <p><strong>⑤</strong> 목적성분과 물리화학적 성질이 유사할 것</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 61문항 풀기 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 (61문항 전체) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 22문항 풀기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (22문항 전체) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-teal-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-teal-600 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-slate-900 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-teal-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+        <button onclick="setPenColor('#059669')" id="pen-green"
+          class="w-6 h-6 rounded-full bg-emerald-600 transition" title="초록"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-teal-700 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 인라인 SVG (연습 17-24, 연습 17-51, 기출 68회 17번)
+    // =========================================================================
+    const svg17_24 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <svg viewBox="0 0 420 110" class="w-full h-auto max-w-sm mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="25" y1="82" x2="395" y2="82" stroke="#334155" stroke-width="1.6"/>
+          <path d="M 85 82 Q 95 56, 105 82" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+          <path d="M 225 82 C 245 82, 255 20, 270 20 C 285 20, 295 82, 315 82" fill="rgba(15,118,110,0.14)" stroke="#0f766e" stroke-width="2.2"/>
+          <line x1="95" y1="70" x2="95" y2="96" stroke="#64748b" stroke-dasharray="2 2"/>
+          <line x1="270" y1="20" x2="270" y2="96" stroke="#0f766e" stroke-dasharray="2 2"/>
+          <line x1="96" y1="92" x2="269" y2="92" stroke="#e11d48" stroke-width="2.2"/>
+          <text x="182" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">구간 ( ? ) = tR - tM</text>
+          <text x="95" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">tM</text>
+          <text x="270" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">tR</text>
+        </svg>
+      </div>
+    `;
+
+    const svg17_51 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <p class="text-[11px] font-bold text-slate-600 mb-1">📊 [17-51 크로마토그램] L = 10 cm, tM = 0.5분, Peak 1(tR1=1.5분, Wb1=0.2분), Peak 2(tR2=3.0분, Wb2=0.4분)</p>
+        <svg viewBox="0 0 460 120" class="w-full h-auto max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="25" y1="90" x2="435" y2="90" stroke="#334155" stroke-width="1.6"/>
+          <path d="M 68 90 Q 75 68, 82 90" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
+          <text x="75" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">0.5 (tM)</text>
+          <path d="M 162 90 C 172 90, 178 24, 188 24 C 198 24, 204 90, 214 90" fill="rgba(15,118,110,0.14)" stroke="#0f766e" stroke-width="2.2"/>
+          <text x="188" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">1.5 (Wb=0.2)</text>
+          <path d="M 308 90 C 324 90, 332 30, 350 30 C 368 30, 376 90, 392 90" fill="rgba(30,64,175,0.14)" stroke="#1e40af" stroke-width="2.2"/>
+          <text x="350" y="106" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af">3.0 (Wb=0.4)</text>
+        </svg>
+      </div>
+    `;
+
+    const svg68_17 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <p class="text-[11px] font-bold text-slate-600 mb-1">📈 [68회 17번 참고 그래프] 유속(u) 변화에 따른 이론단 높이(H) 곡선 4종</p>
+        <svg viewBox="0 0 420 150" class="w-full h-auto max-w-sm mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="12" width="350" height="110" fill="#ffffff" stroke="#cbd5e1"/>
+          <line x1="40" y1="100" x2="385" y2="100" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="366" y="96" font-size="9.5" font-weight="800" fill="#475569">(가) A</text>
+          <path d="M 52 24 Q 82 104, 385 116" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="72" y="34" font-size="9.5" font-weight="800" fill="#0f766e">(나) B/u</text>
+          <line x1="40" y1="122" x2="385" y2="44" stroke="#e11d48" stroke-width="2.4"/>
+          <text x="348" y="42" font-size="9.5" font-weight="800" fill="#be123c">(다) Cu</text>
+          <path d="M 65 20 C 95 72, 128 82, 162 82 C 215 82, 300 58, 382 28" fill="none" stroke="#1e40af" stroke-width="2.6"/>
+          <text x="340" y="26" font-size="9.5" font-weight="800" fill="#1e40af">(라) H</text>
+          <line x1="40" y1="122" x2="390" y2="122" stroke="#334155" stroke-width="1.6"/>
+          <line x1="40" y1="12" x2="40" y2="122" stroke="#334155" stroke-width="1.6"/>
+          <text x="215" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">유속 (u) →</text>
+        </svg>
+      </div>
+    `;
+
+    // =========================================================================
+    // 1. 요약집 연습문제 전체 (17-1 ~ 17-53, 총 61문항 · 누락 0%)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "17-1", type: "OX", question: "용매추출에서 추출용매는 가능한 한 분석시료를 잘 녹이면서 목적 성분과 반응하지 않아야 한다.", options: ["O", "X"], answer: 0, explanation: "용매추출(LLE) 시 추출용매는 목적성분을 잘 녹이고 반응하지 않으며 시료를 변형시키지 않아야 합니다." },
+      { id: "17-2", type: "MC", question: "적은 양의 크로마토그래피 고정상을 이용하여 간단히 시료로부터 분석하고자 하는 물질을 분리, 정제 또는 농축하거나 분석 방해성분을 제거하는 과정을 무엇이라고 하는가?", options: ["① 액체상추출(LLE)", "② 고체상추출(SPE)", "③ 초임계유체추출(SFE)", "④ 마이크로파추출(MAE)"], answer: 1, explanation: "소량의 정지상(고정상)을 이용해 시료로부터 목적물질을 분리·정제·농축하는 과정은 <strong>고체상추출(SPE)</strong>입니다." },
+      { id: "17-3", type: "MC", question: "시료로부터 분석대상 성분을 녹여내거나 분리, 정제, 농축, 희석, 유도체화 등의 방법을 이용하여 시료를 분석할 수 있도록 하는 처리 과정을 무엇이라고 하는가?", options: ["① 시료채취", "② 시료전처리", "③ 검량선 작성", "④ 기울기용리"], answer: 1, explanation: "분석법 및 분석 장비에 적용할 수 있도록 시료를 분리·정제·농축·유도체화하는 모든 조작은 <strong>시료전처리</strong> 과정입니다." },
+      { id: "17-4", type: "MC", question: "초임계추출법(SFE)에서 가장 많이 사용되는 초임계유체는 무엇인가?", options: ["① 질소(N<sub>2</sub>)", "② 헬륨(He)", "③ 이산화탄소(CO<sub>2</sub>)", "④ 아세토니트릴"], answer: 2, explanation: "초임계유체추출(SFE)에는 저렴하고 유기용매 처리비용이 들지 않으며 임계조건이 온화한 <strong>이산화탄소(CO<sub>2</sub>)</strong>가 가장 많이 사용됩니다." },
+      { id: "17-5", type: "OX", question: "용질분자가 칼럼 내를 통과할 때 고정상에 머무는 시간과 이동상에 머무는 시간의 비는 분리인자(<span class='math-var'>α</span>)이다.", options: ["O", "X"], answer: 1, explanation: "고정상에 머무는 시간(<span class='math-var'>t</span><sub>R</sub>')과 이동상에 머무는 시간(<span class='math-var'>t</span><sub>M</sub>)의 비는 <strong>용량인자(<span class='math-var'>k</span>')</strong>입니다." },
+      { id: "17-6", type: "OX", question: "고체 고정상 표면에 생물학적 특성을 가진 부위가 있어 선택적으로 결합할 수 있는 특이적인 성분들만 머무르게 하는 기전은 흡착 크로마토그래피이다.", options: ["O", "X"], answer: 1, explanation: "효소/기질, 항원/항체 등 생물학적 특이 결합을 이용하는 기전은 <strong>친화 크로마토그래피</strong>입니다." },
+      { id: "17-7", type: "OX", question: "분포계수(<span class='math-var'>K</span><sub>D</sub>)가 큰 용질일수록 고정상에 오래 머물러 이동속도가 느리고 늦게 검출된다.", options: ["O", "X"], answer: 0, explanation: "<span class='math-var">K</span><sub>D</sub> = <span class='math-var">C</span><sub>s</sub>/<span class='math-var">C</span><sub>M</sub>이므로 <span class='math-var">K</span><sub>D</sub>가 클수록 고정상에 분포하는 농도가 커져 오래 지체하고 늦게 검출됩니다." },
+      { id: "17-8", type: "OX", question: "용량인자(<span class='math-var'>k</span>')가 큰 성분은 작은 성분보다 빨리 검출된다.", options: ["O", "X"], answer: 1, explanation: "용량인자(<span class='math-var">k</span>' = <span class='math-var">t</span><sub>R</sub>'/<span class='math-var">t</span><sub>M</sub>)가 클수록 고정상에 머무르는 시간이 길어 <strong>늦게 용리(검출)</strong>됩니다." },
+      { id: "17-9", type: "OX", question: "크로마토그래피에서 두 성분의 분리인자(<span class='math-var'>α</span>)가 1이면 두 성분은 분리되지 않는다.", options: ["O", "X"], answer: 0, explanation: "<span class='math-var">α</span> = <span class='math-var">t</span><sub>R2</sub>'/<span class='math-var">t</span><sub>R1</sub>' = 1이면 두 성분의 고정상 머무름 시간이 동일하므로 분리되지 않습니다." },
+      { id: "17-10", type: "OX", question: "크로마토그래피에서 피크의 위치는 정성분석에, 피크의 면적이나 높이는 정량분석에 이용된다.", options: ["O", "X"], answer: 0, explanation: "머무름 시간(<span class='math-var">t</span><sub>R</sub>)은 성분 확인(정성), 피크 면적·높이는 성분 농도(정량)에 이용됩니다." },
+      { id: "17-11", type: "OX", question: "van Deemter 곡선에서 이론단의 높이(<span class='math-var">H</span>)가 최댓값을 나타낼 때의 유속이 최적 유속이다.", options: ["O", "X"], answer: 1, explanation: "이론단의 높이(<span class='math-var">H</span>)가 작을수록 분리효율이 높으므로, <span class='math-var">H</span>가 <strong>최솟값</strong>을 나타낼 때의 유속이 최적 유속입니다." },
+      { id: "17-12", type: "OX", question: "머무름 시간이 같을 때 피크폭(<span class='math-var">W</span><sub>b</sub>)이 절반으로 줄어들면 이론단수(<span class='math-var">N</span>)는 2배가 된다.", options: ["O", "X"], answer: 1, explanation: "<span class='math-var">N</span> = (4<span class='math-var">t</span><sub>R</sub>/<span class='math-var">W</span><sub>b</sub>)<sup>2</sup>이므로 피크폭이 1/2배가 되면 이론단수(<span class='math-var">N</span>)는 <strong>4배</strong>가 됩니다." },
+      { id: "17-13", type: "MC", question: "두 인접한 성분들이 고정상에 머무르는 시간(<span class='math-var'>t</span><sub>R</sub>')의 비율로, 두 성분이 얼마나 잘 분리되었는지를 나타내는 인자는?", options: ["① 용량인자(<span class='math-var'>k</span>')", "② 분리인자(<span class='math-var'>α</span>)", "③ 이론단수(<span class='math-var'>N</span>)", "④ 비대칭계수(<span class='math-var'>AF</span>)"], answer: 1, explanation: "두 인접 성분의 고정상 머무름 시간 비(<span class='math-var">t</span><sub>R2</sub>'/<span class='math-var">t</span><sub>R1</sub>')는 <strong>분리인자(<span class='math-var'>α</span>)</strong>입니다." },
+      { id: "17-14", type: "OX", question: "고체상 추출(SPE) 방법을 이용하면 목적성분이 녹아 있는 용매를 제거하여 목적성분을 농축시킬 수도 있다.", options: ["O", "X"], answer: 0, explanation: "SPE는 목적성분을 고정상에 흡착시킨 뒤 소량의 용매로 용출하여 시료를 정제·농축할 수 있습니다." },
+      { id: "17-15", type: "OX", question: "van Deemter 식 (<span class='math-var">H</span> = <span class='math-var">A</span> + <span class='math-var">B</span>/<span class='math-var">u</span> + <span class='math-var">Cu</span>)으로부터 얻을 수 있는 가장 유용한 정보는 분석 물질의 머무름 시간이다.", options: ["O", "X"], answer: 1, explanation: "van Deemter 식은 유속(<span class='math-var">u</span>)과 이론단 높이(<span class='math-var">H</span>)의 관계를 통해 <strong>최적 유속</strong> 및 띠넓힘 최소화 조건을 찾는 데 이용합니다." },
+      { id: "17-16", type: "MC", question: "크로마토그램의 가로축(X축)에 주로 표시되는 물리량은 무엇인가?", options: ["① 흡광도", "② 시간 또는 이동상 부피", "③ 파수(cm<sup>-1</sup>)", "④ 화학적 이동(ppm)"], answer: 1, explanation: "크로마토그램의 X축은 <strong>시간 또는 이동상 부피</strong>, Y축은 검출기 신호(농도)입니다." },
+      { id: "17-17", type: "OX", question: "정지상에 전혀 지체되지 않고 이동상과 함께 통과하는 성분의 분포계수(<span class='math-var">K</span><sub>D</sub>)는 1이다.", options: ["O", "X"], answer: 1, explanation: "정지상 내 용질 농도 <span class='math-var">C</span><sub>s</sub> = 0이므로 분포계수 <strong><span class='math-var">K</span><sub>D</sub> = 0</strong>입니다." },
+      { id: "17-18", type: "OX", question: "크로마토그래피에서 모든 성분은 이동상에 머무르는 동안에만 칼럼을 따라 이동하므로 이동상 머무름 시간(<span class='math-var">t</span><sub>M</sub>)은 동일하다.", options: ["O", "X"], answer: 0, explanation: "이동상 머무름 시간(<span class='math-var">t</span><sub>M</sub>)은 모든 성분에서 동일하며, 정지상 머무름 시간(<span class='math-var">t</span><sub>R</sub>')의 차이에 의해 분리가 일어납니다." },
+      { id: "17-19", type: "OX", question: "기울기 용리(gradient elution)는 극성도 범위가 넓은 혼합물을 분리분석할 때 유용하다.", options: ["O", "X"], answer: 0, explanation: "용리 중 이동상의 조성(극성)을 연속적으로 변화시켜 극성 범위가 넓은 성분을 효율적으로 분리합니다." },
+      { id: "17-20", type: "OX", question: "크로마토그래피에서 기체를 정지상(고정상)으로 사용할 수 있다.", options: ["O", "X"], answer: 1, explanation: "정지상은 고체 또는 액체만 가능하며, 기체는 정지상으로 사용할 수 없습니다." },
+      { id: "17-21", type: "OX", question: "이온교환 크로마토그래피에서는 이동상의 이온강도와 pH를 조절하여 시료의 용출시간을 조정할 수 있다.", options: ["O", "X"], answer: 0, explanation: "이온교환 크로마토그래피는 이동상의 이온강도와 pH 조절을 통해 정전기적 인력을 제어하여 용출시간을 조절합니다." },
+      { id: "17-22", type: "OX", question: "흡착 크로마토그래피의 고정상은 주로 액체이다.", options: ["O", "X"], answer: 1, explanation: "흡착 크로마토그래피의 고정상은 실리카겔(SiO<sub>2</sub>) 등의 <strong>고체</strong> 흡착제입니다." },
+      { id: "17-23", type: "OX", question: "역상 크로마토그래피에서는 비극성 고정상과 극성 이동상을 사용하므로 극성이 큰 성분이 먼저 용출된다.", options: ["O", "X"], answer: 0, explanation: "역상(ODS 등 비극성 고정상 + 물/메탄올 극성 이동상)에서는 극성이 큰 성분이 이동상과 친화력이 커 먼저 용출됩니다." },
+      { id: "17-24", type: "MC", question: `아래 크로마토그램에서 <span class='math-var'>t</span><sub>R</sub> - <span class='math-var'>t</span><sub>M</sub> 으로 표시된 구간이 의미하는 파라미터는?${svg17_24}`, options: ["① 머무름 시간(<span class='math-var'>t</span><sub>R</sub>)", "② 보정머무름 시간(<span class='math-var'>t</span><sub>R</sub>')", "③ 이동상 머무름 시간(<span class='math-var'>t</span><sub>M</sub>)", "④ 이론단 높이(<span class='math-var">H</span>)"], answer: 1, explanation: "<span class='math-var">t</span><sub>R</sub> - <span class='math-var">t</span><sub>M</sub>은 시료가 고정상에 머무른 시간인 <strong>보정머무름 시간(<span class='math-var">t</span><sub>R</sub>')</strong>입니다." },
+      { id: "17-25", type: "OX", question: "이온쌍 크로마토그래피는 주로 이온교환수지 칼럼을 사용하여 이온성 물질을 분리한다.", options: ["O", "X"], answer: 1, explanation: "이온쌍 크로마토그래피는 이온교환수지가 아니라 대부분 <strong>역상 칼럼</strong>을 사용하며 이동상에 이온쌍 시약을 첨가합니다." },
+      { id: "17-26", type: "OX", question: "크기배제 크로마토그래피(SEC)에서는 분자량이 큰 물질이 작은 물질보다 먼저 용출된다.", options: ["O", "X"], answer: 0, explanation: "큰 분자는 고정상 다공성 입자의 세공(pore)에 들어가지 못하고 입자 사이로 바로 빠져나오므로 먼저 용출됩니다." },
+      { id: "17-27", type: "OX", question: "친화 크로마토그래피는 항원-항체, 효소-기질 등의 생물학적 특이 결합을 이용하므로 선택성이 가장 뛰어나다.", options: ["O", "X"], answer: 0, explanation: "고정상 표면의 생물학적 특이 부위와 결합하는 성분만 선택적으로 분리하므로 선택성이 가장 우수합니다." },
+      { id: "17-28", type: "MC", question: "동일한 머무름 시간(<span class='math-var'>t</span><sub>R</sub> = 10분)에서 칼럼 A의 피크폭은 0.3분, 칼럼 B의 피크폭은 0.6분이었다. 분리효율이 더 좋은 칼럼은?", options: ["① A 칼럼", "② B 칼럼", "③ 둘 다 동일", "④ 판단 불가"], answer: 0, explanation: "머무름 시간이 같을 때 피크폭이 더 좁은 <strong>A 칼럼</strong>의 이론단수(<span class='math-var">N</span>)가 4배 크므로 분리효율이 더 좋습니다." },
+      { id: "17-29", type: "MC", question: "동일한 이론단수(<span class='math-var">N</span> = 10,000)를 갖는 칼럼 A(길이 20 cm)와 칼럼 B(길이 10 cm) 중 단위길이당 분리효율(이론단 높이 <span class='math-var">H</span>)이 더 우수한 칼럼은?", options: ["① A 칼럼", "② B 칼럼", "③ 둘 다 동일", "④ 판단 불가"], answer: 1, explanation: "<span class='math-var">H</span> = <span class='math-var">L</span>/<span class='math-var">N</span>이므로 길이가 더 짧은 <strong>B 칼럼</strong>의 <span class='math-var">H</span>가 절반으로 작아 단위길이당 분리효율이 더 우수합니다." },
+      { id: "17-30", type: "MC", question: "길이가 동일한 두 칼럼 A, B의 이론단수는 각각 2,000과 10,000이다. 두 칼럼 중 효율이 더 좋은 것은?", options: ["① A 칼럼", "② B 칼럼", "③ 둘 다 동일", "④ 판단 불가"], answer: 1, explanation: "길이가 동일할 때 이론단수(<span class='math-var">N</span>)가 더 큰 <strong>B 칼럼</strong>의 효율이 더 좋습니다." },
+      { id: "17-31", type: "MC", question: "크로마토그래피에서 칼럼의 분리효율을 나타내는 용어로, 동일한 물질을 분액깔때기로 분리할 때 필요한 분액깔때기의 수를 나타내는 의미로 사용되는 것은?", options: ["① 분리인자", "② 용량인자", "③ 이론단수", "④ 비대칭계수"], answer: 2, explanation: "<strong>이론단수(<span class='math-var">N</span>)</strong>는 분액깔때기 수에 비유되는 칼럼 분리효율 척도입니다." },
+      { id: "17-32", type: "OX", question: "기체크로마토그래피와 액체크로마토그래피는 이동상의 상태로 구분한다.", options: ["O", "X"], answer: 0, explanation: "이동상이 기체이면 GC, 액체이면 LC, 초임계유체이면 SFC로 구분합니다." },
+      { id: "17-33", type: "OX", question: "Methylamine 수용액을 클로로포름으로 추출할 때, 수용액을 염기성으로 하면 산성으로 했을 때에 비하여 methylamine이 클로로포름으로 더 많이 추출된다.", options: ["O", "X"], answer: 0, explanation: "약염기인 methylamine은 염기성 수용액에서 이온화되지 않은 비해리형 분자로 존재해 유기용매(클로로포름)로 잘 추출됩니다." },
+      { id: "17-34", type: "OX", question: "Benzoic acid 수용액을 톨루엔으로 추출할 때, 수용액을 산성으로 해주면 염기성으로 했을 때보다 톨루엔으로 더 잘 추출된다.", options: ["O", "X"], answer: 0, explanation: "약산인 benzoic acid는 산성 수용액에서 비해리형으로 존재해 유기용매(톨루엔)로 잘 추출됩니다." },
+      { id: "17-35", type: "OX", question: "크기배제 크로마토그래피는 분자 크기의 차이에 따라 물질을 분리하는 기법이다.", options: ["O", "X"], answer: 0, explanation: "다공성 고정상 세공에 대한 분자 크기 및 모양의 침투성 차이로 분리합니다." },
+      { id: "17-36", type: "OX", question: "검출기의 감도는 크로마토그래피의 분리도에 영향을 미치지 않는다.", options: ["O", "X"], answer: 0, explanation: "분리도(<span class='math-var">R</span>)는 칼럼 내 분리 과정(<span class='math-var">N, α, k'</span>)에 의해 결정되며 검출기 감도와는 무관합니다." },
+      { id: "17-37", type: "OX", question: "내부표준법은 시료 주입량의 불확정이나 전처리 중 추출효율 저하로 인한 오차를 보정하는 데 유용하다.", options: ["O", "X"], answer: 0, explanation: "내부표준물질과 목적성분의 피크 면적비를 이용하므로 주입량 변화 및 추출 손실 오차를 보정할 수 있습니다." },
+      { id: "17-38", type: "OX", question: "이론단의 높이를 결정하는 van Deemter 식은 검출기의 감도와 관련된다.", options: ["O", "X"], answer: 1, explanation: "van Deemter 식은 이동상 유속(<span class='math-var">u</span>)과 피크의 띠넓힘 현상(<span class='math-var">H</span>)과의 관계를 설명합니다." },
+      { id: "17-39", type: "OX", question: "단백질의 분자량을 확인하는 데 이용될 수 있는 유용한 크로마토그래피는 흡착 크로마토그래피이다.", options: ["O", "X"], answer: 1, explanation: "단백질 같은 고분자의 분자량 확인에는 <strong>크기배제 크로마토그래피(SEC)</strong>를 이용합니다." },
+      { id: "17-40", type: "OX", question: "칼럼 A와 길이가 이것의 두 배인 칼럼 B로 동일한 크로마토그램을 얻었다. 칼럼 A의 단위길이당 이론단수는 칼럼 B의 0.5배이다.", options: ["O", "X"], answer: 1, explanation: "동일한 크로마토그램이므로 총 이론단수 <span class='math-var">N</span>이 같고, 길이가 절반인 A의 단위길이당 이론단수(<span class='math-var">N/L</span>)는 B의 <strong>2배</strong>입니다." },
+      { id: "17-41", type: "OX", question: "흡착크로마토그래피는 비극성의 이동상을 사용하고, 고정상으로는 실리카겔이 많이 사용되며, 강하게 흡착되는 성분일수록 칼럼 통과 시간이 많이 걸린다.", options: ["O", "X"], answer: 0, explanation: "흡착 크로마토그래피는 순상(극성 실리카겔 + 비극성 이동상)이며 흡착력이 강한 성분일수록 늦게 용출됩니다." },
+      { id: "17-42", type: "OX", question: "크기배제 크로마토그래피에서의 시료는 다공성 충전제의 세공에 대한 침투성 차이에 따라 분리된다.", options: ["O", "X"], answer: 0, explanation: "세공(pore) 침투성 차이로 큰 분자가 먼저, 작은 분자가 나중에 용출됩니다." },
+      { id: "17-43-1", type: "OX", question: "분배 크로마토그래피는 액체 정지상에 대한 용해도 차이로 성분을 분리한다.", options: ["O", "X"], answer: 0, explanation: "분배 크로마토그래피는 액체 정지상과 이동상 사이의 용해도(분배계수) 차이를 이용합니다." },
+      { id: "17-43-2", type: "OX", question: "크로마토그래피에서 용량인자(<span class='math-var">k</span>')는 일반적으로 1보다 크고 4보다 작은 범위가 바람직하다.", options: ["O", "X"], answer: 0, explanation: "1 &lt; <span class='math-var">k</span>' &lt; 4 범위가 분리도와 분석시간 면에서 바람직합니다." },
+      { id: "17-43-3", type: "OX", question: "크기배제 크로마토그래피에서는 시료의 극성 차이가 머무름 시간에 큰 영향을 미치므로 기울기 용리가 필수적이다.", options: ["O", "X"], answer: 1, explanation: "크기배제 크로마토그래피는 시료의 극성과 무관하므로 기울기 용리가 필요 없습니다." },
+      { id: "17-44", type: "OX", question: "역상 크로마토그래피에서 고정상에 대한 친화력이 큰 비극성 성분일수록 극성 성분보다 먼저 용출된다.", options: ["O", "X"], answer: 1, explanation: "역상에서는 비극성 고정상과 친화력이 큰 비극성 성분이 오래 머물러 <strong>늦게 용출</strong>됩니다." },
+      { id: "17-45-1", type: "OX", question: "분포계수(<span class='math-var">K</span><sub>D</sub>)는 이동상 내 용질 농도에 대한 고정상 내 용질 농도의 비이다.", options: ["O", "X"], answer: 0, explanation: "<span class='math-var">K</span><sub>D</sub> = <span class='math-var">C</span><sub>s</sub> / <span class='math-var">C</span><sub>M</sub>입니다." },
+      { id: "17-45-2", type: "OX", question: "분리인자(<span class='math-var">α</span>)는 두 성분의 이동상 머무름 시간(<span class='math-var">t</span><sub>M</sub>)의 비이다.", options: ["O", "X"], answer: 1, explanation: "분리인자(<span class='math-var">α</span>)는 두 인접 성분의 <strong>고정상 머무름 시간(<span class='math-var">t</span><sub>R</sub>')의 비</strong>입니다." },
+      { id: "17-45-3", type: "OX", question: "용량인자(<span class='math-var">k</span>')는 검출기의 종류에 따라 크게 달라진다.", options: ["O", "X"], answer: 1, explanation: "용량인자(<span class='math-var">k</span>')는 고정상에 머무른 정도를 나타내며 고정상·이동상·온도에 따라 변하고 검출기와는 무관합니다." },
+      { id: "17-45-4", type: "OX", question: "두 성분이 분리되기 위해서는 분리인자(<span class='math-var">α</span>)가 1보다 작아야 한다.", options: ["O", "X"], answer: 1, explanation: "<span class='math-var">α</span> = <span class='math-var">t</span><sub>R2</sub>'/<span class='math-var">t</span><sub>R1</sub>' (<span class='math-var">t</span><sub>R2</sub>' &gt; <span class='math-var">t</span><sub>R1</sub>')이므로 분리되려면 <strong>1보다 커야</strong> 합니다." },
+      { id: "17-46", type: "OX", question: "칼럼의 분리효율이 높을수록 피크 폭(<span class='math-var">W</span>)이 넓고, 이론단수(<span class='math-var">N</span>)는 작으며, 이론단 높이(<span class='math-var">H</span>)는 크다.", options: ["O", "X"], answer: 1, explanation: "분리효율이 높을수록 <strong>피크 폭(<span class='math-var">W</span>)은 좁고, 이론단수(<span class='math-var">N</span>)는 크며, 이론단 높이(<span class='math-var">H</span>)는 작습니다</strong>." },
+      { id: "17-47", type: "OX", question: "칼럼 외부 불용공간은 시료주입부에서만 발생하며 검출기 주변에서는 발생하지 않는다.", options: ["O", "X"], answer: 1, explanation: "칼럼 외부 불용공간은 <strong>시료주입부(<span class='math-var">σ</span><sub>I</sub><sup>2</sup>)와 검출기 주변(<span class='math-var">σ</span><sub>D</sub><sup>2</sup>) 모두</strong>에서 발생합니다." },
+      { id: "17-48", type: "OX", question: "등온분포곡선이 볼록형(농도↑→<span class='math-var">K</span><sub>D</sub>↓)을 나타내면 피크 뒤쪽이 끌리는 테일링(<span class='math-var">AF</span> &gt; 1)이 발생한다.", options: ["O", "X"], answer: 0, explanation: "볼록형 등온선에서는 테일링(<span class='math-var">AF</span> &gt; 1), 오목형에서는 후론팅(<span class='math-var">AF</span> &lt; 1), 선형에서는 대칭(<span class='math-var">AF</span> = 1)이 나타납니다." },
+      { id: "17-49", type: "MC", question: "칼럼 길이(<span class='math-var">L</span>)를 이론단수(<span class='math-var">N</span>)로 나눈 값(<span class='math-var">L/N</span>)으로, 이론단 1단을 내는 데 필요한 칼럼 높이를 뜻하는 파라미터는?", options: ["① 분리도(<span class='math-var">R</span>)", "② 이론단의 높이(<span class='math-var">H</span>, HETP)", "③ 상비(<span class='math-var">β</span>)", "④ 용량인자(<span class='math-var">k</span>')"], answer: 1, explanation: "<span class='math-var">H</span> (HETP) = <span class='math-var">L/N</span>은 <strong>이론단의 높이</strong>를 의미합니다." },
+      { id: "17-50", type: "OX", question: "실용적인 크로마토그래피 이동상 유속은 van Deemter 곡선에서 <span class='math-var">H</span>가 최소가 되는 최적 유속보다 항상 느린 유속을 선택한다.", options: ["O", "X"], answer: 1, explanation: "분석시간 단축을 위해 실용적인 유속은 최적 유속(<span class='math-var">u</span><sub>opt</sub>)보다 <strong>조금 빠른 유속</strong>을 선택합니다." },
+      { id: "17-51", type: "MC", question: `아래 크로마토그램(<span class='math-var">L</span> = 10 cm, <span class='math-var">t</span><sub>M</sub> = 0.5분, Peak 1: <span class='math-var">t</span><sub>R1</sub>=1.5분, <span class='math-var">W</span><sub>b1</sub>=0.2분 / Peak 2: <span class='math-var">t</span><sub>R2</sub>=3.0분, <span class='math-var">W</span><sub>b2</sub>=0.4분)에서 (가) 분리인자 <span class='math-var">α</span>, (나) 분리도 <span class='math-var">R</span>, (다) Peak 1의 이론단수 <span class='math-var">N</span>, (라) 이론단 높이 <span class='math-var">H</span>(mm)를 올바르게 짝지은 것은?${svg17_51}`, options: [
+        "① (가) 2.0, (나) 2.5, (다) 400, (라) 0.25 mm",
+        "② (가) 2.5, (나) 5.0, (다) 900, (라) 0.11 mm",
+        "③ (가) 2.5, (나) 5.0, (다) 1600, (라) 0.06 mm",
+        "④ (가) 3.0, (나) 5.0, (다) 900, (라) 0.11 mm"
+      ], answer: 1, explanation: "(가) <span class='math-var">α</span> = (3.0 - 0.5) / (1.5 - 0.5) = 2.5 / 1.0 = <strong>2.5</strong><br>(나) <span class='math-var">R</span> = (3.0 - 1.5) / ((0.2 + 0.4)/2) = 1.5 / 0.3 = <strong>5.0</strong><br>(다) <span class='math-var">N</span> = (4 × 1.5 / 0.2)<sup>2</sup> = 30<sup>2</sup> = <strong>900</strong><br>(라) <span class='math-var">H</span> = 100 mm / 900 ≈ <strong>0.11 mm</strong>" },
+      { id: "17-52-1", type: "OX", question: "크로마토그래피에서 분리도는 칼럼 길이와 이론단수의 영향을 받는다.", options: ["O", "X"], answer: 0, explanation: "분리도 <span class='math-var">R</span>은 √<span class='math-var">N</span>에 비례하며, 칼럼 길이(<span class='math-var">L</span>)가 길어지면 <span class='math-var">N</span>이 증가해 분리도가 향상됩니다." },
+      { id: "17-52-2", type: "OX", question: "크로마토그래피에서 피크의 비대칭 계수가 1.5이면 테일링 봉우리를 나타낸다.", options: ["O", "X"], answer: 0, explanation: "<span class='math-var">AF</span> &gt; 1이면 오른쪽 폭이 더 넓은 테일링(tailing) 봉우리입니다." },
+      { id: "17-52-3", type: "OX", question: "크로마토그래피에서 인접하는 두 피크의 분리도가 1.5 이상인 경우 완전 분리가 된 것으로 간주하여 정량분석이 가능하다.", options: ["O", "X"], answer: 0, explanation: "<span class='math-var">R</span> ≥ 1.5일 때 기준선까지 완전 분리된 것으로 간주합니다." },
+      { id: "17-53-1", type: "OX", question: "van Deemter equation에서 개방모세관 칼럼을 사용할 경우 <span class='math-var">A</span>항이 0이다.", options: ["O", "X"], answer: 0, explanation: "개방모세관 칼럼은 충전물이 없어 통로가 1개이므로 다통로 확산(<span class='math-var">A</span>항) = 0입니다." },
+      { id: "17-53-2", type: "OX", question: "van Deemter 곡선은 이동상 유속과 이론단의 높이의 관계를 표현한 것이다.", options: ["O", "X"], answer: 0, explanation: "X축 이동상 선속도(<span class='math-var">u</span>), Y축 이론단 높이(<span class='math-var">H</span>)의 관계를 나타냅니다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 전체 (17장 분리분석법 22문항 · 2014 모평 ~ 77회)
+    // =========================================================================
+    const pastQuestions = [
+      { id: "2014 모평 13번", type: "MC", question: "다음 중 생물학적 특성을 가진 부위와 선택적으로 결합할 수 있는 특징적인 성분들만 분리하는 데 가장 유용한 크로마토그래피법은?", options: ["① 미셀 전기동력학적 모세관 전기영동법", "② 크기(분자) 배제 크로마토그래피", "③ 친화 크로마토그래피", "④ 분배 크로마토그래피", "⑤ 흡착 크로마토그래피"], answer: 2, explanation: "고체 고정상 표면에 생물학적 특이 부위(효소/기질, 항원/항체 등)를 결합시켜 선택적으로 분리하는 기전은 <strong>친화 크로마토그래피</strong>입니다." },
+      { id: "2015 1차 모평 10번", type: "MC", question: "길이 20 cm인 컬럼으로 어떤 성분을 분석하였더니 머무름 시간이 10분, 피크폭 0.2분일 때, 이 컬럼의 이론단 높이(mm)는?", options: ["① 5 × 10<sup>-3</sup>", "② 5 × 10<sup>-4</sup>", "③ 4 × 10<sup>4</sup>", "④ 2 × 10<sup>-2</sup>", "⑤ 5"], answer: 0, explanation: "<span class='math-var">N</span> = (4 × 10 / 0.2)<sup>2</sup> = 200<sup>2</sup> = 40,000.<br><span class='math-var">H</span> = <span class='math-var">L</span> / <span class='math-var">N</span> = 200 mm / 40,000 = 0.005 mm = <strong>5 × 10<sup>-3</sup> mm</strong>입니다." },
+      { id: "2015 2차 모평 9번", type: "MC", question: "분석용 시료 채취 및 전처리에 대한 설명 중 옳은 것은?", options: [
+        "① 소량의 크로마토그래피 고정상을 주로 이용하여 시료로부터 분석대상물질을 분리 또는 추출해 내는 방법은 고체상추출이다.",
+        "② 불균질한 전체 시료로부터 전체를 대표할 수 있는 분석가치가 높은 시료를 준비하는 과정은 시료 전처리과정이다.",
+        "③ 초임계 유체 추출 시 가장 많이 사용하는 초임계유체는 액화질소이다.",
+        "④ 마이크로파 추출에는 추출과정 중에 화재발생을 막기 위해 유기용매 사용을 금지한다.",
+        "⑤ 액화 추출 시 추출용매는 반드시 시료를 완전히 녹여야 한다."
+      ], answer: 0, explanation: "① 옳습니다. ② 대표성 시료 준비는 시료 채취 과정입니다. ③ 주로 CO<sub>2</sub>를 사용합니다. ④ 아세톤·헥산 등 유기용매를 사용합니다. ⑤ 시료 전체를 완전히 녹일 필요는 없습니다." },
+      { id: "66회 11번", type: "MC", question: "특정 단백질이 포함되어 있는 혼합물에서 단백질에 항체를 결합해서 분리하는 크로마토그래피는?", options: ["① 분배 크로마토그래피", "② 흡착 크로마토그래피", "③ 친화 크로마토그래피", "④ 이온결합 크로마토그래피", "⑤ 크기배제 크로마토그래피"], answer: 2, explanation: "항원-항체 특이 결합을 이용하는 것은 <strong>친화 크로마토그래피</strong>입니다." },
+      { id: "66회 12번", type: "MC", question: "van Deemter 식 (<span class='math-var">H</span> = <span class='math-var">A</span> + <span class='math-var">B/u</span> + <span class='math-var">Cu</span>)에 대한 설명으로 옳은 것은?", options: ["① A는 세로확산을 나타낸다.", "② B는 질량이동을 나타낸다.", "③ C는 용질농도를 나타낸다.", "④ H는 이론단 높이를 나타낸다.", "⑤ u는 고정상 부피를 나타낸다."], answer: 3, explanation: "<strong>H는 이론단 높이(HETP)</strong>를 나타냅니다. (A: 다경로확산, B: 세로확산, C: 질량이동, u: 이동상 유속)" },
+      { id: "67회 11번", type: "MC", question: "액체크로마토그래피의 결과 머무름 시간은 10분으로 동일할 때 다음 중 성능이 가장 좋은 컬럼의 피크폭은?", options: ["① 0.2분", "② 0.5분", "③ 1분", "④ 2분", "⑤ 10분"], answer: 0, explanation: "머무름 시간이 동일할 때 피크폭(<span class='math-var">W</span>)이 가장 좁은 <strong>0.2분</strong>일수록 이론단수(<span class='math-var">N</span>)가 커서 성능이 가장 좋습니다." },
+      { id: "67회 18번", type: "MC", question: "고정상이 C18인 HPLC에서 10분에 내부 표준물질, 12분에 물질 A의 피크가 검출되었고 두 피크의 평균 피크폭이 각각 0.2분이었다. 내부표준물질과 물질 A의 분리도는?", options: ["① 0.2", "② 0.5", "③ 1", "④ 2", "⑤ 10"], answer: 4, explanation: "<span class='math-var">R</span> = (12 - 10) / 0.2 = 2 / 0.2 = <strong>10</strong>입니다." },
+      { id: "68회 17번", type: "MC", question: `van Deemter 식에서 용질이 이동상과 정지상 사이를 (a)-(b)-(c)-(d) 순서로 이동하며 확산되는(질량이동 확산) 항을 나타내는 그래프는?${svg68_17}`, options: ["① (가)", "② (나)", "③ (다)", "④ (라)", "⑤ (나)+(라)"], answer: 2, explanation: "이동상-정지상 간 질량이동 확산(C항)은 유속(<span class='math-var">u</span>)에 정비례하는 원점 통과 직선 <strong>(다) Cu</strong>입니다." },
+      { id: "68회 18번", type: "MC", question: "van Deemter 식에서 이론단 높이(<span class='math-var">H</span>)를 최소화하여 분리효율을 높이는 방안으로 옳은 것은?", options: ["① 칼럼 고정상 입자 크기를 줄인다.", "② 시료 주입량을 크게 늘린다.", "③ 이동상 유속을 무한히 빠르게 한다.", "④ 칼럼 내경을 크게 넓힌다.", "⑤ 불용공간을 최대한 크게 만든다."], answer: 0, explanation: "고정상 충전 입자 크기(<span class='math-var">d</span><sub>p</sub>)를 줄이면 다통로 확산(A항)과 물질전달저항(C항)이 줄어 <span class='math-var">H</span>가 최소화됩니다." },
+      { id: "71회 17번", type: "MC", question: "아스피린 정을 액체크로마토그래피로 분석한 결과 두 피크의 머무름 시간이 각각 5.0분, 10.0분이고 기준선 피크폭이 각각 0.45분, 0.55분일 때 분리도(<span class='math-var">R</span>)는?", options: ["① 2.5", "② 5.0", "③ 7.5", "④ 10", "⑤ 12.5"], answer: 3, explanation: "<span class='math-var">W</span><sub>av</sub> = (0.45 + 0.55)/2 = 0.50분. <span class='math-var">R</span> = (10.0 - 5.0) / 0.50 = <strong>10</strong>입니다." },
+      { id: "71회 18번", type: "MC", question: "아스피린 정을 C18 역상 칼럼(이동상: 인산/메탄올)으로 분석 시 5분과 10분에 각각 용출되는 성분으로 옳게 짝지어진 것은?", options: [
+        "① 5분: 아스피린, 10분: 살리실산",
+        "② 5분: 살리실산, 10분: 아스피린",
+        "③ 5분: 아세트산, 10분: 아스피린",
+        "④ 5분: 살리실산, 10분: 아세트산",
+        "⑤ 5분: 메탄올, 10분: 아스피린"
+      ], answer: 0, explanation: "C18 역상 조건에서는 극성이 더 큰 화합물이 빨리 용출됩니다. 아스피린이 살리실산보다 극성이 크므로 <strong>5분: 아스피린, 10분: 살리실산</strong>입니다." },
+      { id: "72회 11번", type: "MC", question: "크로마토그래피 고정상 소량을 충전한 소형 카트리지를 사용하여 소변에 들어있는 덱사메타손 대사체를 효율적으로 추출하고 간섭물질을 제거할 수 있는 전처리방법은?", options: ["① 투석", "② 액상추출", "③ 한외여과", "④ 고체상추출", "⑤ 마이크로파추출"], answer: 3, explanation: "소량의 고정상을 충전한 소형 카트리지를 이용하는 전처리방법은 <strong>고체상추출(SPE)</strong>입니다." },
+      { id: "72회 14번", type: "MC", question: "혈청 중 아목시실린을 정량하기 위해서 전처리 과정으로 시료 용량의 두 배 부피에 해당하는 아세토니트릴을 가하고 원심분리하였다. 이 전처리 과정의 주된 목적은 혈청 중의 무엇을 제거하기 위한 것인가?", options: ["① 당류", "② 지질", "③ 무기염", "④ 수분", "⑤ 단백질"], answer: 4, explanation: "생체시료에 아세토니트릴 등 유기용매를 2:1 이상의 부피 비율로 첨가 후 원심분리하는 제단백법은 혈청 중 <strong>단백질</strong>을 제거하기 위함입니다." },
+      { id: "72회 17번", type: "MC", question: "아스피린 정을 옥타데실실릴(C18) 칼럼을 이용한 역상 HPLC로 분석할 때 작용하는 주된 머무름 평형 기전은?", options: ["① 분배", "② 흡착", "③ 크기배제", "④ 친화", "⑤ 이온교환"], answer: 0, explanation: "C18 화학결합형 역상 칼럼의 주된 분리기전은 <strong>분배</strong> 크로마토그래피입니다." },
+      { id: "74회 14번", type: "MC", question: "베타메타손, 베타메타손디프로피오네이트와 니코틴산아미드를 액체크로마토그래피로 동시에 분리분석하기 위하여 용리과정 중 이동상의 극성을 변화시키는 방법은?", options: ["① 기울기 용리(gradient elution)", "② 등용매 용리(isocratic elution)", "③ 정압 용리", "④ 등유속 용리", "⑤ 등온 용리"], answer: 0, explanation: "용리과정 중 이동상의 조성(극성)을 연속적으로 변화시키는 방법은 <strong>기울기 용리(gradient elution)</strong>입니다." },
+      { id: "75회 12번", type: "MC", question: "특정 항체를 공유결합시킨 고정상을 사용하여 혼합시료 중에서 이 항체와 결합하는 단백질만을 분리할 수 있는 크로마토그래피의 주요 분리 기작은?", options: ["① 고정상에 대한 친화력의 차이", "② 이동상에 대한 확산 정도의 차이", "③ 이동상에 대한 이온화 정도의 차이", "④ 고정상에 대한 전기적 인력의 차이", "⑤ 유사고정상 미셀에 대한 결합력의 차이"], answer: 0, explanation: "항체를 결합시킨 고정상을 이용하는 것은 친화 크로마토그래피로, <strong>고정상에 대한 친화력의 차이</strong>가 주요 분리 기작입니다." },
+      { id: "75회 13번", type: "MC", question: "소혈청알부민(67,000 Da), β-락토글로불린(18,400 Da), 사이토크롬(12,400 Da)이 섞여 있는 혼합시료를 분리하기 위해 사용한 크기배제크로마토그래피의 주요 분리 기작은?", options: [
+        "① 시료와 고정상의 비가역적인 결합력 차이에 의해 분리된다.",
+        "② 고정상 표면에 형성된 전기 이중층에 대한 분배 차이에 의해 분리된다.",
+        "③ 고정상으로 충전된 겔의 공극(pore)에 대한 침투성 차이에 의해 분리된다.",
+        "④ 고정상에 대하여 전하를 띤 성분들의 전기적 인력 차이에 의해 분리된다.",
+        "⑤ 시료와 고정상의 소수성 결합력 차이와 온도변화에 따른 증기압 차이에 의해 분리된다."
+      ], answer: 2, explanation: "크기배제 크로마토그래피는 <strong>고정상으로 충전된 겔의 공극(pore)에 대한 침투성 차이</strong>로 분리합니다." },
+      { id: "75회 17번", type: "MC", question: "크로마토그래피에서 n-트리코산(5.2분)과 펜토바르비탈(5.6분)의 기준선 피크폭(<span class='math-var'>W</span><sub>b</sub>)이 각각 0.080분일 때 두 피크의 분리도(<span class='math-var">R</span>)는?", options: ["① 2.5", "② 5.0", "③ 7.5", "④ 10.0", "⑤ 12.5"], answer: 1, explanation: "<span class='math-var">R</span> = (5.6 - 5.2) / 0.080 = 0.4 / 0.080 = <strong>5.0</strong>입니다." },
+      { id: "76회 11번", type: "MC", question: "특정 성분의 유지시간(<span class='math-var">t</span><sub>R</sub>)과 용매의 유지시간(<span class='math-var">t</span><sub>0</sub>)을 이용하여 (<span class='math-var">t</span><sub>R</sub> - <span class='math-var">t</span><sub>0</sub>) / <span class='math-var">t</span><sub>0</sub> 로 계산하는 파라미터는?", options: ["① 용량인자", "② 대칭계수", "③ 분리계수", "④ 분배계수", "⑤ 이론단수"], answer: 0, explanation: "<span class='math-var">k</span>' = (<span class='math-var">t</span><sub>R</sub> - <span class='math-var">t</span><sub>0</sub>) / <span class='math-var">t</span><sub>0</sub>는 <strong>용량인자</strong>입니다." },
+      { id: "76회 13번", type: "MC", question: "서로 다른 평균 분자량의 히알루론산 고분자를 분리분석하고자 할 때, 적절한 크로마토그래프법과 검출기의 조합은?", options: ["① 분배 - 전기화학(ECD)", "② 이온교환 - 형광(FLD)", "③ 가스 - 질량분석(MSD)", "④ 크기배제 - 굴절률(RID)", "⑤ 흡착 - 증기화광산란(ELSD)"], answer: 3, explanation: "평균 분자량이 다른 고분자(히알루론산) 분리는 <strong>크기배제 크로마토그래피</strong>가 적합하며, 발색단이 없는 당류 고분자이므로 만능검출기인 <strong>굴절률(RID)</strong> 검출기 조합이 적절합니다." },
+      { id: "76회 18번", type: "MC", question: "내부표준물질의 머무름 시간이 10.0분, 성분 A의 머무름 시간이 14.0분이고 두 피크의 반높이 폭(<span class='math-var">W</span><sub>0.5h</sub>)이 각각 0.2분일 때 분리도(<span class='math-var">R</span>)는?", options: ["① 5.9", "② 8.0", "③ 10.0", "④ 11.8", "⑤ 20.0"], answer: 3, explanation: "반높이 폭 공식 <span class='math-var">R</span> = 1.18 × (<span class='math-var">t</span><sub>R2</sub> - <span class='math-var">t</span><sub>R1</sub>) / (<span class='math-var">W</span><sub>h1</sub> + <span class='math-var">W</span><sub>h2</sub>) = 1.18 × (14.0 - 10.0) / (0.2 + 0.2) = 1.18 × 10 = <strong>11.8</strong>입니다." },
+      { id: "77회 10번", type: "MC", question: "크로마토그래피의 분리 효율과 관련된 van Deemter 식에서 이론단의 높이(<span class='math-var">H</span>)를 최종적으로 감소시키는 방법은?", options: ["① 시료주입량을 늘린다.", "② 이동상의 점도를 높인다.", "③ 분석 칼럼의 온도를 낮춘다.", "④ 고정상 입자를 균일하게 한다.", "⑤ 충전 칼럼의 내경을 크게 한다."], answer: 3, explanation: "<strong>고정상 입자를 작고 균일하게</strong> 하면 다통로 확산(A항)과 물질전달저항(C항)이 줄어들어 이론단 높이(<span class='math-var">H</span>)가 감소합니다." }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_sep_3_1_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_sep_3_1_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">풀이 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-teal-500/20 text-teal-300 border border-teal-400/30 px-2 py-0.5 rounded-md font-bold">정답률 ${accuracy}%</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-teal-700">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-teal-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-teal-50 hover:border-teal-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-teal-700 text-white border border-teal-800 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-teal-50", "text-teal-800", "border-teal-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-teal-50", "text-teal-800", "border-teal-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = {
+        "#1e293b": "pen-black",
+        "#1d4ed8": "pen-blue",
+        "#dc2626": "pen-red",
+        "#059669": "pen-green"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-teal-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-teal-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

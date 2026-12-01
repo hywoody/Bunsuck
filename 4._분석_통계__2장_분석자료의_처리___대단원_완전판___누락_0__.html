@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 4. 분석 통계 (완전판 · 누락 0%)</title>
+  <style>
+    :root {
+      --navy: #1e293b;
+      --navy-dark: #0f172a;
+      --navy-light: #334155;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 96px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML/CSS 수식 스타일 (LaTeX 미사용) */
+    .mv {
+      font-family: "Times New Roman", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+    .eq-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-rad {
+      font-size: 1.2em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 700;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 4px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 상단 고정 헤더 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 16px 0;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .badge-teal { background: var(--teal); color: #ffffff; }
+    .badge-amber { background: rgba(217, 119, 6, 0.22); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .badge-sub { font-size: 12px; color: #cbd5e1; font-weight: 500; }
+
+    .site-title {
+      font-size: clamp(18px, 2.4vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    /* 통합 점수판 */
+    .scoreboard {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .pill-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill-no { background: rgba(225, 29, 72, 0.22); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-rose { background: var(--rose); color: #ffffff; }
+    .btn-rose:hover { background: #be123c; }
+    .btn-slate { background: #334155; color: #f8fafc; }
+    .btn-slate:hover { background: #475569; }
+    .btn-teal { background: var(--teal); color: #ffffff; padding: 10px 18px; font-size: 14px; border-radius: 12px; }
+    .btn-teal:hover { background: var(--teal-dark); }
+
+    /* 진행률 바 */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6, #34d399);
+      transition: width 0.3s ease;
+    }
+
+    /* 메인 탭 */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover { background: #1e293b; color: #ffffff; }
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 22px 16px;
+    }
+    .hidden { display: none !important; }
+
+    /* 목차 점프 바 */
+    .toc-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+    .toc-link {
+      text-decoration: none;
+      color: var(--navy-light);
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .toc-link:hover { background: var(--teal-soft); color: var(--teal-dark); }
+
+    /* 개념 카드 */
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 150px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-tag {
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .sec-title {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .note-card { padding: 16px; }
+    }
+
+    .box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .box-teal { background: var(--teal-soft); border-color: var(--teal-border); }
+    .box-amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .box-rose { background: var(--rose-soft); border-color: var(--rose-border); }
+    .box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+    .box p, .box li { margin-bottom: 6px; }
+    .box p:last-child, .box li:last-child { margin-bottom: 0; }
+    .box ul, .box ol { padding-left: 18px; }
+
+    /* 표 */
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+    tr:last-child td { border-bottom: none; }
+    .row-highlight { background: #f0fdfa; }
+    .row-warn { background: #fffbeb; }
+
+    /* SVG 박스 */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+      overflow-x: auto;
+    }
+    .svg-caption {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    /* 퀴즈 툴바 & 카드 */
+    .quiz-toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--navy-light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    .filter-btn.active-rose { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+    .filter-btn.active-amber { background: var(--amber); color: #ffffff; border-color: var(--amber); }
+
+    .q-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .q-card.correct { border-color: #34d399; box-shadow: 0 0 0 1px #a7f3d0; }
+    .q-card.wrong { border-color: #fb7185; box-shadow: 0 0 0 1px #fecdd3; }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-id {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+    .q-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .q-status.ok { background: var(--emerald-soft); color: var(--emerald); }
+    .q-status.no { background: var(--rose-soft); color: var(--rose); }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .ox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .mc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.12s ease;
+    }
+    .ox-grid .opt-btn {
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 13px;
+    }
+    .opt-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+    .opt-btn.opt-correct { background: var(--emerald-soft); border-color: var(--emerald); color: #065f46; font-weight: 800; }
+    .opt-btn.opt-wrong { background: var(--rose-soft); border-color: var(--rose); color: #9f1239; font-weight: 800; }
+    .opt-btn.opt-dim { background: #ffffff; color: #94a3b8; }
+
+    .opt-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .opt-tag.ok { background: var(--emerald); }
+    .opt-tag.no { background: var(--rose); }
+
+    .exp-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .exp-box.ok { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: #064e3b; }
+    .exp-box.no { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #78350f; }
+    .exp-title { font-weight: 800; margin-bottom: 4px; }
+
+    .next-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    /* Apple Pencil 플로팅 필기 연습장 */
+    .pad-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      background: var(--teal);
+      color: #ffffff;
+      border: 2px solid #99f6e4;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pad-fab:hover { background: var(--teal-dark); }
+
+    .pad-popup {
+      position: fixed;
+      z-index: 50;
+      right: 16px;
+      bottom: 16px;
+      width: min(94vw, 680px);
+      height: 340px;
+      background: #ffffff;
+      border: 2px solid var(--teal);
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pad-header {
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: move;
+      user-select: none;
+    }
+    .pad-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-dot.active { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--teal); }
+    .tool-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tool-btn.active { background: var(--teal); color: #ffffff; border-color: var(--teal-dark); }
+    .tool-btn.warn { background: var(--amber); color: #ffffff; border-color: #b45309; }
+    .tool-btn.danger { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tool-btn.close { background: var(--navy-dark); color: #ffffff; border-color: var(--navy-dark); }
+
+    .pad-body {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    #scratchpad-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .pad-resize {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 26px;
+      height: 26px;
+      cursor: nwse-resize;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 4px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 상단 고정 헤더 ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <div class="badges">
+            <span class="badge badge-teal">의약품분석학 최종 대단원</span>
+            <span class="badge badge-amber">누락 0% 완전판</span>
+            <span class="badge-sub">2장 분석자료의 처리 · 총 52문항</span>
+          </div>
+          <h1 class="site-title">4. 분석 통계 (대단원 통째로 완전판)</h1>
+        </div>
+        <div id="global-scoreboard" class="scoreboard"></div>
+      </div>
+
+      <div class="progress-track">
+        <div id="global-progress-bar" class="progress-fill"></div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-btn-concept" class="tab-btn active" onclick="switchTab('concept')">📘 개념 완전정복 (누락 0%)</button>
+        <button id="tab-btn-practice" class="tab-btn" onclick="switchTab('practice')">✏️ 연습문제 (21문항)</button>
+        <button id="tab-btn-past" class="tab-btn" onclick="switchTab('past')">🏆 단원별 기출 (31문항)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 ==================== -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: 개념 완전정복 ==================== -->
+    <section id="panel-concept">
+      <div class="toc-bar">
+        <strong style="color:#64748b;padding:0 4px;">목차 이동:</strong>
+        <a class="toc-link" href="#sec-1">1. 유효숫자·계산규칙</a>
+        <a class="toc-link" href="#sec-2">2. 분석오차·불확정도</a>
+        <a class="toc-link" href="#sec-3">3. 오차제거 5종·관리도</a>
+        <a class="toc-link" href="#sec-4">4. 집중경향·산포도</a>
+        <a class="toc-link" href="#sec-5">5. 신뢰구간·t/F/ANOVA</a>
+        <a class="toc-link" href="#sec-6">6. 이상치·최소제곱·r</a>
+      </div>
+
+      <!-- 섹션 1 -->
+      <article id="sec-1" class="note-card">
+        <div class="sec-head">
+          <span class="sec-tag">섹션 1</span>
+          <h2 class="sec-title">유효숫자 (Significant Figures)와 계산 규칙</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <h3>1) 유효숫자의 정의 및 기재 관례</h3>
+            <p>• <strong>정의:</strong> 측정값에서 <strong>정확한 자릿수(<span class="mv">n</span>) 모두</strong>에 <strong>하나의 부정확한 자릿수</strong>(최소 눈금의 1/10 추정치)를 추가하여 나타낸 숫자입니다.</p>
+            <p>• <strong>기재 관례:</strong> 관례상 신뢰성이 보증되는 자릿수보다 <strong>한 자리 더 많이 기재</strong>하고, 그 이하는 <strong>사사오입(반올림)</strong>합니다.</p>
+          </div>
+          <div class="box box-teal">
+            <h3>2) 유효숫자 개수 판별 규칙 &amp; 예시</h3>
+            <p>• 숫자 앞의 0은 유효숫자 <strong>X</strong>, 소수점 뒤 끝자리의 0은 유효숫자 <strong>O</strong>.</p>
+            <p>• <strong>대표 예시:</strong> 2.2 → <strong>2개</strong> / 0.22 → <strong>2개</strong> / <strong>2.20 × 10<sup>2</sup> → 3개</strong> / 0.22 × 10<sup>-4</sup> → <strong>2개</strong> / 2232000 → <strong>4개</strong></p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:20%;">연산 구분</th>
+                <th style="width:45%;">유효숫자 처리 규칙</th>
+                <th>계산 예시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>덧셈 · 뺄셈</strong></td>
+                <td>각 항 중 <strong>끝자리 단위가 가장 큰 것</strong>(소수점 이하 유효자리수가 가장 적은 수)에 맞춤</td>
+                <td>1.632×10<sup>5</sup> + 0.04107×10<sup>5</sup> + 9.84×10<sup>5</sup> = <strong>11.51×10<sup>5</sup></strong><br>1000 - 2.5 = 997.5 → <strong>998 (3개)</strong></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>곱셈 · 나눗셈</strong></td>
+                <td><strong>전체 유효숫자 개수가 가장 적은 수</strong>에 유효숫자 개수를 일치시킴</td>
+                <td>34.60 (4개) ÷ 2.46287 (6개) = <strong>14.05 (4개)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>대수 (log)</strong></td>
+                <td>유효숫자 개수는 <strong>가수부(소수점 이하)</strong>에만 적용</td>
+                <td>log(2.0 × 10<sup>-3</sup>) = -2.<strong>70</strong> (진수 2개 → 가수 2개)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 섹션 2 -->
+      <article id="sec-2" class="note-card">
+        <div class="sec-head">
+          <span class="sec-tag">섹션 2</span>
+          <h2 class="sec-title">분석오차 (계통오차 vs 우연오차)와 불확정도</h2>
+        </div>
+
+        <div class="box" style="margin-bottom:12px;">
+          <p>• <strong>오차</strong> = 측정치 - 참값 &nbsp;|&nbsp; <strong>절대오차</strong> = |측정치 - 참값| &nbsp;|&nbsp; <strong>상대오차</strong> = 절대오차 / 참값</p>
+          <p>• 절대오차가 작을수록 <strong>정확도 (Accuracy) ↑</strong> &nbsp;|&nbsp; 반복 측정치들이 서로 밀집될수록 <strong>정밀도 (Precision) ↑</strong></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">구분</th>
+                <th style="width:41%;">계통오차 (Systematic / 정오차, Determinate)</th>
+                <th style="width:41%;">우연오차 (Random / 부정오차, Indeterminate)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>원인 · 방향성</strong></td>
+                <td>실험설계 결함 등으로 <strong>원인 규명·추정 가능</strong>.<br>참값 기준 <strong>일정한 방향(+/-)과 크기</strong>를 가짐.</td>
+                <td><strong>원인 추정 불가</strong>.<br>일정한 방향성이나 크기가 없음 (정규분포 따름).</td>
+              </tr>
+              <tr>
+                <td><strong>영향 · 제거</strong></td>
+                <td><strong>정확도(Accuracy)</strong>에 영향.<br>반복 측정(<span class="mv">n</span>↑)으로 <strong>제거 불가</strong> → 공·조절·회수·맹시험으로 제거.</td>
+                <td><strong>정밀도(Precision)</strong>에 영향.<br>완전 제거 불가 → <strong>평행시험</strong>으로 평균·표준편차 추정.</td>
+              </tr>
+              <tr>
+                <td><strong>종류</strong></td>
+                <td>개인오차, 계측오차, 방법오차, 환경오차, 부가오차</td>
+                <td>측정 시 우발적·불규칙적 변동 (크기는 <strong>불확정도</strong>로 표현)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="box box-teal">
+            <h3>불확정도 (Uncertainty)</h3>
+            <p>• <strong>절대 불확정도:</strong> 측정 불확정도의 한계 (동일 대상 반복 측정값의 <strong>표준편차 <span class="mv">s</span></strong>로 표현 가능).</p>
+            <p>• <strong>상대 불확정도</strong> = <span class="frac"><span class="num">절대 불확정도</span><span class="den">측정값</span></span> (무단위 수, <strong>상대표준편차 RSD</strong>로 표현 가능; % 상대 불확정도 = × 100).</p>
+            <p>• 절대 불확정도가 일정할 때 측정 크기가 클수록 상대 불확정도는 <strong>감소(↓)</strong>합니다.</p>
+          </div>
+          <div class="box box-amber">
+            <h3>덧셈 · 뺄셈의 오차 전파 공식</h3>
+            <div class="eq-box">
+              <span class="mv">e</span><sub>total</sub> =
+              <span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="mv">e</span><sub>1</sub><sup>2</sup> + <span class="mv">e</span><sub>2</sub><sup>2</sup> + ··· + <span class="mv">e</span><sub><span class="mv">n</span></sub><sup>2</sup></span></span>
+            </div>
+            <p>• <strong>예시:</strong> 불확정도 0.01 mL인 10 mL 피펫을 4회 사용(40 mL) 시<br>
+            <span class="mv">e</span><sub>total</sub> = √(0.01<sup>2</sup> × 4) = <strong>0.02 mL</strong></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 섹션 3 -->
+      <article id="sec-3" class="note-card">
+        <div class="sec-head">
+          <span class="sec-tag">섹션 3</span>
+          <h2 class="sec-title">오차 제거 시험법 5종 &amp; 분석 관리도 (Control Chart)</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">시험법</th>
+                <th style="width:16%;">대상 오차</th>
+                <th>방법 및 핵심 목적</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1) 공시험</strong><br>(Blank test)</td>
+                <td><strong style="color:#be123c;">계통오차</strong></td>
+                <td>시료 없이 나머지 모든 조건을 동일하게 실험 → 시약 불순물·지시약·조작에 의한 계통오차 제거.</td>
+              </tr>
+              <tr>
+                <td><strong>2) 조절시험</strong><br>(Control test)</td>
+                <td><strong style="color:#be123c;">계통오차</strong></td>
+                <td>시료와 가급적 같은 성분의 <strong>기지 함량 대조시료</strong>를 여러 번 실험하여 기지 함량치와 실제 분석치의 차이만큼 보정.</td>
+              </tr>
+              <tr>
+                <td><strong>3) 회수시험</strong><br>(Recovery test)</td>
+                <td><strong style="color:#be123c;">계통오차</strong></td>
+                <td>요·혈청·생체조직 등 공존물질이 복잡한 시료에 일정량의 목적성분을 추가(spiking)하여 증가량·회수율 검토.</td>
+              </tr>
+              <tr>
+                <td><strong>4) 맹시험</strong><br>(Blind test)</td>
+                <td><strong style="color:#be123c;">계통오차</strong></td>
+                <td>예비시험 성격. 분석치가 비슷해질 때까지 반복하여 미숙련 초기 큰 오차값을 폐기하고 실험조건 개선.</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>5) 평행시험</strong><br>(Parallel test)</td>
+                <td><strong style="color:#0f766e;">우연오차</strong></td>
+                <td>같은 시료를 같은 방법으로 반복 시험 → <strong>평균치와 표준편차</strong>를 얻어 우연오차 평가·감소 (계통오차 제거법 X!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box box-amber" style="margin-top:12px;">
+          <h3>분석 관리도 (Control Chart) vs 품질관리도</h3>
+          <p>• 기선(<strong>CL</strong>)을 중심으로 <strong>내부한계 (±2<span class="mv">s</span>, 이탈확률 5%)</strong>: 계통오차 존재 가능성 경고 / <strong>외부한계 (±3<span class="mv">s</span>, 이탈확률 0.3%)</strong>: 거의 틀림없이 계통오차 존재 → 원인 조사 및 제거 / 내부한계 이내는 우발적(우연오차)으로 간주.</p>
+          <p>• <strong>품질관리도:</strong> 생산 공정에서 제품 시료를 주기적으로 채취하여 도시하는 관리도.</p>
+        </div>
+
+        <!-- 고해상도 SVG 도식 1 -->
+        <div class="svg-box">
+          <div class="svg-caption">📐 도식 1. (좌) 정확도 vs 정밀도 4분면 타깃 모식도 &nbsp;|&nbsp; (우) 분석 관리도 (CL · ±2s 내부한계 · ±3s 외부한계)</div>
+          <svg viewBox="0 0 820 275" style="width:100%;height:auto;max-width:820px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정확도 대 정밀도 4분면 타깃 모식도 및 분석 관리도">
+            <!-- 좌측 패널: 4분면 타깃 -->
+            <rect x="6" y="6" width="380" height="263" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="196" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">(좌) 정확도 (Accuracy) vs 정밀도 (Precision)</text>
+
+            <!-- a. 이상적 -->
+            <circle cx="104" cy="92" r="42" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <circle cx="104" cy="92" r="24" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="104" cy="92" r="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+            <circle cx="102" cy="90" r="3.2" fill="#0d9488"/><circle cx="106" cy="93" r="3.2" fill="#0d9488"/>
+            <circle cx="104" cy="88" r="3.2" fill="#0d9488"/><circle cx="101" cy="94" r="3.2" fill="#0d9488"/>
+            <text x="104" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">a. 이상적 (정확도↑ 정밀도↑)</text>
+
+            <!-- b. 정밀도↑ 정확도↓ -->
+            <circle cx="288" cy="92" r="42" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <circle cx="288" cy="92" r="24" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="288" cy="92" r="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+            <circle cx="308" cy="70" r="3.2" fill="#d97706"/><circle cx="313" cy="73" r="3.2" fill="#d97706"/>
+            <circle cx="310" cy="67" r="3.2" fill="#d97706"/><circle cx="306" cy="74" r="3.2" fill="#d97706"/>
+            <text x="288" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">b. 정밀도↑ 정확도↓ (계통오차)</text>
+
+            <!-- c. 둘 다 나쁨 -->
+            <circle cx="104" cy="206" r="42" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <circle cx="104" cy="206" r="24" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="104" cy="206" r="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+            <circle cx="80" cy="184" r="3.2" fill="#e11d48"/><circle cx="128" cy="190" r="3.2" fill="#e11d48"/>
+            <circle cx="92" cy="232" r="3.2" fill="#e11d48"/><circle cx="132" cy="222" r="3.2" fill="#e11d48"/>
+            <text x="104" y="261" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">c. 정확도↓ 정밀도↓ (둘 다 나쁨)</text>
+
+            <!-- d. 정확도↑ 정밀도↓ -->
+            <circle cx="288" cy="206" r="42" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <circle cx="288" cy="206" r="24" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="288" cy="206" r="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+            <circle cx="270" cy="192" r="3.2" fill="#2563eb"/><circle cx="306" cy="220" r="3.2" fill="#2563eb"/>
+            <circle cx="304" cy="190" r="3.2" fill="#2563eb"/><circle cx="272" cy="222" r="3.2" fill="#2563eb"/>
+            <text x="288" y="261" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1d4ed8">d. 정확도↑(평균) 정밀도↓ (우연오차)</text>
+
+            <!-- 우측 패널: 분석 관리도 -->
+            <rect x="398" y="6" width="416" height="263" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="606" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">(우) 분석 관리도 (Control Chart)</text>
+
+            <rect x="448" y="40" width="348" height="192" fill="#ffffff" stroke="#e2e8f0"/>
+            <!-- 기준선들: UCL y=58, UIL y=86, CL y=136, LIL y=186, LCL y=214 -->
+            <line x1="448" y1="58" x2="796" y2="58" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <line x1="448" y1="86" x2="796" y2="86" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="448" y1="136" x2="796" y2="136" stroke="#0d9488" stroke-width="2"/>
+            <line x1="448" y1="186" x2="796" y2="186" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="448" y1="214" x2="796" y2="214" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5 3"/>
+
+            <!-- Y축 라벨 -->
+            <g font-size="9" font-weight="800" text-anchor="end">
+              <text x="444" y="61" fill="#be123c">+3s (UCL)</text>
+              <text x="444" y="89" fill="#b45309">+2s (UIL)</text>
+              <text x="444" y="139" fill="#0f766e">CL (평균)</text>
+              <text x="444" y="189" fill="#b45309">-2s (LIL)</text>
+              <text x="444" y="217" fill="#be123c">-3s (LCL)</text>
+            </g>
+
+            <!-- 데이터 꺾은선 -->
+            <polyline points="472,140 508,122 544,150 580,128 616,74 652,144 688,118 724,46 760,132" fill="none" stroke="#334155" stroke-width="2"/>
+            <circle cx="472" cy="140" r="4" fill="#0d9488"/><circle cx="508" cy="122" r="4" fill="#0d9488"/>
+            <circle cx="544" cy="150" r="4" fill="#0d9488"/><circle cx="580" cy="128" r="4" fill="#0d9488"/>
+            <circle cx="616" cy="74" r="5" fill="#d97706"/>
+            <circle cx="652" cy="144" r="4" fill="#0d9488"/><circle cx="688" cy="118" r="4" fill="#0d9488"/>
+            <circle cx="724" cy="46" r="5.5" fill="#e11d48"/>
+            <circle cx="760" cy="132" r="4" fill="#0d9488"/>
+
+            <!-- 경고 주석 -->
+            <text x="616" y="68" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b45309">내부한계 이탈 (경고 5%)</text>
+            <text x="724" y="38" text-anchor="middle" font-size="8.5" font-weight="800" fill="#be123c">외부한계 이탈 (계통오차 0.3%!)</text>
+            <text x="622" y="254" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">측정 회차 (시간 순서) →</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 섹션 4 -->
+      <article id="sec-4" class="note-card">
+        <div class="sec-head">
+          <span class="sec-tag">섹션 4</span>
+          <h2 class="sec-title">측정치의 통계처리 — 집중경향 3종 &amp; 산포도 7종</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <h3>1) 집중경향 (Central Tendency, 대표치)</h3>
+            <p>• 정규분포에서 3가지가 일치하나, 유한 표본(<span class="mv">n</span>이 적을수록)에서는 불일치 경향.</p>
+            <p>• <strong>평균치 (Mean, <span class="mv">x̄</span>):</strong> 산술평균, 가장 합리적 척도 (단, 계통오차는 <span class="mv">n</span>↑로 제거 불가).</p>
+            <p>• <strong>중앙치 (Median, <span class="mv">M</span>):</strong> 크기순 나열 시 중간값 (<span class="mv">n</span>이 짝수면 가운데 2개 평균).</p>
+            <p>• <strong>최빈치 (Mode):</strong> 빈도 최다값 (존재하지 않는 경우도 있음).</p>
+          </div>
+
+          <div class="box box-teal">
+            <h3>2) 산포도 (Dispersion, 분포·변동성 척도)</h3>
+            <p>• 대푯값의 <strong>신뢰도</strong>를 평가하며, 통계적 품질관리의 핵심은 <strong>변동성</strong> 관리입니다.</p>
+            <ul>
+              <li><strong>범위 (Range)</strong> = 최댓값 - 최솟값</li>
+              <li><strong>편차 (Deviation)</strong> = <span class="mv">x</span><sub>i</sub> - <span class="mv">x̄</span></li>
+              <li><strong>평균편차</strong> = Σ|<span class="mv">x</span><sub>i</sub> - <span class="mv">x̄</span>| / <span class="mv">n</span> &nbsp;|&nbsp; <strong>RAD</strong> = (평균편차 / 평균) × 100(%) 또는 ×1000(‰)</li>
+              <li><strong>표준편차 (<span class="mv">s</span>)</strong> = <span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="frac"><span class="num">Σ(<span class="mv">x</span><sub>i</sub> - <span class="mv">x̄</span>)<sup>2</sup></span><span class="den"><span class="mv">n</span> - 1</span></span></span></span> (자유도 = <span class="mv">n</span> - 1)</li>
+              <li><strong>상대표준편차 (RSD)</strong> = (<span class="mv">s</span> / <span class="mv">x̄</span>) × 100(%) &nbsp;|&nbsp; <strong>분산 (Variance)</strong> = <span class="mv">s</span><sup>2</sup></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box box-amber" style="margin-top:12px;">
+          <h3>📌 대표 계산 예제 &amp; 중심극한정리 (CLT)</h3>
+          <p>• <strong>예제 측정치:</strong> 0.2041, 0.2049, 0.2039, 0.2043 (<span class="mv">n</span> = 4) → <strong>평균</strong> 0.2043, <strong>중앙치</strong> 0.2042, <strong>범위</strong> 0.0010, <strong>평균편차</strong> 0.00030, <strong>RAD</strong> 1.5‰, <strong>표준편차</strong> 0.00043, <strong>RSD</strong> 2.1‰, <strong>분산</strong> 1.8 × 10<sup>-7</sup>.</p>
+          <p>• <strong>중심극한정리 (CLT):</strong> 표본의 크기가 충분히 큰 경우, 정규분포가 아닌 모집단에서 유래하는 표본 평균의 분포도 근사적으로 정규분포에 가깝게 됩니다.</p>
+        </div>
+      </article>
+
+      <!-- 섹션 5 -->
+      <article id="sec-5" class="note-card">
+        <div class="sec-head">
+          <span class="sec-tag">섹션 5</span>
+          <h2 class="sec-title">신뢰구간 · 가설검정 (t-검정 · F-검정 · 일원분산분석 ANOVA)</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="box">
+            <h3>1) Student's t-분포 &amp; t-검정</h3>
+            <p>• <span class="mv">σ</span> 대신 표본표준편차 <span class="mv">s</span> 사용 → 정규분포보다 약간 낮고 꼬리가 두터우며, <span class="mv">n</span>↑일수록 정규분포에 근접.</p>
+            <div class="eq-box" style="font-size:13px;">
+              <span class="mv">μ</span> = <span class="mv">x̄</span> ± <span class="frac"><span class="num"><span class="mv">t</span> × <span class="mv">s</span></span><span class="den">√<span class="mv">n</span></span></span>
+            </div>
+            <p>• 보통 95% 신뢰수준 (<span class="mv">n</span>↑ → 구간 좁아짐, 신뢰수준↑ → 구간 넓어짐).</p>
+            <p>• <strong>응용 3종:</strong> ① 2군 평균 비교(합동표준편차 <span class="mv">s</span><sub>pooled</sub> 사용, <span class="mv">t</span><sub>계산</sub> &gt; <span class="mv">t</span><sub>표</sub>이면 기각), ② 측정치 평균 vs 표준치 비교(정확도), ③ 개별 측정치 쌍체 비교.</p>
+          </div>
+
+          <div class="box">
+            <h3>2) F-분포와 F-검정</h3>
+            <p>• 2군의 <strong>분산(정밀도) 동일성</strong> 비교 및 혼합 가능 여부 판정.</p>
+            <div class="eq-box" style="font-size:13px;">
+              <span class="mv">F</span> = <span class="frac"><span class="num"><span class="mv">s</span><sub>1</sub><sup>2</sup></span><span class="den"><span class="mv">s</span><sub>2</sub><sup>2</sup></span></span> ≥ 1
+            </div>
+            <p>• 항상 <strong>분산이 작은 쪽을 분모</strong>로 둡니다.</p>
+            <p>• 비대칭이며 오른쪽 꼬리가 긴 분포. <span class="mv">F</span><sub>계산</sub> &gt; <span class="mv">F</span><sub>표</sub>이면 분산 동일성 귀무가설 기각.</p>
+          </div>
+
+          <div class="box box-teal">
+            <h3>3) 분산분석 (ANOVA)</h3>
+            <p>• 비교 대상 군집이 <strong>3개 이상</strong>일 때 모평균 차이 검정 (요인 1개: 일원배치, 요인 2개: 이원배치).</p>
+            <p>• <strong>대립가설:</strong> "모집단 평균 중 <strong>한 개 이상</strong>이 다르다" (모두 다르다 X!).</p>
+            <p>• <strong>요건:</strong> 각 수준 모집단이 <strong>정규분포</strong> + 모두 같은 <strong>표준편차(등분산)</strong>.</p>
+            <p>• <strong>변동 분해:</strong> SST(총변동) = <strong>급간변동 + 급내변동</strong> → <span class="mv">F</span> = 급간분산 / 급내분산.</p>
+            <p>• <strong>사후검정 4종:</strong> Fisher LSD, Tukey HSD, Duncan, Scheffe.</p>
+          </div>
+        </div>
+
+        <!-- 고해상도 SVG 도식 2 -->
+        <div class="svg-box">
+          <div class="svg-caption">📈 도식 2. (좌) 정규분포 vs t-분포(꼬리 두꺼움) &amp; 95% 신뢰구간 &nbsp;|&nbsp; (우) F-분포(비대칭) &amp; 최소제곱법 검량선</div>
+          <svg viewBox="0 0 820 250" style="width:100%;height:auto;max-width:820px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="정규분포 대 t-분포 비교 및 F-분포와 최소제곱법 검량선 도식">
+            <!-- 좌측: 정규분포 vs t-분포 -->
+            <rect x="6" y="6" width="396" height="238" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="204" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">(좌) 정규분포 vs Student's t-분포 (95% 신뢰구간)</text>
+
+            <rect x="26" y="38" width="356" height="162" fill="#ffffff" stroke="#e2e8f0"/>
+            <!-- 95% 신뢰구간 음영 -->
+            <rect x="116" y="38" width="176" height="162" fill="#ccfbf1" opacity="0.45"/>
+            <text x="204" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">95% 신뢰구간 (x̄ ± t·s/√n)</text>
+
+            <!-- 정규분포 곡선 (높고 좁음, 진한 틸) -->
+            <path d="M 38 198 C 90 198, 128 186, 156 122 C 176 74, 190 60, 204 60 C 218 60, 232 74, 252 122 C 280 186, 318 198, 370 198" fill="none" stroke="#0d9488" stroke-width="2.6"/>
+            <!-- t-분포 곡선 (약간 낮고 꼬리 두꺼움, 앰버 점선) -->
+            <path d="M 38 194 C 84 190, 122 174, 152 130 C 174 94, 188 80, 204 80 C 220 80, 234 94, 256 130 C 286 174, 324 190, 370 194" fill="none" stroke="#d97706" stroke-width="2.6" stroke-dasharray="5 3"/>
+
+            <line x1="204" y1="60" x2="204" y2="200" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="310" y="92" font-size="9.5" font-weight="800" fill="#0f766e">— 정규분포</text>
+            <text x="310" y="108" font-size="9.5" font-weight="800" fill="#b45309">--- t-분포 (꼬리 두꺼움)</text>
+            <text x="204" y="216" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">x̄ (평균) — n↑일수록 t-분포는 정규분포에 근접</text>
+
+            <!-- 우측 상단: F-분포 -->
+            <rect x="414" y="6" width="194" height="238" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="511" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">(우-1) F-분포 (비대칭)</text>
+            <rect x="428" y="38" width="166" height="162" fill="#ffffff" stroke="#e2e8f0"/>
+            <!-- 오른쪽 긴 꼬리 -->
+            <path d="M 436 198 C 446 120, 456 68, 470 68 C 488 68, 506 168, 586 194" fill="rgba(225,29,72,0.1)" stroke="#e11d48" stroke-width="2.5"/>
+            <line x1="538" y1="168" x2="538" y2="198" stroke="#be123c" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="562" y="162" text-anchor="middle" font-size="8.5" font-weight="800" fill="#be123c">기각역</text>
+            <text x="511" y="218" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">F = s₁²/s₂² ≥ 1 (오른쪽 꼬리)</text>
+
+            <!-- 우측 하단: 최소제곱법 검량선 -->
+            <rect x="618" y="6" width="196" height="238" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="716" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">(우-2) 최소제곱법 검량선</text>
+            <rect x="634" y="38" width="164" height="162" fill="#ffffff" stroke="#e2e8f0"/>
+            <!-- 최적직선 -->
+            <line x1="644" y1="186" x2="786" y2="58" stroke="#0d9488" stroke-width="2.4"/>
+            <!-- 측정점 & 수직편차 -->
+            <line x1="668" y1="164" x2="668" y2="152" stroke="#e11d48" stroke-width="1.6"/>
+            <circle cx="668" cy="152" r="3.8" fill="#1e293b"/>
+            <line x1="704" y1="132" x2="704" y2="146" stroke="#e11d48" stroke-width="1.6"/>
+            <circle cx="704" cy="146" r="3.8" fill="#1e293b"/>
+            <line x1="738" y1="101" x2="738" y2="88" stroke="#e11d48" stroke-width="1.6"/>
+            <circle cx="738" cy="88" r="3.8" fill="#1e293b"/>
+            <line x1="768" y1="74" x2="768" y2="85" stroke="#e11d48" stroke-width="1.6"/>
+            <circle cx="768" cy="85" r="3.8" fill="#1e293b"/>
+            <text x="716" y="218" text-anchor="middle" font-size="9.2" font-weight="800" fill="#334155">y축 수직편차 제곱합 최소화</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- 섹션 6 -->
+      <article id="sec-6" class="note-card">
+        <div class="sec-head">
+          <span class="sec-tag">섹션 6</span>
+          <h2 class="sec-title">이상치 기각검정 (4d 규칙 · Q 시험) &amp; 최소제곱법 · 상관계수</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="box box-rose">
+            <h3>1) 이상치 기각검정 (4d 규칙 vs Q 시험)</h3>
+            <p>• <strong>4d 규칙 (4d rule):</strong> 4~8개 측정치 중 1개의 이상치 판별. 이상치를 제외한 나머지 평균(<span class="mv">x̄</span>)과 평균편차(<span class="mv">d</span>)를 계산하여 <strong>|이상치 - <span class="mv">x̄</span>| &gt; 4<span class="mv">d</span></strong>이면 기각.</p>
+            <p>• <strong>Q 시험 (Q test):</strong> 3~10개 이하 측정치에 적용.</p>
+            <div class="eq-box" style="font-size:13.5px;">
+              <span class="mv">Q</span> = <span class="frac"><span class="num"><span class="mv">D</span></span><span class="den"><span class="mv">R</span></span></span> =
+              <span class="frac"><span class="num">|의심값 - 가장 가까운 값|</span><span class="den">최댓값 - 최솟값</span></span>
+            </div>
+            <p>→ <strong><span class="mv">Q</span><sub>계산</sub> &gt; <span class="mv">Q</span><sub>표</sub></strong>이면 의심값을 이상치로 기각합니다.</p>
+          </div>
+
+          <div class="box box-teal">
+            <h3>2) 최소제곱법 &amp; 상관계수 (<span class="mv">r</span>)</h3>
+            <p>• <strong>최소제곱법 (<span class="mv">y</span> = <span class="mv">ax</span> + <span class="mv">b</span>):</strong> 검량선의 최적직선을 구하는 방법으로, <strong>y축 수직편차의 제곱합을 최소화</strong>하는 직선입니다 (수직편차의 합 = 0, x축 오차는 y축 오차에 비해 무시 가능하다고 가정).</p>
+            <p>• <strong>상관계수 (<span class="mv">r</span>):</strong> 최적직선 주변에 측정치들이 밀집된 정도(직선성 척도). <strong>|<span class="mv">r</span>|이 1에 가까울수록</strong> 강한 선형 상관관계, 0에 가까울수록 약한 상관관계입니다.</p>
+          </div>
+        </div>
+
+        <div class="next-wrap">
+          <button class="btn btn-teal" onclick="switchTab('practice')">다음 단계: 연습문제 21문항 풀기 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 연습문제 (21문항) ==================== -->
+    <section id="panel-practice" class="hidden">
+      <div id="practice-toolbar" class="quiz-toolbar"></div>
+      <div id="practice-list"></div>
+      <div class="next-wrap">
+        <button class="btn btn-teal" onclick="switchTab('past')">다음 단계: 단원별 기출 31문항 풀기 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출 (31문항) ==================== -->
+    <section id="panel-past" class="hidden">
+      <div id="past-toolbar" class="quiz-toolbar"></div>
+      <div id="past-list"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 전용 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" class="pad-fab" onclick="toggleScratchpad(true)">
+    <span>✏️</span><span>필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup" class="pad-popup hidden">
+    <div id="scratchpad-drag-handle" class="pad-header">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#0f172a;">
+        <span style="color:#94a3b8;">⠿</span>
+        <span>✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+      <div class="pad-tools">
+        <button id="pen-black" class="color-dot active" style="background:#1e293b;" onclick="setPenColor('#1e293b')" title="검정"></button>
+        <button id="pen-blue" class="color-dot" style="background:#1d4ed8;" onclick="setPenColor('#1d4ed8')" title="파랑"></button>
+        <button id="pen-red" class="color-dot" style="background:#dc2626;" onclick="setPenColor('#dc2626')" title="빨강"></button>
+        <button id="pen-green" class="color-dot" style="background:#059669;" onclick="setPenColor('#059669')" title="초록"></button>
+
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#475569;">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4" oninput="setPenSize(parseFloat(this.value))" style="width:50px;accent-color:#0d9488;cursor:pointer;">
+        </label>
+
+        <button id="pen-only-btn" class="tool-btn" onclick="togglePenOnly()" title="팜리젝션 토글">✋ 터치+펜</button>
+        <button id="eraser-btn" class="tool-btn" onclick="toggleEraser()">🧹 지우개</button>
+        <button id="bg-btn" class="tool-btn" onclick="toggleCanvasBg()">⊞ 모눈</button>
+        <button id="opacity-btn" class="tool-btn" onclick="toggleOpacity()">◐ 불투명</button>
+        <button id="dock-btn" class="tool-btn" onclick="toggleDockMode()">📌 하단 고정</button>
+        <button class="tool-btn" onclick="undoCanvas()">↩ 실행취소</button>
+        <button class="tool-btn danger" onclick="clearCanvas()">🗑 지움</button>
+        <button class="tool-btn close" onclick="toggleScratchpad(false)">접기 ✕</button>
+      </div>
+    </div>
+    <div id="canvas-container" class="pad-body canvas-grid-bg">
+      <canvas id="scratchpad-canvas"></canvas>
+      <div id="scratchpad-resize-handle" class="pad-resize" title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" style="width:14px;height:14px;color:#94a3b8;">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 + 분과회 추가 문항 (총 21문항 전체)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "2-1", type: "OX", question: "유효숫자는 정확한 자릿수만 모두 나타낸다.", options: ["O", "X"], answer: 1, explanation: "유효숫자는 정확한 자릿수(n) 모두에 <strong>하나의 부정확한 자릿수</strong>(최소 눈금의 1/10 추정치)를 추가하여 나타냅니다." },
+      { id: "2-2", type: "OX", question: "덧셈의 경우, 전체 유효숫자 개수가 가장 적은 것에 유효숫자의 개수를 일치시킨다.", options: ["O", "X"], answer: 1, explanation: "덧셈·뺄셈은 전체 개수가 아니라 <strong>각 항 중 끝자리 단위가 가장 큰 것</strong>(소수점 이하 자릿수가 가장 적은 수)에 기준하여 유효숫자를 표현합니다." },
+      { id: "2-3", type: "OX", question: "나눗셈의 경우, 전체 유효숫자의 개수가 가장 적은 것에 유효숫자의 개수를 일치시킨다.", options: ["O", "X"], answer: 0, explanation: "곱셈과 나눗셈에서는 전체 유효숫자 개수가 가장 적은 수에 결과의 유효숫자 개수를 일치시킵니다." },
+      { id: "2-4", type: "OX", question: "대수의 경우, 유효숫자의 개수는 가수부에만 적용한다.", options: ["O", "X"], answer: 0, explanation: "상용대수(log)에서 지표부(정수부)는 자릿수(10의 거듭제곱)만 나타내므로, 유효숫자 개수는 소수점 이하 <strong>가수부</strong>에만 적용합니다." },
+      { id: "2-5", type: "OX", question: "계통오차는 실험설계의 결함으로 인해 발생하는 것이므로 대체적으로 그 발생 원인을 추정할 수 있는 오차이다.", options: ["O", "X"], answer: 0, explanation: "계통오차(정오차)는 원인 규명 및 추정이 가능하며 공시험·조절시험·회수시험·맹시험 등으로 제거할 수 있습니다." },
+      { id: "2-6", type: "OX", question: "우연오차(Random error)는 참값을 기준으로 하여 일정한 방향성이나 크기를 가지지 않는다.", options: ["O", "X"], answer: 0, explanation: "우연오차(부정오차)는 원인을 추정할 수 없으며 참값 기준으로 일정한 방향성이나 크기가 없고 정규분포를 따릅니다." },
+      { id: "2-7", type: "OX", question: "불확정도는 동일 대상에 대한 반복 측정값의 표준편차로 나타낼 수 있다.", options: ["O", "X"], answer: 0, explanation: "절대 불확정도는 동일 대상의 반복 측정값에서 구한 표준편차(s)로 표현할 수 있습니다." },
+      { id: "2-8", type: "OX", question: "상대불확정도는 상대표준편차를 써서 나타낼 수 있으며, 무단위 수이다.", options: ["O", "X"], answer: 0, explanation: "상대불확정도 = 절대불확정도 / 측정값으로 분자·분모 단위가 상쇄되어 무단위 수이며, 상대표준편차(RSD)로 나타낼 수 있습니다." },
+      { id: "2-9", type: "MC", question: "모집단 평균이 특정한 확률 수준으로 포함되어 있으리라 추정되는 표본 평균의 구간을 스튜던트 t-분포로부터 얻을 수 있는데 이를 ( &nbsp;&nbsp;&nbsp; )이라 한다.", options: ["① 신뢰구간", "② 유의수준", "③ 자유도", "④ 표준편차"], answer: 0, explanation: "모평균 μ = x̄ ± (t·s)/√n 으로 추정되는 구간을 <strong>신뢰구간(Confidence interval)</strong>이라 합니다." },
+      { id: "2-10", type: "OX", question: "범위는 최댓값과 최솟값 사이의 차이이다.", options: ["O", "X"], answer: 0, explanation: "범위(Range) = 최댓값 - 최솟값으로 가장 간단한 산포도 척도입니다." },
+      { id: "2-11", type: "MC", question: "평균편차는 표본의 ( &nbsp;&nbsp;&nbsp; )으로부터 그 표본의 모든 측정값들까지의 거리의 평균이다.", options: ["① 산술평균", "② 중앙값", "③ 최빈값", "④ 참값"], answer: 0, explanation: "평균편차 = Σ|xᵢ - x̄| / n 으로 표본의 <strong>산술평균(x̄)</strong>으로부터 각 측정값까지 거리의 평균입니다." },
+      { id: "2-12", type: "MC", question: "표본 평균은 모집단 평균에 대한 점추정값으로 그 (A)을/를 추정하기 위해 표본 평균을 중심으로 위 아래 방향에 일정 간격의 한도를 제시하는데 이를 (B)이라 한다.", options: ["① A: 신뢰도, B: 신뢰구간", "② A: 정밀도, B: 유의수준", "③ A: 정확도, B: 자유도", "④ A: 변동성, B: 표준편차"], answer: 0, explanation: "표본 평균의 <strong>신뢰도(A)</strong>를 추정하기 위해 제시하는 일정 간격의 한도를 <strong>신뢰구간(B)</strong>이라 합니다." },
+      { id: "2-13", type: "MC", question: "비교 대상이 되는 군집이 3개 이상인 경우에 모집단 평균들 사이의 유의한 차이의 존재 여부를 확인하기 위한 가설검정의 한 방법을 ( &nbsp;&nbsp;&nbsp; )이라 한다.", options: ["① 일원-분산분석", "② t-검정", "③ F-검정", "④ Q-시험"], answer: 0, explanation: "3개 이상 군집의 모평균 차이 검정은 <strong>일원-분산분석(One-way ANOVA)</strong>을 사용합니다." },
+      { id: "2-14", type: "OX", question: "일원-분산분석의 대립가설은 \"모집단의 평균들은 모두 다르다\"이다.", options: ["O", "X"], answer: 1, explanation: "일원-분산분석의 대립가설은 \"모집단의 평균 중 <strong>한 개 이상</strong>이 다르다\"입니다." },
+      { id: "2-15", type: "MC", question: "일원-분산분석에서 나타나는 변동은 (A)과 (B)으로 구분될 수 있다.", options: ["① A: 급간변동, B: 급내변동", "② A: 계통오차, B: 우연오차", "③ A: 절대오차, B: 상대오차", "④ A: 평균편차, B: 표준편차"], answer: 0, explanation: "총변동(SST)은 <strong>급간변동</strong>과 <strong>급내변동</strong>의 합으로 분해됩니다." },
+      { id: "2-16", type: "MC", question: "일원-분산분석의 수행 요건은 각 수준의 표본을 얻은 모집단들은 (A)분포하고 모두 같은 (B)를 가진다는 것이다.", options: ["① A: 정규, B: 표준편차", "② A: t, B: 평균", "③ A: F, B: 범위", "④ A: 이항, B: 중앙값"], answer: 0, explanation: "ANOVA 수행 요건은 각 수준 모집단이 <strong>정규</strong>분포하고 모두 같은 <strong>표준편차(등분산)</strong>를 가져야 합니다." },
+      { id: "분과회 6-5", type: "MC", question: "표준편차에 관한 설명 중 옳은 조합은?<br><span style='font-size:13px;font-weight:500;color:#475569;'>가. 표준편차가 작을수록 정밀도가 높다.<br>나. 가우스 분포에서 표준편차는 집중경향성을 나타낸다.<br>다. 표준편차와 정확도는 상관이 없다.<br>라. 표준편차가 클수록 정확도가 낮다.</span>", options: ["① 가, 다", "② 가, 나", "③ 나, 라", "④ 다, 라"], answer: 0, explanation: "가(O), 다(O). 나: 가우스 분포에서 표준편차는 집중경향성이 아니라 <strong>분포의 폭(산포도)</strong>을 나타냅니다. 라: 표준편차는 정밀도 척도이며 정확도와는 무관합니다." },
+      { id: "분과회 6-9", type: "OX", question: "사물에 대한 관찰의 결과를 수량화하는 것은 자료를 언어적으로 표현했을 때의 모호성을 배제하기 위함이다.", options: ["O", "X"], answer: 0, explanation: "관찰 결과를 수치화(수량화)함으로써 언어적 표현의 모호성을 배제하고 객관적 통계처리가 가능해집니다." },
+      { id: "분과회 6-10", type: "MC", question: "표본의 크기가 충분히 큰 경우에 정규분포가 아닌 모집단에서 유래하는 표본 평균의 분포는 근사적으로 정규분포에 가깝게 되는데 이를 ( &nbsp;&nbsp;&nbsp; )라고 한다.", options: ["① 중심극한정리", "② 대수의 법칙", "③ 최소제곱법", "④ 자유도"], answer: 0, explanation: "표본 크기가 충분히 클 때 표본 평균의 분포가 정규분포에 근사하는 성질은 <strong>중심극한정리(CLT)</strong>입니다." },
+      { id: "분과회 6-12", type: "OX", question: "어떤 표본집단의 최빈값이 존재하지 않는 경우도 있다.", options: ["O", "X"], answer: 0, explanation: "모든 측정값의 출현 빈도가 동일한 경우 등에는 최빈값(Mode)이 존재하지 않습니다." },
+      { id: "분과회 6-13", type: "MC", question: "산포도 측정의 이유는 대푯값의 (A)을/를 평가하기 위한 것이며, 통계적 품질관리의 핵심은 (B)의 관리라고 할 수 있다.", options: ["① A: 신뢰도, B: 변동성", "② A: 정확도, B: 평균", "③ A: 자유도, B: 편차", "④ A: 유의수준, B: 범위"], answer: 0, explanation: "산포도는 대푯값의 <strong>신뢰도(A)</strong>를 평가하며, 통계적 품질관리의 핵심은 <strong>변동성(B)</strong>의 관리입니다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 (2014 모평 ~ 77회 + 62회, 총 31문항 전체)
+    // =========================================================================
+    const tbl77_16 = `
+      <div class="table-wrap" style="margin:10px 0;">
+        <table style="font-size:12px;">
+          <thead>
+            <tr><th>실험실</th><th>9회 측정 결과 (%)</th><th>평균 (%)</th><th>표준편차 (%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>실험실 A</strong></td><td>71, 84, 87, 89, 91, 92, 93, 95, 99</td><td>89</td><td>8.0</td></tr>
+            <tr><td><strong>실험실 B</strong></td><td>92, 93, 94, 95, 95, 95, 96, 97, 98</td><td>95</td><td>1.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    const pastQuestions = [
+      { id: "2014 모평 17번", type: "MC", question: "다음의 수를 측정치로 간주하고 계산하였을 때 결과의 유효자리수가 3인 것은?", options: ["① 1000 - 2.5", "② 1000 + 3.5", "③ 1000 × 2.5", "④ 1000 + 2.5", "⑤ 1000 ÷ 2.5"], answer: 0, explanation: "① 1000 - 2.5 = 997.5 → 일의 자리 기준 반올림하면 <strong>998 (유효자리 3개)</strong>.<br>② 1004 (4개), ④ 1003 (4개), ③·⑤ 곱셈·나눗셈은 2.5(2개)에 맞춰 2개입니다." },
+      { id: "2014 모평 18번", type: "MC", question: "\"유효수치는 관례상 신뢰성이 보증되는 ( &nbsp;&nbsp;&nbsp; ) 기재한다.\"", options: ["① 자리수까지만 기재하고 그 이하는 버려", "② 자리수보다 한 자리 적게 기재하여", "③ 자리수보다 두 자리 더 많이 기재하여", "④ 자리수까지만 기재하고 그 이하는 올려", "⑤ 자리수보다 한 자리 더 많이 기재하되 그 이하는 사사오입하여"], answer: 4, explanation: "유효수치는 신뢰성이 보증되는 자릿수보다 <strong>한 자리 더 많이 기재하되 그 이하는 사사오입</strong>하여 나타냅니다." },
+      { id: "2015 1차 모평 17번", type: "MC", question: "다음 중 측정치의 산포도를 나타내는 척도로 사용되지 않는 것은?", options: ["① 상대표준편차", "② 분산", "③ 범위", "④ 평균치", "⑤ 표준편차"], answer: 3, explanation: "<strong>평균치</strong>는 산포도가 아니라 집중경향(대표치)을 나타내는 척도입니다." },
+      { id: "2015 1차 모평 18번", type: "MC", question: "검정된 뷰렛(추정 불확정도 0.02 mL)으로 0.00 mL ~ 5.00 mL를 읽었을 때 (가) 절대 불확정도(mL) 및 (나) 상대 불확정도(%)는?", options: ["① (가) 0.02, (나) 0.4", "② (가) 0.02, (나) 0.04", "③ (가) 0.04, (나) 0.8", "④ (가) 0.01, (나) 0.2", "⑤ (가) 0.02, (나) 4.0"], answer: 0, explanation: "(가) 절대 불확정도 = <strong>0.02 mL</strong>.<br>(나) 상대 불확정도(%) = (0.02 / 5.00) × 100 = <strong>0.4%</strong>입니다." },
+      { id: "2015 2차 모평 17번", type: "MC", question: "t-분포에 대한 옳은 설명 조합은?<br><span style='font-size:13px;font-weight:500;color:#475569;'>가. 자료 개수와 무관하게 일정한 모양을 갖는다.<br>나. 자료 개수가 많아질수록 정규분포에 근접한다.<br>다. 신뢰구간 추정 및 두 군의 평균 유의성 검정에 사용된다.<br>라. 측정 횟수가 클수록 신뢰구간이 넓어진다.</span>", options: ["① 가, 나", "② 나, 다", "③ 가, 다", "④ 나, 라", "⑤ 다, 라"], answer: 1, explanation: "나(O), 다(O). 가: 자유도(n-1)에 따라 모양이 변합니다. 라: 측정 횟수(n)가 클수록 √n이 커져 신뢰구간이 <strong>좁아집니다</strong>." },
+      { id: "2015 2차 모평 18번", type: "MC", question: "불순물 A 함량 4회 반복 측정(0.0329, 0.0322, 0.0330, 0.0323%)으로 모평균 추정 시 옳은 설명은?", options: ["① 4회 측정의 평균은 0.0325%이다.", "② 모표준편차를 모르므로 F-분포를 사용한다.", "③ 신뢰수준을 높이면 신뢰구간이 좁아진다.", "④ 반복 횟수를 늘리면 신뢰구간이 넓어진다.", "⑤ 4회 측정 실험의 자유도는 3이다."], answer: 4, explanation: "⑤ 자유도 = n - 1 = 4 - 1 = <strong>3</strong>.<br>① 평균 = 0.0326%. ② t-분포 사용. ③ 신뢰수준↑ → 구간 넓어짐. ④ n↑ → 구간 좁아짐." },
+      { id: "66회 15번", type: "MC", question: "유효숫자가 3개인 것은?", options: ["① 2.2", "② 0.22", "③ 2.20 × 10<sup>2</sup>", "④ 0.22 × 10<sup>-4</sup>", "⑤ 2232000"], answer: 2, explanation: "① 2개, ② 2개, <strong>③ 2.20 × 10<sup>2</sup> → 3개</strong>, ④ 2개, ⑤ 4개입니다." },
+      { id: "66회 16번", type: "MC", question: "절대불확정도 0.02 mL인 20 mL 피펫으로 0.1 mol/L HCl 20 mL를 측정할 때 % 상대 불확정도는?", options: ["① 0.1", "② 0.2", "③ 1", "④ 2", "⑤ 10"], answer: 0, explanation: "% 상대 불확정도 = (0.02 / 20) × 100 = <strong>0.1%</strong>입니다." },
+      { id: "67회 15번", type: "MC", question: "상대 불확정도의 정의는?", options: ["① 절대오차 / 참값", "② 표준편차 / 참값", "③ 절대불확정도 / 측정값", "④ 절대불확정도 / 참값", "⑤ 표준편차 / 측정값"], answer: 2, explanation: "상대 불확정도 = <strong>절대불확정도 / 측정값</strong>입니다." },
+      { id: "67회 16번", type: "MC", question: "같은 조건에서 분석해도 매회 측정치가 원인을 추정할 수 없는 오차가 생기는 것은?", options: ["① 개인오차", "② 계측오차", "③ 부가오차", "④ 부정오차", "⑤ 환경오차"], answer: 3, explanation: "원인을 추정할 수 없는 오차는 우연오차 = <strong>부정오차</strong>입니다. (①②③⑤는 모두 계통오차)" },
+      { id: "68회 15번", type: "MC", question: "생체물질, 소변과 같이 공존물질이 복잡한 시료에 목적물질을 추가하여 분석하고 증가량을 통해 계통오차를 줄이는 방법은?", options: ["① 공시험", "② 맹시험", "③ 조절시험", "④ 회수시험", "⑤ 평행시험"], answer: 3, explanation: "복잡한 생체시료에 목적물질을 추가(spiking)해 증가량·회수율을 검토하는 방법은 <strong>회수시험</strong>입니다." },
+      { id: "68회 16번", type: "MC", question: "서로 다른 두 정제기에서 생산된 덱사메타손정 A, B군의 질량 측정 평균값을 비교하여 유의성을 검증하는 것은?", options: ["① Q 시험", "② t-검정", "③ 4d 규칙", "④ 순도시험", "⑤ 확인시험"], answer: 1, explanation: "두 군의 평균값 비교 유의성 검정은 <strong>t-검정</strong>입니다." },
+      { id: "69회 15번", type: "MC", question: "어떤 약제의 '대조군', '기존약제치료군', '신약제치료군' 세 군 간 치료효과 비교를 위한 유의적 검정 방법은?", options: ["① 산포도", "② 상대 불확정도", "③ 일원배치분산분석(ANOVA)", "④ 상대평균편차", "⑤ 스튜던트의 t분포"], answer: 2, explanation: "3개 이상 군집의 평균 비교는 <strong>일원배치분산분석(ANOVA)</strong>을 사용합니다." },
+      { id: "69회 18번", type: "MC", question: "원료의약품 흡광도 6회 측정 결과 평균 0.5, 표준편차 0.02일 때 평균에 대한 상대표준편차(%)는?", options: ["① 0.05", "② 0.1", "③ 1", "④ 4", "⑤ 10"], answer: 3, explanation: "RSD(%) = (0.02 / 0.5) × 100 = <strong>4%</strong>입니다." },
+      { id: "70회 15번", type: "MC", question: "측정치들의 결과를 이용하여 최적직선을 구하였을 때 직선에 측정치들이 밀집된 정도를 나타내는 것은?", options: ["① 자유도", "② 상관계수", "③ 분석관리도", "④ 품질관리도", "⑤ 정규분포곡선"], answer: 1, explanation: "최적직선 주변에 측정치들이 밀집된 정도(직선성)를 나타내는 척도는 <strong>상관계수(r)</strong>입니다." },
+      { id: "70회 16번", type: "MC", question: "측정치의 기각 검정 시 사용되는 방법은?", options: ["① Q test", "② blind test", "③ blank test", "④ control test", "⑤ recovery test"], answer: 0, explanation: "이상치 기각 검정에는 <strong>Q test</strong> (또는 4d 규칙)를 사용합니다." },
+      { id: "71회 15번", type: "MC", question: "측정치의 우연오차를 평가하기 위한 방법으로 사용하는 것은?", options: ["① 공시험", "② 맹시험", "③ 조절시험", "④ 평행시험", "⑤ 회수시험"], answer: 3, explanation: "우연오차 평가는 <strong>평행시험</strong>입니다. (①②③⑤는 계통오차 제거 시험법)" },
+      { id: "71회 16번", type: "MC", question: "약물 A(분자량 234.56)의 1.000 M 용액 30.0 mL를 만들기 위해 취해야 하는 약물 A의 양(mg)을 계산한 값의 유효자릿수는?", options: ["① 3", "② 4", "③ 5", "④ 7", "⑤ 9"], answer: 0, explanation: "곱셈 계산(1.000 [4개] × 30.0 [3개] × 234.56 [5개])이므로 가장 적은 유효자릿수인 <strong>3개</strong>에 맞춥니다." },
+      { id: "72회 15번", type: "MC", question: "여섯 명의 헤모글로빈 수치(10.1, 10.9, 11.2, 11.4, 11.6, 13.8 g/dL)의 중앙값(median)은?", options: ["① 10.9", "② 11.2", "③ 11.3", "④ 11.4", "⑤ 11.5"], answer: 2, explanation: "n = 6(짝수)이므로 가운데 두 값인 11.2와 11.4의 평균 = (11.2 + 11.4) / 2 = <strong>11.3 g/dL</strong>입니다." },
+      { id: "72회 16번", type: "MC", question: "서로 다른 두 대의 타정기로 생산된 아토르바스타틴 정 20정씩의 질량 평균값(0.31 g, 0.32 g)의 동일성을 Student t-검정법으로 판정할 때 필요한 것은? (단, 분산은 동일)", options: ["① 4d 값", "② 범위", "③ 평균편차", "④ 상대평균편차", "⑤ 합동표준편차"], answer: 4, explanation: "분산이 동일한 두 군의 평균 비교 t-검정에는 <strong>합동표준편차(s_pooled)</strong>가 필요합니다." },
+      { id: "73회 15번", type: "MC", question: "불확정도가 0.01 mL인 10 mL 부피측정 피펫을 4회 사용하여 염산 표준액 40 mL를 비커로 옮겼을 때 부피에 대한 절대 불확정도(mL)는?", options: ["① 0.01", "② 0.02", "③ 0.03", "④ 0.04", "⑤ 0.05"], answer: 1, explanation: "덧셈 오차 전파: e_total = √(0.01<sup>2</sup> + 0.01<sup>2</sup> + 0.01<sup>2</sup> + 0.01<sup>2</sup>) = √(0.0004) = <strong>0.02 mL</strong>입니다." },
+      { id: "73회 16번", type: "MC", question: "분석실험으로 얻은 측정값들의 집중경향을 나타내는 척도로 사용되는 통계 수치는?", options: ["① 범위", "② 분산", "③ 최빈치", "④ 평균편차", "⑤ 상대표준편차"], answer: 2, explanation: "집중경향(대표치) 척도는 평균치, 중앙치, <strong>최빈치</strong>입니다. (①②④⑤는 산포도)" },
+      { id: "74회 16번", type: "MC", question: "덱사메타손 정을 HPLC로 정량할 때 동일한 시료를 동일한 방법으로 반복 시험하여 평균치와 표준편차를 얻는 방법은?", options: ["① 공시험", "② 맹시험", "③ 조절시험", "④ 평행시험", "⑤ 회수시험"], answer: 3, explanation: "동일 시료를 동일 방법으로 반복 시험하여 평균치와 표준편차를 얻는 방법은 <strong>평행시험</strong>입니다." },
+      { id: "74회 17번", type: "MC", question: "원료의약품 A의 흡광도 5회 측정 결과 평균 0.40, 표준편차 0.01일 때 평균 흡광도의 상대표준편차(%)는?", options: ["① 0.1", "② 0.4", "③ 1.0", "④ 2.5", "⑤ 4.0"], answer: 3, explanation: "RSD(%) = (0.01 / 0.40) × 100 = <strong>2.5%</strong>입니다." },
+      { id: "75회 15번", type: "MC", question: "분석오차에 관한 설명으로 옳은 것은?", options: ["① 계통오차의 크기는 불확정도로 나타낸다.", "② 공시험은 우연오차를 제거하는 수단이다.", "③ 계통오차는 일정한 방향과 크기를 갖는다.", "④ 절대오차가 클수록 측정치의 정확도가 높아진다.", "⑤ 우연오차는 오차의 원인을 규명할 수 있는 오차이다."], answer: 2, explanation: "③ 계통오차는 참값 기준으로 일정한 방향과 크기를 갖습니다.<br>① 불확정도는 우연오차 크기. ② 공시험은 계통오차 제거. ④ 절대오차 작을수록 정확도↑. ⑤ 원인 규명 가능은 계통오차." },
+      { id: "76회 15번", type: "MC", question: "절대 불확정도가 0.02 mL인 20 mL 부피측정 피펫을 사용하여 약물 A 용액 10.00 mL를 비커로 옮겼을 때 상대 불확정도 백분율(%)은?", options: ["① 0.002", "② 0.1", "③ 0.2", "④ 1", "⑤ 2"], answer: 2, explanation: "상대 불확정도(%) = (0.02 / 10.00) × 100 = <strong>0.2%</strong>입니다." },
+      { id: "76회 16번", type: "MC", question: "동일한 실험에서 얻은 측정치들 중 다른 값에 비해 많이 벗어난 이상치에 대한 기각검정에 사용되는 방법은?", options: ["① Q시험", "② 공시험", "③ 맹시험", "④ 조절시험", "⑤ 회수시험"], answer: 0, explanation: "이상치 기각검정에는 <strong>Q시험</strong>(또는 4d 규칙)을 사용합니다." },
+      { id: "77회 15번", type: "MC", question: "같은 시료를 동일한 분석방법으로 반복하여 측정하였을 때, 통계적 방법으로 구한 우연오차의 크기를 나타내는 것은?", options: ["① F값", "② t값", "③ 범위", "④ 불확정도", "⑤ 평균편차"], answer: 3, explanation: "반복 측정 시 통계적 방법으로 구한 우연오차의 크기를 나타내는 것은 <strong>불확정도</strong>입니다." },
+      { id: "77회 16번", type: "MC", question: `두 실험실 A, B의 의약품 C 함량(%) 9회 측정 결과표에 대한 설명으로 옳은 것은?${tbl77_16}`, options: ["① 실험실 A 결과의 중앙값은 89이다.", "② 실험실 B 결과의 최빈치는 92이다.", "③ 결과 중 이상치 판별은 Q 시험을 사용한다.", "④ 결과의 범위는 실험실 A에서가 실험실 B보다 작다.", "⑤ 상대표준편차는 실험실 A에서가 실험실 B보다 작다."], answer: 2, explanation: "③ 이상치 판별에는 Q 시험을 사용합니다(O).<br>① A 중앙값은 5번째 값인 91. ② B 최빈치는 95(3회). ④ 범위: A(99-71=28) &gt; B(98-92=6). ⑤ RSD: A(8.0/89×100≈8.99%) &gt; B(1.9/95×100=2.00%)." },
+      { id: "62회 1번", type: "MC", question: "4~8개의 측정치 중에서 1개의 이상치가 있을 때 적용하며, 이상치를 제외한 나머지 측정치의 평균과 평균편차 d를 계산하여 |x - x̄| &gt; 4d일 때 기각하는 검정법은?", options: ["① F test", "② Q test", "③ t test", "④ 4d rule", "⑤ 최소자승법"], answer: 3, explanation: "이상치 제외 평균과 평균편차 d를 이용해 |x - x̄| &gt; 4d일 때 기각하는 검정법은 <strong>4d rule</strong>입니다." },
+      { id: "62회 2번", type: "MC", question: "Student t-분포를 사용하는 경우에 해당하지 않는 것은?", options: ["① 모평균의 신뢰구간 추정", "② 2군의 평균치 비교", "③ 표준치와 측정치 평균 비교", "④ 개별측정치 쌍체 비교", "⑤ 두 군의 분산 비교"], answer: 4, explanation: "두 군의 분산(정밀도) 비교는 t-분포가 아니라 <strong>F-분포(F-검정)</strong>를 사용합니다." }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 & LocalStorage ('pharm_stat_4_v1')
+    // =========================================================================
+    const STORAGE_KEY = "pharm_stat_4_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) { answered++; if (a === q.answer) correct++; else wrong++; }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) { answered++; if (a === q.answer) correct++; else wrong++; }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <span style="font-weight:700;color:#e2e8f0;">풀이 <strong style="color:#fff;">${answered}/${grandTotal}</strong> (${pct}%)</span>
+        <span class="pill pill-ok">정답률 ${acc}%</span>
+        <span class="pill pill-no">오답 ${wrong}</span>
+        <button class="btn btn-rose" onclick="retryAllWrong()">오답만 다시 풀기</button>
+        <button class="btn btn-slate" onclick="resetAll()">전체 초기화</button>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.classList.add("active");
+        } else {
+          panel.classList.add("hidden");
+          btn.classList.remove("active");
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let pWrong = false, gWrong = false;
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i]; pWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i]; gWrong = true;
+        }
+      });
+      saveState();
+      updateGlobalScoreboard();
+      if (pWrong) { state.practice.filter = "unanswered"; switchTab("practice"); }
+      else if (gWrong) { state.past.filter = "unanswered"; switchTab("past"); }
+      else if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answered = 0, correct = 0, wrong = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answered++;
+          if (answers[i] === q.answer) correct++; else wrong++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="toolbar-row">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;">
+            <strong>진행률: <span style="color:#0f766e;">${answered} / ${total}</span> (${pct}%)</strong>
+            <span class="q-status ok">정답 ${correct}</span>
+            <span class="q-status no">오답 ${wrong}</span>
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn ${filter === 'all' ? 'active' : ''}" onclick="setFilter('${section}','all')">전체 (${total})</button>
+            <button class="filter-btn ${filter === 'unanswered' ? 'active-amber' : ''}" onclick="setFilter('${section}','unanswered')">미풀이 (${total - answered})</button>
+            <button class="filter-btn ${filter === 'wrong' ? 'active-rose' : ''}" onclick="setFilter('${section}','wrong')">오답만 (${wrong})</button>
+            ${wrong > 0 ? `<button class="filter-btn" style="color:#be123c;background:#fff1f2;border-color:#fecdd3;" onclick="retrySectionWrong('${section}')">↺ 오답 초기화</button>` : ""}
+            <button class="filter-btn" onclick="resetSection('${section}')">초기화</button>
+          </div>
+        </div>
+        <div style="width:100%;height:7px;background:#f1f5f9;border-radius:999px;margin-top:10px;overflow:hidden;">
+          <div style="width:${pct}%;height:100%;background:#0d9488;transition:width 0.3s ease;"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const u = answers[idx];
+          if (filter === "wrong") return u !== undefined && u !== q.answer;
+          if (filter === "unanswered") return u === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="q-card" style="text-align:center;color:#64748b;padding:36px;">해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const u = answers[idx];
+        const isAns = u !== undefined;
+        const isOk = isAns && u === q.answer;
+        const cardCls = isAns ? (isOk ? "correct" : "wrong") : "";
+        const stHtml = isAns
+          ? (isOk ? `<span class="q-status ok">✓ 정답</span>` : `<span class="q-status no">✕ 오답</span>`)
+          : `<span class="q-status">미풀이</span>`;
+
+        const wrapCls = q.type === "OX" ? "ox-grid" : "mc-list";
+        const optsHtml = `<div class="${wrapCls}">` + q.options.map((opt, oi) => {
+          let cls = "";
+          if (isAns) {
+            if (oi === q.answer) cls = "opt-correct";
+            else if (oi === u) cls = "opt-wrong";
+            else cls = "opt-dim";
+          }
+          const tag = isAns && oi === q.answer
+            ? `<span class="opt-tag ok">정답</span>`
+            : (isAns && oi === u && u !== q.answer ? `<span class="opt-tag no">내 선택</span>` : "");
+          return `<button class="opt-btn ${cls}" onclick="selectAnswer('${section}',${idx},${oi})"><span>${opt}</span>${tag}</button>`;
+        }).join("") + `</div>`;
+
+        const expHtml = isAns ? `
+          <div class="exp-box ${isOk ? 'ok' : 'no'}">
+            <div class="exp-title">💡 상세 해설 (정답: ${q.options[q.answer]})</div>
+            <div>${q.explanation}</div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="q-card ${cardCls}">
+            <div class="q-head"><span class="q-id">${q.id}</span>${stHtml}</div>
+            <div class="q-text">${q.question}</div>
+            ${optsHtml}
+            ${expHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈 · 도킹)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false, penColor = "#1e293b", penSize = 2.4;
+    let isEraser = false, isPenOnly = false, isGridBg = true, isTranslucent = false, isDocked = false;
+    let historyStack = [], canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      let snap = (canvasInitialized && canvas.width > 0 && canvas.height > 0) ? canvas.toDataURL() : null;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (snap) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snap;
+      } else { canvasInitialized = true; }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      btn.textContent = isPenOnly ? "✏️ 펜 전용" : "✋ 터치+펜";
+      btn.classList.toggle("active", isPenOnly);
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px"; popup.style.right = "0px"; popup.style.bottom = "0px"; popup.style.top = "auto";
+        popup.style.width = "100vw"; popup.style.height = "300px"; popup.style.borderRadius = "16px 16px 0 0";
+        btn.textContent = "🪟 플로팅";
+      } else {
+        popup.style.left = "auto"; popup.style.top = "auto"; popup.style.right = "16px"; popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)"; popup.style.height = "340px"; popup.style.borderRadius = "16px";
+        btn.textContent = "📌 하단 고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(c) { penColor = c; isEraser = false; updateToolUI(); }
+    function setPenSize(s) { penSize = s; isEraser = false; updateToolUI(); }
+    function toggleEraser() { isEraser = !isEraser; updateToolUI(); }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      canvasContainer.classList.toggle("canvas-grid-bg", isGridBg);
+      document.getElementById("bg-btn").textContent = isGridBg ? "⊞ 모눈" : "□ 백지";
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      popup.style.backgroundColor = isTranslucent ? "rgba(255,255,255,0.78)" : "#ffffff";
+      canvasContainer.style.backgroundColor = isTranslucent ? "rgba(255,255,255,0.65)" : "#ffffff";
+      btn.textContent = isTranslucent ? "◑ 반투명" : "◐ 불투명";
+      btn.classList.toggle("active", isTranslucent);
+    }
+
+    function updateToolUI() {
+      const map = { "#1e293b": "pen-black", "#1d4ed8": "pen-blue", "#dc2626": "pen-red", "#059669": "pen-green" };
+      Object.values(map).forEach(id => document.getElementById(id).classList.remove("active"));
+      if (!isEraser && map[penColor]) document.getElementById(map[penColor]).classList.add("active");
+      document.getElementById("eraser-btn").classList.toggle("warn", isEraser);
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => { ctx.globalCompositeOperation = "source-over"; ctx.drawImage(img, 0, 0, rect.width, rect.height); };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", e => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pf = (e.pointerType === "pen" && e.pressure > 0) ? (0.45 + e.pressure * 1.15) : 1;
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pf);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() { if (!isDrawing) return; isDrawing = false; ctx.closePath(); ctx.globalCompositeOperation = "source-over"; }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDrag = false, dox = 0, doy = 0;
+    dragHandle.addEventListener("pointerdown", e => {
+      if (isDocked || e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDrag = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const r = popup.getBoundingClientRect();
+      popup.style.left = `${r.left}px`; popup.style.top = `${r.top}px`; popup.style.right = "auto"; popup.style.bottom = "auto";
+      dox = e.clientX - r.left; doy = e.clientY - r.top;
+    });
+    dragHandle.addEventListener("pointermove", e => {
+      if (!isDrag) return;
+      popup.style.left = `${Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dox))}px`;
+      popup.style.top = `${Math.max(8, Math.min(window.innerHeight - 60, e.clientY - doy))}px`;
+    });
+    dragHandle.addEventListener("pointerup", () => { isDrag = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDrag = false; });
+
+    // 팝업 크기 조절
+    let isRes = false, sx = 0, sy = 0, sw = 0, sh = 0;
+    resizeHandle.addEventListener("pointerdown", e => {
+      if (isDocked) return;
+      e.preventDefault(); e.stopPropagation();
+      isRes = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const r = popup.getBoundingClientRect();
+      popup.style.left = `${r.left}px`; popup.style.top = `${r.top}px`; popup.style.right = "auto"; popup.style.bottom = "auto";
+      sx = e.clientX; sy = e.clientY; sw = r.width; sh = r.height;
+    });
+    resizeHandle.addEventListener("pointermove", e => {
+      if (!isRes) return;
+      popup.style.width = `${Math.max(300, Math.min(window.innerWidth - 16, sw + (e.clientX - sx)))}px`;
+      popup.style.height = `${Math.max(220, Math.min(window.innerHeight - 80, sh + (e.clientY - sy)))}px`;
+      resizeCanvasPreserve();
+    });
+    resizeHandle.addEventListener("pointerup", () => { isRes = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isRes = false; });
+
+    window.addEventListener("resize", () => { if (!popup.classList.contains("hidden")) resizeCanvasPreserve(); });
+
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

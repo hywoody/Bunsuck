@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 정성분석 1-1. 입문, 용액과 평형</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* 기본 폰트 및 부드러운 스크롤 설정 */
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 5px 2px;
+      text-align: center;
+    }
+    .frac > span:last-child {
+      padding: 2px 5px 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radical {
+      font-size: 1.2em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 700;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 4px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 노트 느낌의 은은한 섹션 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* 아이패드 & Apple Pencil 전용 캔버스 터치 제스처 차단 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-500 font-medium">정성분석 · 1장 화학분석</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            정성분석 1-1. 입문, 용액과 평형
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 -->
+        <div id="global-scoreboard" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700">
+          📘 1. 술빵 개념 완전정복 (누락 0%)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          ✍️ 2. 요약집 연습문제 (11문항 전체)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          🎯 3. 단원별 기출문제 (5문항 전체)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">1. 농도·단위·용해성</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2. 화학평형·산염기</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3. 전해질과 전리도</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4. 활동도와 활동도계수</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 1-1 농도 — 단위 및 용해성 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">1-1. 농도 — 단위, 용해성 및 농도의 변경</h2>
+        </div>
+
+        <!-- 1. 단위 -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-indigo-950">1. 단위 — (1) SI 기본단위 7개</h3>
+          <p class="text-xs sm:text-sm text-slate-600">국제단위계(SI, International System of Units)에서 모든 유도단위의 바탕이 되는 7가지 기본 물리량과 단위입니다.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse rounded-xl overflow-hidden border border-slate-200">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold">물리량</th>
+                  <th class="py-2.5 px-3 font-bold">길이</th>
+                  <th class="py-2.5 px-3 font-bold">질량</th>
+                  <th class="py-2.5 px-3 font-bold">시간</th>
+                  <th class="py-2.5 px-3 font-bold">전류</th>
+                  <th class="py-2.5 px-3 font-bold">온도</th>
+                  <th class="py-2.5 px-3 font-bold">광도</th>
+                  <th class="py-2.5 px-3 font-bold">물질량 (몰)</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50">단위 (기호)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">m (미터)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">kg (킬로그램)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">s (초)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">A (암페어)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">K (켈빈)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">cd (칸델라)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">mol (몰)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 text-xs sm:text-sm text-sky-950">
+            <strong>💡 기억 도우미:</strong> 질량의 SI 기본단위는 그램(g)이 아니라 접두어 k가 붙은 <strong>kg(킬로그램)</strong>이고, 온도는 ℃가 아니라 절대온도 <strong>K(켈빈)</strong>입니다.
+          </div>
+        </div>
+
+        <!-- 2. 용해성 및 농도 -->
+        <div class="space-y-4">
+          <h3 class="text-base font-extrabold text-indigo-950">2. 용해성 및 농도</h3>
+
+          <!-- (1) 대한약전 용해성 -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2 text-sm">
+            <p class="font-bold text-amber-950">(1) 대한약전(KP)에서의 용해성 표시</p>
+            <blockquote class="bg-white border-l-4 border-amber-500 p-3 rounded-r-lg text-slate-800 leading-relaxed">
+              "용해성은 따로 규정이 없는 한 의약품을 고체의 경우 가루로 한 다음, 용매 중에 넣고 <strong>20 ± 5℃(실온)</strong>에서 <strong>5분간마다 세게 30초씩</strong> 흔들어 섞을 때 <strong>30분 이내</strong>에 녹는 정도"
+            </blockquote>
+            <p class="text-xs sm:text-sm text-amber-950 font-semibold">
+              ※ 용해성의 기준: 물질 <strong>1 g</strong> 또는 <strong>1 mL</strong>를 녹이는 데 필요한 <strong>용매의 양 (mL)</strong>
+            </p>
+          </div>
+
+          <!-- (2) 농도표시 7가지 전체 -->
+          <div class="space-y-2.5">
+            <p class="font-bold text-slate-900 text-sm sm:text-base">(2) 농도표시 7가지 전체</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="py-2.5 px-3 font-bold w-1/4">농도 종류 (기호)</th>
+                    <th class="py-2.5 px-3 font-bold">정의 및 계산식</th>
+                    <th class="py-2.5 px-3 font-bold w-1/4">단위 · 기호 풀이</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">1) 백분율 (%)</td>
+                    <td class="py-2.5 px-3 space-y-1">
+                      <div>① <strong>중량백분율 (w/w%)</strong>: 용액 100 g에 녹아있는 용질의 g 수</div>
+                      <div>② <strong>중량대용량백분율 (그람농도, w/v%)</strong>: 용액 100 mL에 녹아있는 용질의 g 수</div>
+                      <div>③ <strong>용량백분율 (v/v%)</strong>: 용액 100 mL에 녹아있는 용질의 mL 수</div>
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-600">
+                      w: weight (질량)<br>v: volume (부피)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">2) 백만분율 (ppm)</td>
+                    <td class="py-2.5 px-3">시료 1 kg (또는 1 L) 중 목적성분의 <strong>mg</strong> 수 (10<sup>-6</sup> 비율)</td>
+                    <td class="py-2.5 px-3 text-slate-600">parts per million<br>(mg/kg 또는 mg/L)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">3) 십억분율 (ppb)</td>
+                    <td class="py-2.5 px-3">시료 1 kg (또는 1 L) 중 목적성분의 <strong>μg</strong> 수 (10<sup>-9</sup> 비율)</td>
+                    <td class="py-2.5 px-3 text-slate-600">parts per billion<br>(μg/kg 또는 μg/L)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">4) 몰농도 (<span class="math-var">M</span>, molarity)</td>
+                    <td class="py-2.5 px-3">
+                      <strong>용액 1 L</strong>에 녹아있는 용질의 몰수 &nbsp;=&nbsp;
+                      <span class="frac"><span>용질의 몰수 (mol)</span><span>용액의 부피 (L)</span></span>
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-600">mol/L (= M)<br>온도에 따라 부피 변함</td>
+                  </tr>
+                  <tr class="bg-indigo-50/30">
+                    <td class="py-2.5 px-3 font-bold text-indigo-950">5) 몰랄농도 (<span class="math-var">m</span>, molality)</td>
+                    <td class="py-2.5 px-3">
+                      <strong>용매 1 kg</strong>에 녹아있는 용질의 몰수 &nbsp;=&nbsp;
+                      <span class="frac"><span>용질의 몰수 (mol)</span><span><strong>용매</strong>의 질량 (kg)</span></span>
+                      <div class="text-xs text-indigo-800 mt-1">• 온도에 의존하지 않으므로 정확한 물리적 측정에 사용</div>
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-600">mol/kg (= m)<br>분모가 '용액' 아닌 '용매'</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">6) 포르말농도 (식량농도, <span class="math-var">F</span>, formality)</td>
+                    <td class="py-2.5 px-3"><strong>용액 1 L</strong> 중 포함된 용질의 <strong>화학식량 수</strong> (해리·반응 전 전체 농도)</td>
+                    <td class="py-2.5 px-3 text-slate-600">F (mol/L과 수치 동일)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">7) 노르말농도 (규정농도, <span class="math-var">N</span>, normality)</td>
+                    <td class="py-2.5 px-3">
+                      <strong>용액 1 L</strong> 중 포함된 용질의 <strong>그램당량수</strong> &nbsp;=&nbsp;
+                      <span class="frac"><span>용질의 g당량수 (eq)</span><span>용액의 부피 (L)</span></span>
+                    </td>
+                    <td class="py-2.5 px-3 text-slate-600">eq/L (= N)<br>N = M × 가수(당량수)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- (3) 농도의 변경 3가지 + SVG 1 -->
+          <div class="space-y-4">
+            <p class="font-bold text-slate-900 text-sm sm:text-base">(3) 농도의 변경 3가지</p>
+
+            <!-- 1) 몰농도/규정농도의 변경 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm">
+              <p class="font-bold text-slate-900">1) 몰농도 · 규정농도의 변경 (희석 공식)</p>
+              <div class="bg-white border border-slate-200 rounded-xl p-3 text-center text-base sm:text-lg math-eq text-indigo-950">
+                <span class="math-var">M</span> × <span class="math-var">V</span> = <span class="math-var">M'</span> × <span class="math-var">V'</span>
+                &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+                <span class="math-var">N</span> × <span class="math-var">V</span> = <span class="math-var">N'</span> × <span class="math-var">V'</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">M</span>, <span class="math-var">N</span></strong>: 처음 농도 (mol/L, eq/L)</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">V</span></strong>: 처음 부피 (L 또는 mL)</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">M'</span>, <span class="math-var">N'</span></strong>: 나중 농도</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">V'</span></strong>: 나중 부피 (양변 부피 단위 통일)</span>
+              </div>
+            </div>
+
+            <!-- 2) %농도의 변경 (대각선 혼합법) + 고해상도 SVG 다이어그램 1 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+              <p class="font-bold text-slate-900">2) %농도의 변경 (대각선 혼합법)</p>
+              <p class="text-slate-700 leading-relaxed">
+                고농도 <span class="math-var">C</span><sub>1</sub> 용액과 저농도 <span class="math-var">C</span><sub>2</sub> 용액을 섞어 목표 농도 <span class="math-var">C</span><sub>N</sub> 용액을 만들 때,
+                <strong><span class="math-var">C</span><sub>1</sub> 농도의 용액 (<span class="math-var">C</span><sub>N</sub> - <span class="math-var">C</span><sub>2</sub>) g</strong>을 취해
+                <strong><span class="math-var">C</span><sub>2</sub> 농도의 용액 (<span class="math-var">C</span><sub>1</sub> - <span class="math-var">C</span><sub>N</sub>) g</strong>과 혼합하면
+                목표 농도 <strong><span class="math-var">C</span><sub>N</sub></strong>의 용액이 만들어집니다.
+              </p>
+
+              <!-- 고해상도 SVG 다이어그램 1: 대각선 혼합법 -->
+              <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 overflow-x-auto">
+                <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. %농도 대각선 혼합법 (일반식 및 50% + 10% → 20% 적용 예시)</p>
+                <svg viewBox="0 0 760 220" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="퍼센트 농도 대각선 혼합법 다이어그램">
+                  <defs>
+                    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+                    </marker>
+                    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+                    </marker>
+                  </defs>
+
+                  <!-- 좌측: 일반식 영역 -->
+                  <rect x="8" y="8" width="360" height="204" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                  <text x="188" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">[일반식] 고농도 C₁ + 저농도 C₂ → 목표 Cₙ</text>
+
+                  <!-- 좌측 노드 -->
+                  <rect x="24" y="48" width="102" height="44" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+                  <text x="75" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81">C₁ (고농도)</text>
+                  <text x="75" y="84" text-anchor="middle" font-size="11" fill="#4f46e5">원액</text>
+
+                  <rect x="24" y="146" width="102" height="44" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+                  <text x="75" y="166" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">C₂ (저농도)</text>
+                  <text x="75" y="182" text-anchor="middle" font-size="11" fill="#059669">희석액</text>
+
+                  <!-- 중앙 목표 노드 -->
+                  <circle cx="188" cy="119" r="24" fill="#4f46e5"/>
+                  <text x="188" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">Cₙ</text>
+
+                  <!-- 우측 결과 노드 -->
+                  <rect x="246" y="48" width="108" height="44" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+                  <text x="300" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">(Cₙ - C₂) g</text>
+                  <text x="300" y="83" text-anchor="middle" font-size="10.5" fill="#475569">C₁ 용액 필요량</text>
+
+                  <rect x="246" y="146" width="108" height="44" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.8"/>
+                  <text x="300" y="165" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">(C₁ - Cₙ) g</text>
+                  <text x="300" y="181" text-anchor="middle" font-size="10.5" fill="#475569">C₂ 용액 필요량</text>
+
+                  <!-- 대각선 화살표 -->
+                  <line x1="128" y1="74" x2="164" y2="104" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+                  <line x1="210" y1="135" x2="242" y2="160" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+                  <line x1="128" y1="164" x2="164" y2="134" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+                  <line x1="210" y1="103" x2="242" y2="78" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+
+                  <!-- 우측: 적용 예시 영역 -->
+                  <rect x="392" y="8" width="360" height="204" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+                  <text x="572" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">[예시] 50% + 10% → 20% (1 : 3 혼합)</text>
+
+                  <rect x="408" y="48" width="96" height="44" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+                  <text x="456" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#312e81">50%</text>
+
+                  <rect x="408" y="146" width="96" height="44" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+                  <text x="456" y="173" text-anchor="middle" font-size="15" font-weight="800" fill="#065f46">10%</text>
+
+                  <circle cx="566" cy="119" r="24" fill="#d97706"/>
+                  <text x="566" y="124" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">20%</text>
+
+                  <rect x="624" y="48" width="114" height="44" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+                  <text x="681" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">20 - 10 = 10 g</text>
+                  <text x="681" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">→ 비율 1 (50%액)</text>
+
+                  <rect x="624" y="146" width="114" height="44" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.8"/>
+                  <text x="681" y="165" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">50 - 20 = 30 g</text>
+                  <text x="681" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5">→ 비율 3 (10%액)</text>
+
+                  <line x1="506" y1="74" x2="542" y2="104" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+                  <line x1="588" y1="135" x2="620" y2="160" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+                  <line x1="506" y1="164" x2="542" y2="134" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+                  <line x1="588" y1="103" x2="620" y2="78" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+                </svg>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">C</span><sub>1</sub></strong>: 고농도 용액의 %농도</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">C</span><sub>2</sub></strong>: 저농도 용액의 %농도</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">C</span><sub>N</sub></strong>: 만들고자 하는 목표 %농도</span>
+              </div>
+            </div>
+
+            <!-- 3) 무게퍼센트(w/w%)의 몰농도(M) 환산 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm">
+              <p class="font-bold text-slate-900">3) 무게퍼센트(w/w%)의 몰농도(<span class="math-var">M</span>) 환산</p>
+              <p class="text-slate-700">용액 1 L(1000 mL)에 들어있는 용질의 질량(g/L)을 먼저 구한 뒤, 용질의 분자량(g/mol)으로 나누어 몰농도(mol/L)를 계산합니다.</p>
+              <div class="bg-white border border-slate-200 rounded-xl p-3 text-center text-sm sm:text-base math-eq text-indigo-950">
+                몰농도 (<span class="math-var">M</span>) =
+                <span class="frac">
+                  <span>밀도(<span class="math-var">d</span>) × 1000 × (<span class="frac"><span>w/w%</span><span>100</span></span>)</span>
+                  <span>분자량 (<span class="math-var">MW</span>)</span>
+                </span>
+                &nbsp;=&nbsp;
+                <span class="frac">
+                  <span>10 × <span class="math-var">d</span> × (w/w%)</span>
+                  <span><span class="math-var">MW</span></span>
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">d</span></strong>: 용액의 밀도 또는 비중 (g/mL)</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>w/w%</strong>: 중량백분율 (%)</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">MW</span></strong>: 용질의 분자량 (g/mol)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 1-2 화학평형 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 2</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">1-2. 화학평형 — 산·염기 정의, 질량작용의 법칙, 르샤틀리에 법칙</h2>
+        </div>
+
+        <!-- 산/염기의 정의 3가지 -->
+        <div class="space-y-2.5">
+          <h3 class="text-base font-extrabold text-indigo-950">산 / 염기의 정의 3가지</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/4">정의 구분</th>
+                  <th class="py-2.5 px-3 font-bold">산 (Acid)</th>
+                  <th class="py-2.5 px-3 font-bold">염기 (Base)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">① 아레니우스 (Arrhenius) 정의</td>
+                  <td class="py-2.5 px-3">수용액에서 이온화하여 <strong>H<sup>+</sup> (H<sub>3</sub>O<sup>+</sup>)</strong>를 내놓는 물질</td>
+                  <td class="py-2.5 px-3">수용액에서 이온화하여 <strong>OH<sup>-</sup></strong>를 내놓는 물질</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">② 브론스테드-로우리 (Brønsted-Lowry) 정의</td>
+                  <td class="py-2.5 px-3">양성자(<strong>H<sup>+</sup></strong>)를 내놓는 물질 (양성자 주개)</td>
+                  <td class="py-2.5 px-3">양성자(<strong>H<sup>+</sup></strong>)를 받는 물질 (양성자 받개)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">③ 루이스 (Lewis) 정의</td>
+                  <td class="py-2.5 px-3">공유결합 시 <strong>전자쌍을 받는</strong> 물질 (전자쌍 받개)</td>
+                  <td class="py-2.5 px-3">공유결합 시 <strong>전자쌍을 주는</strong> 물질 (전자쌍 주개)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 text-xs sm:text-sm text-sky-950">
+            <strong>💡 기억 도우미:</strong> 양성자(H<sup>+</sup>)와 전자쌍(e<sup>-</sup> 쌍)은 서로 반대 전하이므로, 산은 <strong>양성자를 주고(브론스테드)</strong> 대신 <strong>전자쌍을 받는다(루이스)</strong>고 연결해 두면 헷갈리지 않습니다.
+          </div>
+        </div>
+
+        <!-- 1. 질량작용의 법칙과 평형상수 -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-indigo-950">1. 질량작용의 법칙과 (1) 평형상수 (<span class="math-var">K</span>, equilibrium constant)</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-center space-y-2">
+              <div class="text-sm sm:text-base font-bold text-slate-800">
+                가역반응: &nbsp; <span class="math-var">a</span>A + <span class="math-var">b</span>B &nbsp;⇌&nbsp; <span class="math-var">c</span>C + <span class="math-var">d</span>D
+              </div>
+              <div class="text-base sm:text-lg math-eq text-indigo-950">
+                <span class="math-var">K</span> =
+                <span class="frac">
+                  <span>[C]<sup><span class="math-var">c</span></sup> [D]<sup><span class="math-var">d</span></sup></span>
+                  <span>[A]<sup><span class="math-var">a</span></sup> [B]<sup><span class="math-var">b</span></sup></span>
+                </span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">K</span></strong>: 평형상수 (단위 없음)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>[A], [B], [C], [D]</strong>: 각 화학종의 평형 몰농도 (mol/L) 또는 기체 분압 (atm)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">a, b, c, d</span></strong>: 화학반응식의 화학량론적 계수</span>
+            </div>
+            <ul class="space-y-1.5 text-slate-700 leading-relaxed pt-1">
+              <li><strong>1)</strong> 평형상수는 화학종의 농도와 무관하고, <strong>일정 온도에서 특유값</strong>을 가집니다.</li>
+              <li><strong>2) 평형상수의 크기</strong>: <span class="math-var">K</span> &gt; 1이면 <strong>생성물</strong>이 주가 되며, <span class="math-var">K</span> &lt; 1이면 <strong>반응물</strong>이 주가 됩니다.</li>
+              <li><strong>3) 평형상수의 표시</strong>: 단위는 없으며 용질 농도는 <strong>몰농도(M)</strong>, 기체 농도는 <strong>기압(atm)</strong>으로 표시합니다. <strong>순수 고체, 순수 액체, 용매 농도</strong>는 상수 취급하여 식에서 생략합니다. <strong>활동도</strong>로 나타낸 평형상수는 이온 농도와 무관합니다.</li>
+              <li class="text-indigo-900 font-semibold">※ 몰농도보다는 <strong>활동도</strong>로 표시한 평형상수가 실측치와 잘 부합합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. 르샤틀리에 법칙 -->
+        <div class="space-y-2">
+          <h3 class="text-base font-extrabold text-indigo-950">2. 르샤틀리에 (Le Chatelier) 법칙</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+            열역학적 평형 상태에 있는 계에 외부 변화(농도, 압력, 온도 변화 등)가 가해져 평형이 깨지면, 그 변화를 상쇄하여 <strong>다시 평형을 이루는 방향</strong>으로 반응이 이동합니다.
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 전해질과 전리도 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 3</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">전해질과 전리도 (<span class="math-var">α</span>), 전리평형과 이온세기 (<span class="math-var">μ</span>)</h2>
+        </div>
+
+        <!-- (1) 강전해질과 약전해질 -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-indigo-950">(1) 강전해질과 약전해질</h3>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              <p>• <strong>비전해질</strong>: 당류나 알코올처럼 수용액에서 전기전도성이 없는 물질</p>
+              <p>• <strong>전해질</strong>: 수용액에서 이온화하여 전기전도성을 갖는 물질</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              <p>• <strong>강전해질</strong>: 거의 완전 전리하며, 수용액의 총괄성(어는점 내림 등)이 같은 농도 비전해질의 <strong>정수배</strong>에 가까운 값을 가짐</p>
+              <p>• <strong>약전해질</strong>: 수용액에서 일부만 전리함</p>
+            </div>
+          </div>
+
+          <!-- 강전해질 vs 약전해질 전체 분류표 -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">분류</th>
+                  <th class="py-2.5 px-3 font-bold w-2/5">강전해질</th>
+                  <th class="py-2.5 px-3 font-bold w-2/5">약전해질</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50">산 — 무기산</td>
+                  <td class="py-2.5 px-3">HCl, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub></td>
+                  <td class="py-2.5 px-3">H<sub>3</sub>BO<sub>3</sub>, HCN, H<sub>2</sub>CO<sub>3</sub>, H<sub>3</sub>PO<sub>4</sub></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50">산 — 유기산</td>
+                  <td class="py-2.5 px-3">설폰산</td>
+                  <td class="py-2.5 px-3">초산 (CH<sub>3</sub>COOH), 옥살산</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50">염기 — 수산화물</td>
+                  <td class="py-2.5 px-3">NaOH, KOH, LiOH, Ca(OH)<sub>2</sub>, Ba(OH)<sub>2</sub></td>
+                  <td class="py-2.5 px-3">Al(OH)<sub>3</sub>, Fe(OH)<sub>3</sub></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50">염기 — 유기염기</td>
+                  <td class="py-2.5 px-3">(CH<sub>3</sub>)<sub>4</sub>NOH</td>
+                  <td class="py-2.5 px-3">C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> (아닐린)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-800 bg-slate-50">염</td>
+                  <td class="py-2.5 px-3">NaCl, Na<sub>2</sub>SO<sub>4</sub>, K<sub>2</sub>SO<sub>4</sub>, ZnSO<sub>4</sub></td>
+                  <td class="py-2.5 px-3">Zn(CN)<sub>2</sub>, Zn(SCN)<sub>2</sub>, ZnCl<sub>2</sub>, Cd(CN)<sub>2</sub>, Cd(SCN)<sub>2</sub>, CdCl<sub>2</sub>, Hg(CN)<sub>2</sub></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- (2) 전리도 (α) -->
+        <div class="space-y-4">
+          <h3 class="text-base font-extrabold text-indigo-950">(2) 전리도 (degree of ionization, <span class="math-var">α</span>)</h3>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+            <p><strong>1) 정의</strong>: 전해질 전량을 1로 하고 그 중에서 전리한 부분의 비율로서, 전해질이 어떤 농도에서 얼마나 전리하고 있는가를 표시합니다.</p>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-center math-eq text-indigo-950">
+              예) HAc ⇌ H<sup>+</sup> + Ac<sup>-</sup> &nbsp;&nbsp;→&nbsp;&nbsp;
+              <span class="math-var">α</span> =
+              <span class="frac">
+                <span>[H<sup>+</sup>] 또는 [Ac<sup>-</sup>]</span>
+                <span>HAc 전체농도</span>
+              </span>
+            </div>
+
+            <div class="space-y-1">
+              <p class="font-bold text-slate-900">2) 특징</p>
+              <ul class="space-y-1 text-slate-700 pl-2">
+                <li>① 전해질 종류에 따라 다르며, 동일 물질도 용액의 농도에 따라 달라집니다 (<strong>희석할수록, 즉 농도가 묽을수록 커짐</strong>).</li>
+                <li>② 전해질의 전리도가 크면 같은 몰농도의 비전해질에 비해 <strong>어는점 내림</strong>이 커집니다.</li>
+                <li>③ <strong>온도</strong>의 영향을 받습니다.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <p class="font-bold text-slate-900">3) 전리도를 구하는 방법: 전기전도도법, 빙점강하도법, 비점상승도법, 삼투압법 등</p>
+
+              <!-- 전기전도도법 -->
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-bold text-slate-800">① 전기전도도법</p>
+                <div class="text-base math-eq text-indigo-950">
+                  <span class="math-var">α</span> =
+                  <span class="frac">
+                    <span><span class="math-var">λ</span><sub>n</sub></span>
+                    <span><span class="math-var">λ</span><sub>0</sub></span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">λ</span><sub>n</sub></strong>: 임의 농도에서의 당량전도도</span>
+                  <span class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">λ</span><sub>0</sub></strong>: 100% 완전 전리(무한희석) 시 당량전도도</span>
+                </div>
+                <p class="text-xs sm:text-sm text-indigo-900 font-semibold">
+                  ※ 산과 알칼리의 중화 적정 종말점을 알 수 있는 가장 정확한 방법: <strong>전기전도도법</strong>
+                </p>
+              </div>
+
+              <!-- 빙점강하도법 -->
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-bold text-slate-800">② 빙점강하도법</p>
+                <div class="text-base math-eq text-indigo-950">
+                  <span class="math-var">d</span> (또는 Δ<span class="math-var">T</span><sub>f</sub>) = { 1 + (<span class="math-var">n</span> - 1)<span class="math-var">α</span> } × <span class="math-var">m</span> × <span class="math-var">K</span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">d</span> (Δ<span class="math-var">T</span><sub>f</sub>)</strong>: 빙점강하도 (℃)</span>
+                  <span class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">n</span></strong>: 1분자당 해리되는 이온 수</span>
+                  <span class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">α</span></strong>: 전리도 (0 ≤ α ≤ 1)</span>
+                  <span class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">m</span></strong>: 몰랄농도 (mol/kg)</span>
+                  <span class="bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">K</span></strong>: 분자빙점강하도 (수용액일 때 1.86 ℃·kg/mol)</span>
+                </div>
+              </div>
+
+              <!-- Ostwald 희석률 -->
+              <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2.5">
+                <p class="font-bold text-indigo-950">※ Ostwald (오스트발트) 희석률</p>
+                <p class="text-slate-700 leading-relaxed">
+                  약전해질 용액 중 전리도와 농도와의 관계를 나타낸 것으로, 약전해질의 전리도(<span class="math-var">α</span>)는 그 <strong>희석률(<span class="math-var">V</span>)의 제곱근에 비례</strong>하고 <strong>농도(<span class="math-var">C</span>)의 제곱근에 반비례</strong>합니다.
+                </p>
+                <div class="bg-white border border-indigo-200 rounded-xl p-3 text-center flex flex-wrap items-center justify-center gap-4 text-sm sm:text-base math-eq text-indigo-950">
+                  <span>
+                    <span class="math-var">α</span> =
+                    <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="math-var">K</span> × <span class="math-var">V</span></span></span> =
+                    <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="frac"><span><span class="math-var">K</span></span><span><span class="math-var">C</span></span></span></span></span>
+                  </span>
+                  <span class="text-slate-300">|</span>
+                  <span><span class="math-var">K</span> = <span class="math-var">α</span><sup>2</sup> × <span class="math-var">C</span></span>
+                  <span class="text-slate-300">|</span>
+                  <span>[H<sup>+</sup>] = <span class="math-var">α</span> × <span class="math-var">C</span> = <span class="frac"><span><span class="math-var">α</span></span><span><span class="math-var">V</span></span></span></span>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">α</span></strong>: 전리도 (무단위)</span>
+                  <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">V</span></strong>: 희석률 = 1/<span class="math-var">C</span> (L/mol)</span>
+                  <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">C</span></strong>: 전해질 농도 (mol/L)</span>
+                  <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">K</span></strong>: 해리상수 (전리상수)</span>
+                </div>
+                <p class="text-xs sm:text-sm text-indigo-950 pt-1">
+                  <strong>※ 해리상수(<span class="math-var">K</span>)를 구하는 데 이용하는 방법 4가지:</strong> ① Gran 도시, ② 전도도 측정, ③ 어는점 내림 측정, ④ pH 측정
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (3) 전리평형과 이온세기(μ) -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-indigo-950">(3) 전리평형과 이온세기 (이온강도, <span class="math-var">μ</span>)</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+            <p class="text-slate-700 leading-relaxed">
+              전해질 BA가 용액 중 이온으로 해리하여 평형상태(<strong>BA ⇌ B<sup>+</sup> + A<sup>-</sup></strong>)를 유지할 때 이를 전리평형이라 하며, 평형상수 <strong><span class="math-var">K</span> = <span class="frac"><span>[B<sup>+</sup>][A<sup>-</sup>]</span><span>[BA]</span></span></strong> 를 전리상수(해리상수)라 합니다. 이 평형상수는 일반적으로 용액 중 녹아 있는 전해질 농도(이온세기 <span class="math-var">μ</span>)에 영향을 받습니다.
+            </p>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-center text-base sm:text-lg math-eq text-indigo-950">
+              이온세기 (<span class="math-var">μ</span>) =
+              <span class="frac"><span>1</span><span>2</span></span>
+              Σ (<span class="math-var">c</span><sub>i</sub> × <span class="math-var">z</span><sub>i</sub><sup>2</sup>)
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">μ</span></strong>: 이온세기 / 이온강도 (mol/L)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">c</span><sub>i</sub></strong>: 각 화학종(이온)의 몰농도 (mol/L)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">z</span><sub>i</sub></strong>: 각 화학종(이온)의 전하수 (제곱하므로 부호 무관)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              ※ 이온 농도가 높아지면 이온 간 정전기적 상호작용이 커지므로, 실제 반응에 유효한 농도는 이온의 몰농도보다 작아집니다.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 활동도와 활동도계수 ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">섹션 4</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">활동도 (Activity)와 활동도계수 (<span class="math-var">γ</span>)</h2>
+        </div>
+
+        <!-- (1) 활동도 & 염류효과 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(1) 활동도 (Activity)와 염류효과 (Salt effect)</h3>
+          <p class="text-slate-700 leading-relaxed">
+            <strong>활동도</strong>는 화학종이 용액 중에서 실제로 발휘하는 반응 능력(유효 농도)을 표시하는 값으로 농도에 비례하며, 이때의 비례상수를 <strong>활동도계수 (<span class="math-var">γ</span>)</strong>라고 합니다.
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-center text-base sm:text-lg math-eq text-indigo-950">
+              <span class="math-var">A</span><sub>A</sub> = [A] × <span class="math-var">γ</span><sub>A</sub>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">A</span><sub>A</sub></strong>: 화학종 A의 활동도</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>[A]</strong>: 화학종 A의 몰농도 (mol/L)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">γ</span><sub>A</sub></strong>: 화학종 A의 활동도계수 (무단위)</span>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+              <strong>※ 염류효과 (Salt effect):</strong> 용액 중 공존하는 이종이온(전해질)의 농도가 올라가면 이온세기(<span class="math-var">μ</span>)가 증가하여 <span class="math-var">γ</span> 값이 감소하고, 용해도곱(<span class="math-var">K</span><sub>sp</sub>)을 만족시키기 위해 난용성염의 용해도가 증가하는 현상입니다.<br>
+              <span class="text-slate-700">(예: Hg<sub>2</sub>I<sub>2</sub> 포화용액에 0.05 M KNO<sub>3</sub>를 첨가하면 용해도가 증가함)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- (2) Debye-Hückel 식 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(2) Debye-Hückel (데바이-휘켈) 식</h3>
+          <p class="text-slate-700">전해질 용액에서 이온들의 정전기적 상호작용과 이온의 크기(수화반경)를 고려하여 용액 중 이온들의 활동도계수를 계산하는 식입니다.</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-center text-base sm:text-lg math-eq text-indigo-950">
+              log <span class="math-var">γ</span> =
+              <span class="frac">
+                <span>-0.51 × <span class="math-var">z</span><sup>2</sup> × <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="math-var">μ</span></span></span></span>
+                <span>1 + 0.33 × <span class="math-var">r</span> × <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="math-var">μ</span></span></span></span>
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">γ</span></strong>: 활동도계수</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">z</span></strong>: 이온 전하수</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">r</span></strong>: 이온 반지름 (수화반경, Å 단위)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">μ</span></strong>: 이온강도 / 이온세기 (mol/L)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- (3) 활동도계수의 성질 4가지 + SVG 2 -->
+        <div class="space-y-4 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(3) 활동도계수 (<span class="math-var">γ</span>)의 성질 4가지</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              <p><strong>1) 이온세기(<span class="math-var">μ</span>) 영향</strong>: 이온세기가 증가하면 활동도계수(<span class="math-var">γ</span>)는 감소합니다. (무한히 묽은 용액에서 <span class="math-var">γ</span> = 1, 보통은 <span class="math-var">γ</span> &lt; 1)</p>
+              <p><strong>2) 전하(|<span class="math-var">z</span>|) 영향</strong>: 이온 전하가 증가할수록 활동도계수(<span class="math-var">γ</span>)는 감소하나, 전하의 부호(+/-)에는 무관합니다 (<span class="math-var">z</span><sup>2</sup> 항 때문).</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              <p><strong>3) 수화반경(<span class="math-var">r</span>) 영향</strong>: 이온 전하수가 같은 경우 <strong>수화반경이 작을수록 <span class="math-var">γ</span>는 작아집니다</strong>. (반대로 수화반경 <span class="math-var">r</span>이 클수록 분모가 커져 음수 폭이 줄어들므로 <span class="math-var">γ</span>는 증가!)</p>
+              <p><strong>4) 중성분자 (<span class="math-var">z</span> = 0)</strong>: 전하를 갖지 않는 중성분자의 활동도계수는 이온세기에 따라 변화 없이 거의 1입니다.</p>
+            </div>
+          </div>
+
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 text-xs sm:text-sm text-indigo-950">
+            <strong>※ 활동도계수(<span class="math-var">γ</span>)를 1로 간주하는 경우 4가지:</strong> ① 중성분자, ② 기체, ③ 순수 용매, ④ 결정체 (순수 고체)
+          </div>
+
+          <!-- 고해상도 SVG 다이어그램 2: 이온세기(μ) vs 활동도계수(γ) 곡선 -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. 이온세기(μ)와 이온 전하(|z|)에 따른 활동도계수(γ) 변화 곡선 (Debye-Hückel 식, r = 4 Å 기준)</p>
+            <svg viewBox="0 0 640 310" class="w-full h-auto max-w-2xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이온세기에 따른 활동도계수 변화 그래프">
+              <!-- 배경 격자 -->
+              <rect x="65" y="25" width="435" height="230" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+              <!-- 수평 눈금선 (γ = 0.0 ~ 1.0, y=255 -> 0.0, y=25 -> 1.0, 23px per 0.1) -->
+              <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="65" y1="48" x2="500" y2="48"/>
+                <line x1="65" y1="71" x2="500" y2="71"/>
+                <line x1="65" y1="117" x2="500" y2="117"/>
+                <line x1="65" y1="163" x2="500" y2="163"/>
+                <line x1="65" y1="209" x2="500" y2="209"/>
+              </g>
+
+              <!-- 수직 눈금선 (μ = 0.00 ~ 0.10, x=65 -> 0.00, x=500 -> 0.10, 43.5px per 0.01) -->
+              <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="152" y1="25" x2="152" y2="255"/>
+                <line x1="239" y1="25" x2="239" y2="255"/>
+                <line x1="326" y1="25" x2="326" y2="255"/>
+                <line x1="413" y1="25" x2="413" y2="255"/>
+              </g>
+
+              <!-- 좌표축 -->
+              <line x1="65" y1="255" x2="508" y2="255" stroke="#334155" stroke-width="2"/>
+              <line x1="65" y1="20" x2="65" y2="255" stroke="#334155" stroke-width="2"/>
+
+              <!-- Y축 라벨 -->
+              <text x="56" y="29" text-anchor="end" font-size="11" font-weight="700" fill="#334155">1.0</text>
+              <text x="56" y="75" text-anchor="end" font-size="11" fill="#475569">0.8</text>
+              <text x="56" y="121" text-anchor="end" font-size="11" fill="#475569">0.6</text>
+              <text x="56" y="167" text-anchor="end" font-size="11" fill="#475569">0.4</text>
+              <text x="56" y="213" text-anchor="end" font-size="11" fill="#475569">0.2</text>
+              <text x="56" y="259" text-anchor="end" font-size="11" fill="#475569">0.0</text>
+              <text x="20" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b" transform="rotate(-90 20 140)">활동도계수 (γ)</text>
+
+              <!-- X축 라벨 -->
+              <text x="65" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0</text>
+              <text x="152" y="274" text-anchor="middle" font-size="11" fill="#475569">0.02</text>
+              <text x="239" y="274" text-anchor="middle" font-size="11" fill="#475569">0.04</text>
+              <text x="326" y="274" text-anchor="middle" font-size="11" fill="#475569">0.06</text>
+              <text x="413" y="274" text-anchor="middle" font-size="11" fill="#475569">0.08</text>
+              <text x="500" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">0.10</text>
+              <text x="282" y="298" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">이온세기 (μ, mol/L)</text>
+
+              <!-- 곡선 1: z = 0 (중성분자, γ = 1.0 직선) -->
+              <line x1="65" y1="25" x2="500" y2="25" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+              <!-- 곡선 2: |z| = 1 (μ=0:1.0 -> 0.01:0.90 -> 0.02:0.87 -> 0.05:0.82 -> 0.10:0.77) -->
+              <path d="M 65 25 C 85 43, 115 51, 152 55 C 215 62, 340 71, 500 78" fill="none" stroke="#2563eb" stroke-width="3"/>
+
+              <!-- 곡선 3: |z| = 2 (μ=0:1.0 -> 0.01:0.66 -> 0.02:0.57 -> 0.05:0.44 -> 0.10:0.35) -->
+              <path d="M 65 25 C 82 88, 110 112, 152 124 C 215 144, 340 162, 500 175" fill="none" stroke="#d97706" stroke-width="3"/>
+
+              <!-- 곡선 4: |z| = 3 (μ=0:1.0 -> 0.01:0.39 -> 0.02:0.28 -> 0.05:0.16 -> 0.10:0.095) -->
+              <path d="M 65 25 C 78 140, 108 176, 152 191 C 215 212, 340 226, 500 233" fill="none" stroke="#e11d48" stroke-width="3"/>
+
+              <!-- 시작점 강조 (무한희석 γ = 1) -->
+              <circle cx="65" cy="25" r="4.5" fill="#1e293b"/>
+
+              <!-- 우측 곡선 라벨 -->
+              <g font-size="12" font-weight="800">
+                <text x="510" y="29" fill="#475569">z = 0 (중성분자)</text>
+                <text x="510" y="82" fill="#2563eb">|z| = 1 (예: Na⁺, Cl⁻)</text>
+                <text x="510" y="179" fill="#d97706">|z| = 2 (예: Ca²⁺, SO₄²⁻)</text>
+                <text x="510" y="237" fill="#e11d48">|z| = 3 (예: Fe³⁺, PO₄³⁻)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 text-xs sm:text-sm text-sky-950">
+            <strong>💡 기억 도우미:</strong> Debye-Hückel 식 우변의 분자에 마이너스(-)와 <span class="math-var">z</span><sup>2</sup>√<span class="math-var">μ</span>가 있고, 분모에 수화반경 <span class="math-var">r</span>이 있습니다. 따라서 <strong>분자(<span class="math-var">z</span>, <span class="math-var">μ</span>)가 커지면 <span class="math-var">γ</span>는 감소</strong>하고, <strong>분모(<span class="math-var">r</span>)가 커지면 <span class="math-var">γ</span>는 증가</strong>합니다.
+          </div>
+        </div>
+
+        <!-- 다음 탭 이동 버튼 -->
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 active:scale-98 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 11문항 풀기 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 (11문항 전체) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 5문항 풀기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (5문항 전체) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+
+    <!-- 하단 다음 단원 안내 문구 -->
+    <footer class="mt-8 bg-slate-100 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <strong>📌 수록 범위 안내:</strong> 본 앱에는 「정성분석 1-1. 입문, 용액과 평형」에 해당하는 술빵 개념 전체, 요약집 연습문제 11문항(1-1~1-6, 1-8~1-12), 단원별 기출문제 5문항이 누락 없이 수록되어 있습니다. 요약집 연습문제 1-13~1-27 및 1장 기출의 산·염기·완충용액·pH 문항들은 바로 다음 단원인 <strong>「정성분석 1-2. 산, 염기, 완충용액」</strong> 앱에 100% 수록됩니다.
+    </footer>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 전용 팝업 연습장 ==================== -->
+  <!-- 우측 하단 고정 열기 버튼 -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">연습장 (Apple Pencil)</span>
+  </button>
+
+  <!-- 드래그 · 크기 조절 · 반투명 전환 지원 팝업 연습장 -->
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 연습장 (Apple Pencil)</span>
+        <span class="hidden sm:inline text-[11px] text-slate-500">드래그 이동 · 우하단 크기 조절</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- 펜 색상 (검정/파랑/빨강) -->
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정 펜"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑 펜"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강 펜"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <!-- 굵기 조절 -->
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-14 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <!-- 지우개 -->
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+
+        <!-- 모눈/백지 전환 -->
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+
+        <!-- 반투명/불투명 전환 -->
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+
+        <!-- Undo / Clear -->
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+
+        <!-- 접기 -->
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- 필기 캔버스 컨테이너 -->
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <!-- 우측 하단 크기 조절 핸들 -->
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 연습장 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 전체 (11문항 100% 수록)
+    // =========================================================================
+    const practiceQuestions = [
+      {
+        id: "연습 1-1",
+        type: "OX",
+        question: "0.5 mol/L H<sub>2</sub>SO<sub>4</sub> 50 mL와 2 mol/L H<sub>2</sub>SO<sub>4</sub> 80 mL 혼액에 물 55 mL를 가하면 1 mol/L H<sub>2</sub>SO<sub>4</sub>가 된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "전체 몰수 = (0.5 mol/L × 0.05 L) + (2 mol/L × 0.08 L) = 0.025 + 0.16 = 0.185 mol.<br>전체 부피 = 0.05 + 0.08 + 0.055 = 0.185 L.<br>따라서 최종 농도 = 0.185 mol ÷ 0.185 L = <strong>1 mol/L</strong>입니다."
+      },
+      {
+        id: "연습 1-2",
+        type: "OX",
+        question: "용액에서 이온 세기가 증가하면 각 이온의 활동도 계수(activity coefficient, <span class='math-var'>γ</span>)는 감소한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "이온세기(<span class='math-var'>μ</span>)가 커지면 이온 간 정전기적 상호작용이 강해져 실제 반응에 참여하는 유효농도가 줄어들므로 활동도계수(<span class='math-var'>γ</span>)가 감소합니다."
+      },
+      {
+        id: "연습 1-3",
+        type: "OX",
+        question: "이온의 농도가 같은 경우 이온의 전하가 증가할수록 활동도 계수(activity coefficient, <span class='math-var'>γ</span>)는 감소한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "Debye-Hückel 식의 분자에 -0.51 × <span class='math-var'>z</span><sup>2</sup> × √<span class='math-var'>μ</span>가 있으므로 전하수(|<span class='math-var'>z</span>|)가 클수록 log <span class='math-var'>γ</span>가 더 음수가 되어 활동도계수(<span class='math-var'>γ</span>)가 감소합니다."
+      },
+      {
+        id: "연습 1-4",
+        type: "OX",
+        question: "전하를 가지지 않는 중성분자의 활동도계수(activity coefficient, <span class='math-var'>γ</span>)는 거의 1에 가깝다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "중성분자는 전하수 <span class='math-var'>z</span> = 0이므로 Debye-Hückel 식에서 log <span class='math-var'>γ</span> = 0 → <strong><span class='math-var'>γ</span> ≈ 1</strong>입니다."
+      },
+      {
+        id: "연습 1-5",
+        type: "OX",
+        question: "이온의 전하수가 같은 경우 수화반경이 클수록 활동도 계수(activity coefficient, <span class='math-var'>γ</span>)는 감소한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "수화반경(<span class='math-var'>r</span>)이 작을수록 활동도계수가 작아지고, 수화반경(<span class='math-var'>r</span>)이 클수록 분모(1 + 0.33 <span class='math-var'>r</span> √<span class='math-var'>μ</span>)가 커져 음수 폭이 줄어들므로 활동도계수(<span class='math-var'>γ</span>)는 오히려 <strong>증가</strong>합니다."
+      },
+      {
+        id: "연습 1-6",
+        type: "MC",
+        question: "해리상수(<span class='math-var'>K</span><sub>a</sub>)가 1.6 × 10<sup>-8</sup>인 약산 HA 0.1 mol/L 용액의 전리도(<span class='math-var'>α</span>)는?",
+        options: [
+          "① 1.6 × 10<sup>-4</sup>",
+          "② 4 × 10<sup>-4</sup>",
+          "③ 4 × 10<sup>-5</sup>",
+          "④ 1.6 × 10<sup>-5</sup>"
+        ],
+        answer: 1,
+        explanation: "Ostwald 희석률 <span class='math-var'>α</span> = √(<span class='math-var'>K</span><sub>a</sub> / <span class='math-var'>C</span>) = √(1.6 × 10<sup>-8</sup> / 0.1) = √(16 × 10<sup>-8</sup>) = <strong>4 × 10<sup>-4</sup></strong>입니다.<br>(또는 [H<sup>+</sup>] = √(<span class='math-var'>K</span><sub>a</sub> × <span class='math-var'>C</span>) = 4 × 10<sup>-5</sup> mol/L, <span class='math-var'>α</span> = [H<sup>+</sup>]/<span class='math-var'>C</span> = 4 × 10<sup>-5</sup> / 0.1 = 4 × 10<sup>-4</sup>)"
+      },
+      {
+        id: "연습 1-8",
+        type: "OX",
+        question: "KOH, CaCl<sub>2</sub>, Na<sub>2</sub>HPO<sub>4</sub>, (CH<sub>3</sub>)<sub>4</sub>NCl은 강전해질에 속한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "강염기(KOH), 가용성 염(CaCl<sub>2</sub>, Na<sub>2</sub>HPO<sub>4</sub>), 4급 암모늄염((CH<sub>3</sub>)<sub>4</sub>NCl)은 모두 수용액에서 거의 완전 해리하는 강전해질입니다."
+      },
+      {
+        id: "연습 1-9",
+        type: "MC",
+        question: "진한 황산(98% w/w, 비중 1.8)을 물에 소량 첨가하여 20배 희석한 용액의 농도(mol/L)는? (단, 황산의 분자량 = 98 g/mol)",
+        options: [
+          "① 0.45 mol/L",
+          "② 0.9 mol/L",
+          "③ 1.8 mol/L",
+          "④ 9.0 mol/L"
+        ],
+        answer: 1,
+        explanation: "원액 1 L(1000 mL) 중 황산의 질량 = 1000 mL × 1.8 g/mL × 0.98 = 1764 g.<br>원액 몰농도 = 1764 g ÷ 98 g/mol = 18 mol/L.<br>이를 20배 희석하므로 18 ÷ 20 = <strong>0.9 mol/L</strong>입니다."
+      },
+      {
+        id: "연습 1-10",
+        type: "OX",
+        question: "약산의 전리도는 그 수용액의 농도에 비례하여 증가한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "Ostwald 희석률(<span class='math-var'>α</span> = √(<span class='math-var'>K</span>/<span class='math-var'>C</span>))에 따라 약산은 농도가 진할수록 전리도가 낮아지고, <strong>농도가 묽을수록(희석할수록) 전리도가 높아집니다</strong>."
+      },
+      {
+        id: "연습 1-11",
+        type: "OX",
+        question: "전해질의 전리도가 크면, 같은 몰농도의 비전해질에 비해 어는점 내림이 커진다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "빙점강하도 <span class='math-var'>d</span> = {1 + (<span class='math-var'>n</span> - 1)<span class='math-var'>α</span>} × <span class='math-var'>m</span> × <span class='math-var'>K</span> 이므로 전리도(<span class='math-var'>α</span>)가 클수록 용액 내 총 입자 수가 많아져 어는점 내림이 커집니다."
+      },
+      {
+        id: "연습 1-12",
+        type: "OX",
+        question: "전리도는 물질의 고유한 특성으로 온도와 농도에 영향을 받는다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "전리도는 전해질의 종류마다 다르며, 동일 물질이라도 용액의 농도(희석할수록 증가)와 온도에 영향을 받습니다."
+      }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 전체 (5문항 100% 수록)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2014 모평 1번",
+        type: "MC",
+        question: "전리도가 2 × 10<sup>-4</sup>인 약산 HA 0.01 mol/L 용액의 해리상수 <span class='math-var'>K</span>는?",
+        options: [
+          "① 4 × 10<sup>-10</sup>",
+          "② 2 × 10<sup>-6</sup>",
+          "③ 8 × 10<sup>-12</sup>",
+          "④ 1 × 10<sup>-12</sup>",
+          "⑤ 2 × 10<sup>-4</sup>"
+        ],
+        answer: 0,
+        explanation: "Ostwald 희석률 공식 <span class='math-var'>K</span> = <span class='math-var'>C</span> × <span class='math-var'>α</span><sup>2</sup> 에 대입하면,<br><span class='math-var'>K</span> = 0.01 × (2 × 10<sup>-4</sup>)<sup>2</sup> = 10<sup>-2</sup> × (4 × 10<sup>-8</sup>) = <strong>4 × 10<sup>-10</sup></strong>입니다."
+      },
+      {
+        id: "68회 2번",
+        type: "MC",
+        question: "NaOH 10% 수용액과 NaOH 50% 수용액을 섞어서 NaOH 20% 수용액을 만들려고 한다. 필요한 50% NaOH액과 10% NaOH액의 양의 비는?",
+        options: [
+          "① 50% NaOH : 10% NaOH = 1 : 1",
+          "② 50% NaOH : 10% NaOH = 2 : 1",
+          "③ 50% NaOH : 10% NaOH = 3 : 1",
+          "④ 50% NaOH : 10% NaOH = 1 : 2",
+          "⑤ 50% NaOH : 10% NaOH = 1 : 3"
+        ],
+        answer: 4,
+        explanation: "%농도 변경(대각선 혼합법)을 적용합니다. <span class='math-var'>C</span><sub>1</sub> = 50%, <span class='math-var'>C</span><sub>2</sub> = 10%, <span class='math-var'>C</span><sub>N</sub> = 20%.<br>• 50% 용액 필요량 = <span class='math-var'>C</span><sub>N</sub> - <span class='math-var'>C</span><sub>2</sub> = 20 - 10 = 10 g<br>• 10% 용액 필요량 = <span class='math-var'>C</span><sub>1</sub> - <span class='math-var'>C</span><sub>N</sub> = 50 - 20 = 30 g<br>따라서 50% : 10% = 10 : 30 = <strong>1 : 3</strong>입니다."
+      },
+      {
+        id: "69회 4번",
+        type: "MC",
+        question: "1.2 mol/L NaCl 용액 50 mL를 만들기 위해 필요한 NaCl의 몰수(mol)는?",
+        options: [
+          "① 0.06",
+          "② 0.6",
+          "③ 6",
+          "④ 60",
+          "⑤ 600"
+        ],
+        answer: 0,
+        explanation: "몰수(mol) = 몰농도(mol/L) × 부피(L) = 1.2 mol/L × 0.05 L = <strong>0.06 mol</strong>입니다.<br>(비례식: 1.2 mol : 1000 mL = x mol : 50 mL → x = 0.06 mol)"
+      },
+      {
+        id: "70회 1번",
+        type: "MC",
+        question: "0.1 mol/L NaOH 수용액의 수소이온 활동도(<span class='math-var'>A</span><sub>H+</sub>)(mol/L)는? (단, 25℃에서 0.1 mol/L 용액의 활동도계수는 <span class='math-var'>γ</span><sub>H+</sub> = 0.83이다.)",
+        options: [
+          "① 0.1 × 0.83",
+          "② 0.1 × 0.83<sup>-1</sup>",
+          "③ 10<sup>-13</sup> × 0.83",
+          "④ 10<sup>-13</sup> × 0.83<sup>-1</sup>",
+          "⑤ 0.1 × 10<sup>-13</sup> × 0.83<sup>-1</sup>"
+        ],
+        answer: 2,
+        explanation: "강염기 0.1 mol/L NaOH 수용액에서 [OH<sup>-</sup>] = 0.1 mol/L입니다.<br>25℃ 물의 이온곱 <span class='math-var'>K</span><sub>w</sub> = [H<sup>+</sup>][OH<sup>-</sup>] = 10<sup>-14</sup>이므로 [H<sup>+</sup>] = 10<sup>-14</sup> / 0.1 = 10<sup>-13</sup> mol/L.<br>활동도 공식 <span class='math-var'>A</span><sub>H+</sub> = [H<sup>+</sup>] × <span class='math-var'>γ</span><sub>H+</sub> = <strong>10<sup>-13</sup> × 0.83</strong>입니다."
+      },
+      {
+        id: "76회 1번",
+        type: "MC",
+        question: "0.1 mol/L 약물 A 용액의 해리도가 0.04%이다. 약물 A의 산해리상수(<span class='math-var'>K</span><sub>a</sub>)는?",
+        options: [
+          "① 1.6 × 10<sup>-8</sup>",
+          "② 2.0 × 10<sup>-8</sup>",
+          "③ 4.0 × 10<sup>-8</sup>",
+          "④ 1.6 × 10<sup>-6</sup>",
+          "⑤ 4.0 × 10<sup>-6</sup>"
+        ],
+        answer: 0,
+        explanation: "해리도 0.04%를 소수로 환산하면 <span class='math-var'>α</span> = 0.04 × 10<sup>-2</sup> = 4 × 10<sup>-4</sup>입니다.<br>공식 <span class='math-var'>K</span><sub>a</sub> = <span class='math-var'>C</span> × <span class='math-var'>α</span><sup>2</sup> = 0.1 × (4 × 10<sup>-4</sup>)<sup>2</sup> = 0.1 × 16 × 10<sup>-8</sup> = <strong>1.6 × 10<sup>-8</sup></strong>입니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장
+    // =========================================================================
+    const STORAGE_KEY = "qual_1_1_study_state_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-700">전체 진도 <strong class="text-indigo-700">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답만 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 연습장 (필압 · 드래그 · 리사이즈 · 반투명)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = { "#1e293b": "pen-black", "#1d4ed8": "pen-blue", "#dc2626": "pen-red" };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    // Pointer Events: Apple Pencil 필압 + 터치 + 마우스 지원
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동 구현
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절 구현
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 상단 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

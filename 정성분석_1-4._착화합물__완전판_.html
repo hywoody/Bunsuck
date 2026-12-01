@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 정성분석 1-4. 착화합물 (완전판)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radical {
+      font-size: 1.2em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 700;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 4px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-500 font-medium">정성분석 · 4장 착화합물 / 7장 킬레이트적정</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            정성분석 1-4. 착화합물 (완전판 · 누락 0%)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 진도 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700">
+          📖 1. 술빵 개념 완전정복 (누락 0%)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          ✅ 2. 개념확인 OX · 단답 연습문제 (16문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          📝 3. 단원별 기출문제 (9문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-4-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4-1. 착화합물과 배위수</a>
+        <a href="#sec-4-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4-2. 착화합물의 안정도</a>
+        <a href="#sec-4-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4-3. 착이온 4종류</a>
+        <a href="#sec-4-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4-4. 킬레이트·차폐·응용</a>
+      </div>
+
+      <!-- ==================== Section 4-1. 착화합물 (Complex) ==================== -->
+      <article id="sec-4-1" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4-1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">착화합물 (Complex) — 배위자, 중심금속이온, 배위수와 공간구조</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+          <strong>• 정의:</strong> <strong>배위자 (ligand, 리간드)</strong>가 <strong>중심 금속이온</strong>과 배위결합하여 생성된 배위화합물(coordination compound)을 말합니다.
+        </div>
+
+        <!-- 배위자 vs 중심금속이온 비교표 -->
+        <div class="space-y-2.5">
+          <h3 class="text-base font-extrabold text-indigo-950">1) 배위자 (Ligand) vs 중심금속이온 (Central Metal Ion) 비교</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">구분</th>
+                  <th class="py-2.5 px-3 font-bold w-2/5">배위자 (Ligand)</th>
+                  <th class="py-2.5 px-3 font-bold w-2/5">중심금속이온 (Central Metal Ion)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold bg-slate-50">전자적 특성</td>
+                  <td class="py-2.5 px-3"><strong>비공유 전자쌍 (lone pair electron)</strong> 보유</td>
+                  <td class="py-2.5 px-3"><strong>빈 전자각 (vacant orbital)</strong> 보유</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold bg-slate-50">루이스 산·염기</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">루이스 염기 (Lewis base) · 전자쌍 주개 (donor)</td>
+                  <td class="py-2.5 px-3 font-semibold text-rose-700">루이스 산 (Lewis acid) · 전자쌍 받개 (acceptor)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold bg-slate-50">정의 및 구성</td>
+                  <td class="py-2.5 px-3">착이온 형성 시 전자를 공여하는 작용기를 가진 분자 또는 이온<br><span class="text-xs text-slate-500">주로 5·6·7족 원소 (N, O, F 등)</span></td>
+                  <td class="py-2.5 px-3">착이온 형성 시 배위자의 전자쌍을 받는 금속이온<br><span class="text-xs text-slate-500">주로 전이금속 및 다가 금속이온</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold bg-slate-50">대표 예시</td>
+                  <td class="py-2.5 px-3 space-y-1">
+                    <div>• <strong>분자 배위자</strong>: H<sub>2</sub>O, NH<sub>3</sub>, C<sub>2</sub>H<sub>4</sub>(NH<sub>2</sub>)<sub>2</sub> (에틸렌디아민) 등</div>
+                    <div>• <strong>음이온 배위자</strong>: CN<sup>-</sup>, OH<sup>-</sup>, Ac<sup>-</sup> (아세트산이온), Cl<sup>-</sup>, I<sup>-</sup>, SCN<sup>-</sup> 등</div>
+                  </td>
+                  <td class="py-2.5 px-3">Ag<sup>+</sup>, Cu<sup>2+</sup>, Zn<sup>2+</sup>, Ni<sup>2+</sup>, Fe<sup>2+</sup>, Fe<sup>3+</sup>, Co<sup>2+</sup>, Al<sup>3+</sup> 등</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 단좌 vs 다좌 배위자 -->
+        <div class="grid md:grid-cols-2 gap-3 text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <p class="font-bold text-slate-900">① 단좌배위자 (Monodentate ligand)</p>
+            <p class="text-slate-700 leading-relaxed">하나의 배위자가 <strong>하나의 비공유 전자쌍(lone pair)</strong>을 가지고 중심금속과 1곳에서 결합하는 경우.<br>
+            • 예: H<sub>2</sub>O, NH<sub>3</sub>, CN<sup>-</sup>, Cl<sup>-</sup> 등</p>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-1.5">
+            <p class="font-bold text-indigo-950">② 다좌배위자 (Polydentate ligand)</p>
+            <p class="text-slate-800 leading-relaxed">하나의 배위자가 <strong>두 개 이상의 비공유 전자쌍</strong>을 가진 경우.</p>
+            <ul class="text-xs sm:text-sm text-slate-800 space-y-1 pl-2">
+              <li>• <strong>2좌</strong>: Ethylenediamine (<strong>en</strong>, 에틸렌디아민)</li>
+              <li>• <strong>3좌</strong>: Diethylenetriamine (<strong>dien</strong>, 디에틸렌트리아민)</li>
+              <li>• <strong>4~6좌</strong>: <strong>EDTA</strong> (Ethylenediaminetetraacetic acid, 에틸렌디아민테트라아세트산 — 2개의 N과 4개의 카르복실기 O로 총 <strong>6자리 배위</strong> 가능)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 여러 금속이온과 배위수 및 공간구조 표 -->
+        <div class="space-y-2.5">
+          <h3 class="text-base font-extrabold text-indigo-950">2) 여러 금속이온의 배위수 및 공간구조 (원문 100%)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">배위수</th>
+                  <th class="py-2.5 px-3 font-bold w-1/4">공간구조 (결합 형태)</th>
+                  <th class="py-2.5 px-3 font-bold">해당 중심금속이온</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-indigo-700">배위수 2</td>
+                  <td class="py-2.5 px-3 font-semibold">직선형 결합 (Linear)</td>
+                  <td class="py-2.5 px-3">Ag<sup>+</sup>, Cu<sup>+</sup>, Hg<sup>+</sup></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-indigo-700">배위수 4</td>
+                  <td class="py-2.5 px-3 font-semibold">정사면체 결합 (Tetrahedral)</td>
+                  <td class="py-2.5 px-3">Zn<sup>2+</sup>, Cd<sup>2+</sup>, Hg<sup>2+</sup>, Al<sup>3+</sup></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-indigo-700">배위수 4</td>
+                  <td class="py-2.5 px-3 font-semibold">평면사각형 결합 (Square planar)</td>
+                  <td class="py-2.5 px-3">Cu<sup>2+</sup>, Ni<sup>2+</sup></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-indigo-700">배위수 6</td>
+                  <td class="py-2.5 px-3 font-semibold">팔면체 결합 (Octahedral)</td>
+                  <td class="py-2.5 px-3">Fe<sup>2+</sup>, Fe<sup>3+</sup>, Co<sup>2+</sup>, Co<sup>3+</sup>, Pb<sup>2+</sup>, Pb<sup>4+</sup>, Cr<sup>3+</sup> 등</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 text-xs sm:text-sm text-sky-950">
+            <strong>💡 암기 팁:</strong> 배위수 2는 <strong>+1가(Ag<sup>+</sup>, Cu<sup>+</sup>, Hg<sup>+</sup>)</strong>, 배위수 4 중 평면사각형은 <strong>Cu<sup>2+</sup>, Ni<sup>2+</sup></strong>, 정사면체는 <strong>Zn<sup>2+</sup>, Cd<sup>2+</sup>, Hg<sup>2+</sup>(12족) + Al<sup>3+</sup></strong>, 배위수 6은 <strong>Fe, Co, Pb, Cr</strong>으로 묶어 기억하면 편리합니다.
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG DIAGRAM 1 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. 배위수별 공간구조 (직선형 · 정사면체 · 평면사각형 · 팔면체) 및 5원환 킬레이트 · EDTA 6자리 배위자 구조</p>
+          <svg viewBox="0 0 760 280" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="배위수별 공간구조 및 5원환 킬레이트와 EDTA 6자리 배위자 구조">
+            <!-- 좌측 패널: 배위수별 공간구조 -->
+            <rect x="8" y="8" width="368" height="264" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="192" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">1) 배위수별 공간구조</text>
+
+            <!-- 배위수 2: 직선형 -->
+            <text x="98" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">배위수 2 · 직선형 (180°)</text>
+            <line x1="48" y1="84" x2="148" y2="84" stroke="#475569" stroke-width="2.2"/>
+            <circle cx="98" cy="84" r="13" fill="#4f46e5"/>
+            <text x="98" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">M</text>
+            <circle cx="48" cy="84" r="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="48" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">L</text>
+            <circle cx="148" cy="84" r="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="148" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">L</text>
+
+            <!-- 배위수 4: 정사면체 -->
+            <text x="278" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">배위수 4 · 정사면체 (109.5°)</text>
+            <line x1="278" y1="68" x2="278" y2="96" stroke="#475569" stroke-width="2"/>
+            <line x1="278" y1="96" x2="244" y2="118" stroke="#475569" stroke-width="2.4"/>
+            <line x1="278" y1="96" x2="312" y2="118" stroke="#475569" stroke-width="2.4"/>
+            <line x1="278" y1="96" x2="306" y2="84" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <circle cx="278" cy="96" r="12" fill="#4f46e5"/>
+            <text x="278" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">M</text>
+            <circle cx="278" cy="68" r="8.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="278" y="71.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">L</text>
+            <circle cx="244" cy="118" r="8.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="244" y="121.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">L</text>
+            <circle cx="312" cy="118" r="8.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="312" y="121.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">L</text>
+            <circle cx="308" cy="83" r="8.5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/><text x="308" y="86.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">L</text>
+
+            <!-- 배위수 4: 평면사각형 -->
+            <text x="98" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">배위수 4 · 평면사각형 (90°)</text>
+            <polygon points="58,214 98,192 138,214 98,236" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="58" y1="214" x2="138" y2="214" stroke="#475569" stroke-width="2"/>
+            <line x1="98" y1="192" x2="98" y2="236" stroke="#475569" stroke-width="2"/>
+            <circle cx="98" cy="214" r="12" fill="#4f46e5"/>
+            <text x="98" y="218" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">M</text>
+            <circle cx="58" cy="214" r="8.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="58" y="217.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">L</text>
+            <circle cx="138" cy="214" r="8.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="138" y="217.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">L</text>
+            <circle cx="98" cy="192" r="8.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="98" y="195.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">L</text>
+            <circle cx="98" cy="236" r="8.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="98" y="239.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">L</text>
+
+            <!-- 배위수 6: 팔면체 -->
+            <text x="278" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">배위수 6 · 팔면체 (90°)</text>
+            <polygon points="242,214 278,200 314,214 278,228" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="278" y1="176" x2="278" y2="252" stroke="#475569" stroke-width="2"/>
+            <line x1="242" y1="214" x2="314" y2="214" stroke="#475569" stroke-width="2"/>
+            <line x1="258" y1="204" x2="298" y2="224" stroke="#475569" stroke-width="1.6"/>
+            <circle cx="278" cy="214" r="12" fill="#4f46e5"/>
+            <text x="278" y="218" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">M</text>
+            <circle cx="278" cy="176" r="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="278" y="179" text-anchor="middle" font-size="9" font-weight="700" fill="#312e81">L</text>
+            <circle cx="278" cy="252" r="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="278" y="255" text-anchor="middle" font-size="9" font-weight="700" fill="#312e81">L</text>
+            <circle cx="242" cy="214" r="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="242" y="217" text-anchor="middle" font-size="9" font-weight="700" fill="#312e81">L</text>
+            <circle cx="314" cy="214" r="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="314" y="217" text-anchor="middle" font-size="9" font-weight="700" fill="#312e81">L</text>
+            <circle cx="258" cy="204" r="7.5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/><text x="258" y="207" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">L</text>
+            <circle cx="298" cy="224" r="7.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/><text x="298" y="227" text-anchor="middle" font-size="8.5" font-weight="700" fill="#312e81">L</text>
+
+            <!-- 우측 패널: 5원환 킬레이트 & EDTA 6자리 배위자 -->
+            <rect x="386" y="8" width="366" height="264" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+            <text x="569" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">2) 5원환 킬레이트 &amp; EDTA 6자리 배위자</text>
+
+            <!-- 상단: 5원환 킬레이트 (M-N-C-C-N) -->
+            <text x="569" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">5원환 킬레이트 (에틸렌디아민, 가장 안정)</text>
+            <polygon points="488,92 528,68 584,68 584,116 528,116" fill="#dcfce7" stroke="#10b981" stroke-width="2"/>
+            <circle cx="488" cy="92" r="14" fill="#059669"/><text x="488" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Mⁿ⁺</text>
+            <circle cx="528" cy="68" r="11" fill="#ffffff" stroke="#059669" stroke-width="1.8"/><text x="528" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">N:</text>
+            <circle cx="528" cy="116" r="11" fill="#ffffff" stroke="#059669" stroke-width="1.8"/><text x="528" y="120" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">N:</text>
+            <circle cx="584" cy="68" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/><text x="584" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">CH₂</text>
+            <circle cx="584" cy="116" r="11" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/><text x="584" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">CH₂</text>
+            <text x="660" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">입체장애 최소</text>
+            <text x="660" y="104" text-anchor="middle" font-size="10" fill="#047857">(5원환 고리 형성)</text>
+
+            <!-- 하단: EDTA 6자리 배위자 -->
+            <line x1="402" y1="138" x2="736" y2="138" stroke="#bbf7d0" stroke-width="1.2"/>
+            <text x="569" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">EDTA (Y⁴⁻): 2개 N + 4개 -COO⁻ = 총 6자리 배위 (1:1 결합)</text>
+
+            <!-- EDTA 골격 -->
+            <line x1="504" y1="212" x2="634" y2="212" stroke="#334155" stroke-width="2.2"/>
+            <line x1="504" y1="212" x2="454" y2="180" stroke="#334155" stroke-width="1.8"/>
+            <line x1="504" y1="212" x2="454" y2="244" stroke="#334155" stroke-width="1.8"/>
+            <line x1="634" y1="212" x2="684" y2="180" stroke="#334155" stroke-width="1.8"/>
+            <line x1="634" y1="212" x2="684" y2="244" stroke="#334155" stroke-width="1.8"/>
+
+            <!-- 중앙 CH2-CH2 -->
+            <rect x="536" y="201" width="66" height="22" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="569" y="216" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">CH₂—CH₂</text>
+
+            <!-- 2개 질소 배위자리 강조 -->
+            <circle cx="504" cy="212" r="14" fill="#4f46e5"/>
+            <text x="504" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">N ①</text>
+            <circle cx="634" cy="212" r="14" fill="#4f46e5"/>
+            <text x="634" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">N ②</text>
+
+            <!-- 4개 카르복실기 배위자리 강조 -->
+            <rect x="400" y="166" width="76" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="438" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">③ -COO⁻</text>
+
+            <rect x="400" y="232" width="76" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="438" y="248" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">④ -COO⁻</text>
+
+            <rect x="662" y="166" width="76" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="700" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">⑤ -COO⁻</text>
+
+            <rect x="662" y="232" width="76" height="24" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="700" y="248" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">⑥ -COO⁻</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== Section 4-2. 착화합물의 안정도 ==================== -->
+      <article id="sec-4-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4-2</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">착화합물의 안정도 — 생성상수(<span class="math-var">K</span><sub>f</sub>), 불안정상수(<span class="math-var">K</span><sub>i</sub>), 영향 인자 4가지</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+          <div class="text-center font-bold text-slate-800 text-base">
+            반응식: &nbsp; Ag<sup>+</sup> + 2NH<sub>3</sub> &nbsp;⇌&nbsp; Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>
+          </div>
+          <div class="grid md:grid-cols-2 gap-3">
+            <div class="bg-white border border-indigo-200 rounded-xl p-3.5 text-center space-y-1.5">
+              <p class="text-xs font-bold text-indigo-700">생성상수 (안정도상수, formation constant, <span class="math-var">K</span><sub>f</sub>)</p>
+              <div class="text-base math-eq text-indigo-950">
+                <span class="math-var">K</span><sub>f</sub> =
+                <span class="frac">
+                  <span class="num">[Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>]</span>
+                  <span class="den">[Ag<sup>+</sup>][NH<sub>3</sub>]<sup>2</sup></span>
+                </span>
+              </div>
+            </div>
+            <div class="bg-white border border-rose-200 rounded-xl p-3.5 text-center space-y-1.5">
+              <p class="text-xs font-bold text-rose-700">불안정상수 (해리상수, instability constant, <span class="math-var">K</span><sub>i</sub> 또는 <span class="math-var">K</span><sub>comp</sub>)</p>
+              <div class="text-base math-eq text-rose-950">
+                <span class="math-var">K</span><sub>i</sub> =
+                <span class="frac"><span class="num">1</span><span class="den"><span class="math-var">K</span><sub>f</sub></span></span>
+                =
+                <span class="frac">
+                  <span class="num">[Ag<sup>+</sup>][NH<sub>3</sub>]<sup>2</sup></span>
+                  <span class="den">[Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>]</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>[ &nbsp; ]</strong>: 각 화학종의 평형 몰농도 (mol/L = M)</span>
+            <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>안정도 판단</strong>: <span class="math-var">K</span><sub>f</sub>가 클수록 (= <span class="math-var">K</span><sub>i</sub>가 작을수록) 착화합물이 더 안정함</span>
+          </div>
+        </div>
+
+        <!-- 착이온 안정도 영향 4가지 인자 -->
+        <div class="space-y-2.5 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">착이온의 안정도에 영향을 미치는 4가지 인자</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-slate-900">1) 배위수</p>
+              <p class="text-slate-700 mt-1">배위수가 <strong>클수록</strong> 안정합니다.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-slate-900">2) 전자구조</p>
+              <p class="text-slate-700 mt-1"><strong>비활성기체 전자구조</strong>(안정한 전자배치)에 가까울수록 안정합니다.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-slate-900">3) 전하 (Charge)</p>
+              <p class="text-slate-700 mt-1">중심금속이온의 <strong>전하가 클수록</strong> 안정합니다.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-slate-900">4) 이온반경</p>
+              <p class="text-slate-700 mt-1">중심금속이온의 <strong>이온반경이 작을수록</strong> 안정합니다 (전하밀도 증가).</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== Section 4-3. 착이온의 종류 4가지 ==================== -->
+      <article id="sec-4-3" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4-3</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">착이온의 종류 4가지 — 암민 · 시아노 · 치오 · 할로게노</h2>
+        </div>
+
+        <!-- (1) 암민착이온 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(1) 암민착이온 (Ammine complex ion)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <p><strong>① 1가:</strong> [Cu(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup> (무색/담청색), [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup> (무색) 등<br>
+            <span class="text-indigo-800 font-semibold">※ AgCl을 가장 잘 용해시키는 것: NH<sub>3</sub> (NH<sub>4</sub>OH) &rarr; AgCl과 Hg<sub>2</sub>Cl<sub>2</sub>(원문 HgCl<sub>2</sub> 병기)의 혼합물 분리 등에 사용</span></p>
+            <p><strong>② 2가:</strong> [Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> (무색), [Cd(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> (무색), [Ni(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup> (담청색/청색), [Hg(NH<sub>3</sub>)<sub>2</sub>]<sup>2+</sup>, [Co(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup> (황색) 등</p>
+          </div>
+          <div class="space-y-1.5 text-slate-700">
+            <p class="font-bold text-slate-900">● 암민착이온의 특성 4가지</p>
+            <p><strong>① 산에 의한 분해:</strong> 물에 잘 녹으며 <strong>산에 의해 분해</strong>됩니다 (NH<sub>3</sub>가 H<sup>+</sup>와 반응해 NH<sub>4</sub><sup>+</sup>로 변하면서 평형이 이동하여 해리 촉진).<br>
+            <span class="text-xs text-slate-600">• 예: AgCl 침전을 NH<sub>4</sub>OH를 가해 녹였다가 HNO<sub>3</sub>를 가하면 다시 AgCl 침전 형성.</span></p>
+            <p><strong>② 시아노착이온보다 불안정:</strong> 암민착이온에 KCN을 가하면 치환반응으로 더 안정한 시아노착이온을 형성합니다.<br>
+            <span class="text-xs text-slate-600">• 예: [Ni(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup> + 4CN<sup>-</sup> &rarr; [Ni(CN)<sub>4</sub>]<sup>2-</sup> + 6NH<sub>3</sub></span></p>
+            <p><strong>③ H<sub>2</sub>S에 의한 분해:</strong> H<sub>2</sub>S를 통과시키면 착이온이 분해되어 금속 황화물 침전을 생성합니다.<br>
+            <span class="text-xs text-slate-600">• 예: [Cd(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> + H<sub>2</sub>S &rarr; CdS&darr; + 2NH<sub>4</sub><sup>+</sup> + 2NH<sub>3</sub> &nbsp;/&nbsp; ※ [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>에 H<sub>2</sub>S를 통하면 Ag<sub>2</sub>S 침전.</span></p>
+            <p><strong>④ 원자가(전하):</strong> 배위자인 NH<sub>3</sub>가 중성이므로 암민착이온의 전하는 <strong>중심원소의 원자가와 동일</strong>합니다.</p>
+          </div>
+        </div>
+
+        <!-- (2) 시아노착이온 -->
+        <div class="space-y-2.5 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(2) 시아노착이온 (Cyano complex ion)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/6">금속이온</th>
+                  <th class="py-2.5 px-3 font-bold w-1/4">시아노착이온</th>
+                  <th class="py-2.5 px-3 font-bold">특징 및 응용</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold">Ag(I)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">[Ag(CN)<sub>2</sub>]<sup>-</sup></td>
+                  <td class="py-2.5 px-3">AgX (할로겐화은) 화합물은 KCN 용액에 잘 녹습니다.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold">Cu(I/II)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">[Cu(CN)<sub>2</sub>]<sup>-</sup> / [Cu(CN)<sub>4</sub>]<sup>3-</sup></td>
+                  <td class="py-2.5 px-3">Cu 시아노착이온은 매우 안정하여 모든 Cu 화합물은 KCN에 녹습니다.</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold">Fe(II/III)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">[Fe(CN)<sub>6</sub>]<sup>4-</sup> (황색/청색계열)<br>[Fe(CN)<sub>6</sub>]<sup>3-</sup> (갈색)</td>
+                  <td class="py-2.5 px-3">매우 안정하여 산을 가해도 분해되지 않습니다.<br><strong>※ KCN 중독 시 Fe<sup>2+</sup>를 사용하여 무독성 K<sub>4</sub>[Fe(CN)<sub>6</sub>] 형성 (해독 원리)</strong></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold">Cd(II)</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">[Cd(CN)<sub>4</sub>]<sup>2-</sup></td>
+                  <td class="py-2.5 px-3">H<sub>2</sub>S에 의해 해리하여 <strong>CdS로 침전</strong>합니다. (Cu<sup>2+</sup>는 [Cu(CN)<sub>4</sub>]<sup>3-</sup>로 안정해 침전 안 되므로 <strong>Cu<sup>2+</sup>/Cd<sup>2+</sup> 분리</strong>에 응용!)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- (3) 치오착이온 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(3) 치오착이온 (Thio complex ion)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-2">As(III)</th>
+                  <th class="py-2 px-2">As(V)</th>
+                  <th class="py-2 px-2">Sb(III)</th>
+                  <th class="py-2 px-2">Sb(V)</th>
+                  <th class="py-2 px-2">Sn(IV)</th>
+                  <th class="py-2 px-2">Hg(II)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="font-bold text-indigo-700">
+                  <td class="py-2 px-2">[AsS<sub>3</sub>]<sup>3-</sup></td>
+                  <td class="py-2 px-2">[AsS<sub>4</sub>]<sup>3-</sup></td>
+                  <td class="py-2 px-2">[SbS<sub>3</sub>]<sup>3-</sup></td>
+                  <td class="py-2 px-2">[SbS<sub>4</sub>]<sup>3-</sup></td>
+                  <td class="py-2 px-2">[SnS<sub>3</sub>]<sup>2-</sup></td>
+                  <td class="py-2 px-2">[HgS<sub>2</sub>]<sup>2-</sup></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="space-y-1.5 text-slate-700">
+            <p class="font-bold text-slate-900">● 치오착이온의 특성 3가지</p>
+            <p><strong>① 용해성:</strong> As<sub>2</sub>S<sub>3</sub>, As<sub>2</sub>S<sub>5</sub>, Sb<sub>2</sub>S<sub>3</sub>, Sb<sub>2</sub>S<sub>5</sub>, SnS<sub>2</sub> 등은 Na<sub>2</sub>S, (NH<sub>4</sub>)<sub>2</sub>S에 녹아 치오착이온을 생성합니다. 단, <strong>HgS</strong>는 용해도곱(<span class="math-var">K</span><sub>sp</sub>)이 매우 작아 강염기성 황화물인 <strong>Na<sub>2</sub>S에만 녹습니다</strong>.</p>
+            <p><strong>② SnS의 특이성:</strong> <strong>Sn<sup>2+</sup></strong>는 치오착이온을 형성하지 않으므로 SnS는 Na<sub>2</sub>S에 녹지 않습니다. 단, 다황화물인 <strong>Na<sub>2</sub>S<sub>2</sub>, (NH<sub>4</sub>)<sub>2</sub>S<sub>2</sub></strong>에 의해서는 Sn<sup>2+</sup>가 <strong>Sn<sup>4+</sup>로 산화</strong>되어 [SnS<sub>3</sub>]<sup>2-</sup> 치오착이온을 형성해 녹게 됩니다.<br>
+            <span class="text-xs text-rose-700 font-semibold">※ Na<sub>2</sub>S에 치오착이온을 형성하지 않는 것: SnS, Bi<sub>2</sub>S<sub>3</sub>, Ag<sub>2</sub>S, PbS (및 CuS, CdS)</span></p>
+            <p><strong>③ 산성에서의 분해:</strong> 치오착이온은 산성 용액에서 전리도가 작은 H<sub>2</sub>S 기체를 생성하므로 분해되어 다시 금속 황화물로 침전합니다.<br>
+            <span class="text-xs text-slate-600">• 예: 2[AsS<sub>4</sub>]<sup>3-</sup> + 6H<sup>+</sup> &rarr; As<sub>2</sub>S<sub>5</sub>&darr; + 3H<sub>2</sub>S&uarr; &nbsp;/&nbsp; ※ (NH<sub>4</sub>)<sub>3</sub>AsS<sub>4</sub>에 HCl을 가하면 As<sub>2</sub>S<sub>5</sub>로 침전.</span></p>
+          </div>
+        </div>
+
+        <!-- (4) 할로게노착이온 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-sm text-slate-700">
+          <h3 class="text-base font-extrabold text-indigo-950">(4) 할로게노착이온 (Halogeno complex ion)</h3>
+          <p>• Ag<sup>+</sup>, Hg<sup>2+</sup>, Pb<sup>2+</sup>, Sb<sup>3+</sup>, Sb<sup>5+</sup>, Ni<sup>2+</sup>, Co<sup>2+</sup> 등은 할로겐 이온과 결합하여 착이온을 형성합니다.<br>
+          <span class="text-xs text-indigo-800 font-semibold">※ HgCl<sub>2</sub> 용액에 과량의 KI 시액을 가하면 수용성 [HgI<sub>4</sub>]<sup>2-</sup> 생성.</span></p>
+          <p><strong>① 안정도 순서:</strong> <strong>F<sup>-</sup> ≫ I<sup>-</sup> &gt; Br<sup>-</sup> &gt; Cl<sup>-</sup></strong> 순으로 형성상수가 크고 안정합니다. 특히 F<sup>-</sup> 착이온은 매우 안정하여 여러 금속이온의 <strong>가림제(masking agent)</strong>로 사용됩니다 (예: Al<sup>3+</sup>, Fe<sup>3+</sup> &rarr; [AlF<sub>6</sub>]<sup>3-</sup>, [FeF<sub>6</sub>]<sup>3-</sup>로 차폐).</p>
+          <p><strong>② 대표 검출 시약 3종:</strong> <strong>네슬러 시약</strong> (Nessler's reagent, K<sub>2</sub>[HgI<sub>4</sub>] 알칼리성), <strong>마이어 시약</strong> (Mayer's reagent, K<sub>2</sub>[HgI<sub>4</sub>]), <strong>드라겐도르프 시약</strong> (Dragendorff's reagent, K[BiI<sub>4</sub>] 등)은 모두 <strong>요오드의 할로게노 착화합물</strong>로 NH<sub>3</sub>(암모니아), 알칼로이드 등 염기성 화합물을 검출하는 데 사용합니다.</p>
+        </div>
+      </article>
+
+      <!-- ==================== Section 4-4. 킬레이트, 차폐·탈폐, 응용 ==================== -->
+      <article id="sec-4-4" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4-4</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">킬레이트 (Chelate), 차폐·탈폐, 응용 및 EDTA 적정곡선</h2>
+        </div>
+
+        <!-- (1) 정의 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm text-slate-700">
+          <h3 class="text-base font-extrabold text-indigo-950">(1) 킬레이트 (Chelate)의 정의 및 용어</h3>
+          <p>배위자가 중심 금속 원소와 <strong>두 곳 이상에서 결합</strong>하여 생성된 <strong>환상(고리 모양, 環狀)</strong>의 착화합물입니다.</p>
+          <ul class="space-y-1 pl-2 text-xs sm:text-sm">
+            <li><strong>1) 다좌배위자:</strong> 2자리 이상의 배위기를 갖는 배위자의 총칭</li>
+            <li><strong>2) 킬레이트 시약:</strong> 킬레이트를 형성하는 배위자(여러 자리 배위자)</li>
+            <li><strong>3) 혼합킬레이트:</strong> 하나의 금속에 서로 다른 배위자가 결합하여 생성된 킬레이트 화합물</li>
+            <li><strong>4) EDTA (Ethylenediaminetetraacetic acid):</strong> <strong>6자리 배위자</strong>로 금속이온과 결합력이 매우 커 전하와 무관하게 항상 <strong>1 : 1 몰비</strong>로 반응하며 킬레이트 적정에 널리 이용</li>
+          </ul>
+        </div>
+
+        <!-- (2) 킬레이트 안정성 6가지 -->
+        <div class="space-y-2.5 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(2) 킬레이트 안정성 6가지</h3>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              <p><strong>1) 고리 크기:</strong> <strong>5원환</strong>에서 입체장애가 가장 적어 제일 안정합니다 (4원환은 입체장애는 덜하나 고리 자체의 각 뒤틀림 strain이 커서 덜 안정).</p>
+              <p><strong>2) 배위기의 염기성:</strong> <strong>강할수록</strong> 안정합니다 (중심 금속원소가 루이스 산이기 때문).</p>
+              <p><strong>3) 배위기의 수:</strong> 같은 계열의 화합물이면 분자 내 <strong>배위기 수가 많을수록</strong> 더 안정합니다 (킬레이트 효과, 엔트로피 증가).</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
+              <p><strong>4) 입체장애:</strong> 배위자의 입체 구조상 <strong>입체장애가 적을수록</strong> 더 안정합니다.</p>
+              <p><strong>5) 공명효과:</strong> 킬레이트 환 내 공명이 일어날 수 있는 <strong>공액 이중결합</strong>이 있으면 더욱 안정합니다.</p>
+              <p><strong>6) 용해성:</strong> 킬레이트 시약 자체의 관능기나 결합 상태는 킬레이트 화합물의 용해성과 직접 관련됩니다.<br>
+              <span class="text-indigo-800 font-semibold">※ 킬레이트에 전하가 남아 있거나 배위자의 배위기가 금속 배위수보다 많을 때 수용성이 됩니다.</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- (3) 차폐와 탈폐 -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-amber-950 text-base">1) 차폐 (Masking, 가림) — 실례 4가지</h3>
+            <p class="text-xs sm:text-sm text-slate-800">여러 성분이 공존하는 계에서 방해가 되는 성분을 착화합물로 만들어 분석에 방해가 되지 않도록 가리는 것. 친수성이며 안정한 킬레이트 화합물을 생성하는 시약은 가림제(masking agent)로 사용 가능합니다.</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-800 pl-1">
+              <li><strong>i)</strong> Cu<sup>2+</sup>, Ni<sup>2+</sup> 공존 시 <strong>주석산((CHOHCOOH)<sub>2</sub>)</strong>을 가해 Cu<sup>2+</sup>를 착이온으로 은폐 후 NaOH를 가해 Ni(OH)<sub>2</sub> 수산화물 침전 (※ 주석산은 펠링시약에도 응용).</li>
+              <li><strong>ii)</strong> 합성세제 중의 <strong>diphosphoric acid (피로인산)</strong>가 물속의 Ca<sup>2+</sup>, Mg<sup>2+</sup>와 킬레이트 형성(연수화).</li>
+              <li><strong>iii)</strong> Mg<sup>2+</sup>, Al<sup>3+</sup> 공존 용액에 <strong>F<sup>-</sup></strong>를 가하면 Al<sup>3+</sup>는 [AlF<sub>6</sub>]<sup>3-</sup> 착이온으로 차폐되고 Mg<sup>2+</sup>만 EDTA로 적정.</li>
+              <li><strong>iv)</strong> Cu<sup>2+</sup>, Cd<sup>2+</sup> 공존 시 <strong>CN<sup>-</sup></strong>를 가한 후 H<sub>2</sub>S 통과 시 Cu<sup>2+</sup>는 매우 안정한 [Cu(CN)<sub>4</sub>]<sup>3-</sup>로 남아 있고 Cd<sup>2+</sup>만 CdS로 침전.</li>
+            </ul>
+          </div>
+
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-emerald-950 text-base">2) 탈폐 (Demasking, 벗김)</h3>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+              차폐되었던 금속이온을 <strong>pH 변화, 치환반응, 가림제 파괴</strong> 등을 통해 다시 유리시켜 적정·분석할 수 있게 되돌리는 조작입니다.<br>
+              • <strong>예:</strong> [Zn(CN)<sub>4</sub>]<sup>2-</sup>로 차폐된 아연 착물에 <strong>포름알데히드(HCHO)</strong>나 <strong>클로랄</strong>을 가해 CN<sup>-</sup>을 제거하여 Zn<sup>2+</sup>를 탈폐시킵니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- (4) 킬레이트 시약의 응용 5가지 -->
+        <div class="space-y-2.5 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(4) 킬레이트 시약의 응용 5가지 (원문 100%)</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <p><strong>1) Dimethylglyoxime (DMG):</strong> 중성 및 알칼리성에서 <strong>Ni<sup>2+</sup></strong>와 반응해 Ni(dimethylglyoxime)<sub>2</sub> <strong>홍색(적색) 침전</strong>.</p>
+            <p><strong>2) Benzoinoxime (α-benzoinoxime):</strong> <strong>Cu<sup>2+</sup></strong>와 적색(녹색/적색) 침전 &rarr; 구리 정성·정량에 이용.</p>
+            <p><strong>3) Ethylenediamine / Dimethylenediamine:</strong> <strong>Cu<sup>2+</sup></strong> 확인시약.</p>
+            <p><strong>4) α-Nitroso-β-naphthol:</strong> <strong>Co<sup>2+</sup></strong> 확인시약.</p>
+            <p><strong>5) Dimercaprol (BAL, British Anti-Lewisite):</strong> <strong>비소(As), 수은(Hg)</strong> 등 중금속과 안정한 수용성 착화합물을 형성해 빨리 배설시키는 중금속 해독제.</p>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG DIAGRAM 2: 금속이온(M)-EDTA 킬레이트 적정곡선 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. 금속이온(M) - EDTA 킬레이트 적정곡선 (<span class="math-var">K</span><sub>MY</sub> 크기에 따른 pM 변화 및 3개 구간 해석)</p>
+          <svg viewBox="0 0 720 300" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="금속이온과 EDTA 킬레이트 적정곡선">
+            <!-- 배경 -->
+            <rect x="65" y="25" width="445" height="215" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+            <!-- 당량점 수직선 (x=285) -->
+            <line x1="285" y1="25" x2="285" y2="240" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="285" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">당량점 (Equivalence Point)</text>
+
+            <!-- 곡선 1: 큰 K_MY (예: log K_MY = 16, 진한 인디고) -->
+            <path d="M 75 215 C 160 212, 240 205, 276 185 C 283 175, 285 110, 285 95 C 285 78, 290 58, 308 50 C 360 40, 440 36, 495 34" fill="none" stroke="#4338ca" stroke-width="3.2"/>
+
+            <!-- 곡선 2: 작은 K_MY (예: log K_MY = 10, 주황 점선) -->
+            <path d="M 75 215 C 160 212, 240 205, 276 185 C 282 175, 285 152, 285 142 C 285 132, 294 118, 315 112 C 365 104, 440 100, 495 98" fill="none" stroke="#d97706" stroke-width="2.8" stroke-dasharray="6 3"/>
+
+            <!-- 당량점 점 표시 -->
+            <circle cx="285" cy="95" r="5" fill="#4338ca"/>
+            <circle cx="285" cy="142" r="5" fill="#d97706"/>
+
+            <!-- 곡선 라벨 -->
+            <text x="395" y="54" font-size="11.5" font-weight="800" fill="#312e81">큰 K_MY (예: log K_MY = 16)</text>
+            <text x="395" y="118" font-size="11.5" font-weight="800" fill="#b45309">작은 K_MY (예: log K_MY = 10)</text>
+
+            <!-- 좌표축 -->
+            <line x1="65" y1="240" x2="515" y2="240" stroke="#334155" stroke-width="2"/>
+            <line x1="65" y1="20" x2="65" y2="240" stroke="#334155" stroke-width="2"/>
+
+            <!-- 축 라벨 -->
+            <text x="24" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b" transform="rotate(-90 24 132)">pM = -log [M]</text>
+            <text x="285" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">당량점 부피</text>
+            <text x="285" y="282" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">EDTA 표준액 적가 부피 (mL) &rarr;</text>
+
+            <!-- 우측 3개 구간 해석 박스 -->
+            <rect x="524" y="25" width="188" height="66" rx="8" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/>
+            <text x="534" y="43" font-size="11" font-weight="800" fill="#312e81">① 당량점 이전</text>
+            <text x="534" y="59" font-size="10" fill="#3730a3">K_MY와 무관하게 남은</text>
+            <text x="534" y="74" font-size="10" fill="#3730a3">금속이온 농도로 pM 결정</text>
+
+            <rect x="524" y="100" width="188" height="66" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.2"/>
+            <text x="534" y="118" font-size="11" font-weight="800" fill="#065f46">② 당량점</text>
+            <text x="534" y="134" font-size="10" fill="#047857">[M] = √(C / 2K_MY)</text>
+            <text x="534" y="149" font-size="10" fill="#047857">→ K_MY 클수록 pM 커짐</text>
+
+            <rect x="524" y="175" width="188" height="65" rx="8" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.2"/>
+            <text x="534" y="193" font-size="11" font-weight="800" fill="#92400e">③ 당량점 이후</text>
+            <text x="534" y="209" font-size="10" fill="#78350f">[M] = a / (K_MY·(b-a))</text>
+            <text x="534" y="224" font-size="10" fill="#78350f">→ K_MY 클수록 pM·비약 큼</text>
+          </svg>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 개념확인 OX 연습문제 16문항 풀기 &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 개념확인 OX · 단답 연습문제 (16문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 9문항 풀기 &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (9문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 개념확인 OX · 단답 연습문제 (16문항 전체)
+    // =========================================================================
+    const practiceQuestions = [
+      {
+        id: "요약집 1-23",
+        type: "OX",
+        question: "양성자성 용매(protic solvent)는 킬레이트 효과(chelate effect), 가리움 효과(masking effect)를 갖는다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "양성자성 용매가 갖는 고유 성질은 <strong>자기해리(자체이온화)</strong>와 <strong>수평화 효과(leveling effect)</strong>입니다."
+      },
+      {
+        id: "연습 Q2",
+        type: "OX",
+        question: "착화합물 형성 시 배위자(ligand)는 루이스 염기(전자쌍 주개)로, 중심금속이온은 루이스 산(전자쌍 받개)으로 작용한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "배위자는 비공유 전자쌍을 제공하는 루이스 염기(전자쌍 주개)이고, 중심금속이온은 빈 전자각에 전자쌍을 받는 루이스 산(전자쌍 받개)입니다."
+      },
+      {
+        id: "연습 Q3",
+        type: "OX",
+        question: "Ag<sup>+</sup>, Cu<sup>+</sup>, Hg<sup>+</sup>는 일반적으로 배위수 2의 직선형 결합을 이루며, Fe<sup>2+</sup>, Fe<sup>3+</sup>, Co<sup>3+</sup>는 배위수 6의 팔면체 결합을 이룬다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "Ag<sup>+</sup>, Cu<sup>+</sup>, Hg<sup>+</sup>는 배위수 2(직선형), Fe<sup>2+</sup>, Fe<sup>3+</sup>, Co<sup>2+</sup>, Co<sup>3+</sup>, Pb<sup>2+</sup>, Pb<sup>4+</sup>, Cr<sup>3+</sup> 등은 배위수 6(팔면체) 결합을 이룹니다."
+      },
+      {
+        id: "연습 Q4",
+        type: "OX",
+        question: "착이온의 생성상수(<span class='math-var'>K</span><sub>f</sub>)가 클수록, 불안정상수(<span class='math-var'>K</span><sub>i</sub>)가 작을수록 착화합물은 더 안정하다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "<span class='math-var'>K</span><sub>i</sub> = 1 / <span class='math-var'>K</span><sub>f</sub> 관계이므로 생성상수(<span class='math-var'>K</span><sub>f</sub>)가 크고 불안정상수(<span class='math-var'>K</span><sub>i</sub>)가 작을수록 착이온이 해리되지 않고 안정합니다."
+      },
+      {
+        id: "연습 Q5",
+        type: "OX",
+        question: "중심금속이온의 전하(charge)가 크고 이온반경이 클수록 착이온의 안정도가 증가한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "중심금속이온의 전하가 클수록, 그리고 <strong>이온반경이 작을수록</strong>(전하밀도가 커지므로) 착이온의 안정도가 증가합니다."
+      },
+      {
+        id: "연습 Q6",
+        type: "OX",
+        question: "AgCl 침전을 NH<sub>4</sub>OH(NH<sub>3</sub>)를 가해 [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>로 녹인 뒤 질산(HNO<sub>3</sub>)을 가하면 암민착이온이 분해되어 다시 AgCl 침전이 형성된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "암민착이온은 산(HNO<sub>3</sub>)을 가하면 NH<sub>3</sub>가 H<sup>+</sup>와 결합해 NH<sub>4</sub><sup>+</sup>로 변하면서 착이온이 분해되어 유리된 Ag<sup>+</sup>가 Cl<sup>-</sup>와 다시 AgCl 침전을 형성합니다."
+      },
+      {
+        id: "연습 Q7",
+        type: "OX",
+        question: "암민착이온은 일반적으로 시아노착이온보다 안정하여, 시아노착이온 용액에 NH<sub>3</sub>를 가하면 암민착이온으로 치환된다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "반대입니다. 일반적으로 <strong>시아노착이온이 암민착이온보다 더 안정</strong>하므로, 암민착이온에 KCN을 가하면 치환반응으로 시아노착이온이 형성됩니다."
+      },
+      {
+        id: "연습 Q8",
+        type: "OX",
+        question: "Cu<sup>2+</sup>와 Cd<sup>2+</sup>가 공존하는 용액에 CN<sup>-</sup>를 가한 뒤 H<sub>2</sub>S를 통과시키면 [Cu(CN)<sub>4</sub>]<sup>3-</sup>는 안정하여 침전하지 않고, Cd<sup>2+</sup>만 CdS로 침전한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "[Cu(CN)<sub>4</sub>]<sup>3-</sup>는 매우 안정해 H<sub>2</sub>S를 통과시켜도 침전하지 않지만, [Cd(CN)<sub>4</sub>]<sup>2-</sup>는 해리하여 CdS로 침전하므로 Cu<sup>2+</sup>/Cd<sup>2+</sup> 분리에 이용합니다."
+      },
+      {
+        id: "연습 Q9",
+        type: "OX",
+        question: "SnS는 Na<sub>2</sub>S 용액에 쉽게 녹아 [SnS<sub>3</sub>]<sup>2-</sup> 치오착이온을 형성한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "Sn<sup>2+</sup>는 치오착이온을 형성하지 않으므로 SnS는 Na<sub>2</sub>S에 녹지 않습니다. 다황화물인 <strong>Na<sub>2</sub>S<sub>2</sub>나 (NH<sub>4</sub>)<sub>2</sub>S<sub>2</sub></strong>를 가해 Sn<sup>4+</sup>로 산화시켜야 [SnS<sub>3</sub>]<sup>2-</sup>로 녹습니다."
+      },
+      {
+        id: "연습 Q10",
+        type: "OX",
+        question: "HgS는 용해도곱이 매우 작아 (NH<sub>4</sub>)<sub>2</sub>S에는 녹지 않고 Na<sub>2</sub>S에만 녹아 [HgS<sub>2</sub>]<sup>2-</sup> 치오착이온을 형성한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "HgS는 용해도곱(<span class='math-var'>K</span><sub>sp</sub>)이 극히 작아 강염기성 황화물인 Na<sub>2</sub>S에만 녹아 [HgS<sub>2</sub>]<sup>2-</sup>를 형성합니다."
+      },
+      {
+        id: "연습 Q11",
+        type: "OX",
+        question: "할로게노착이온의 안정도는 Cl<sup>-</sup> &gt; Br<sup>-</sup> &gt; I<sup>-</sup> &gt; F<sup>-</sup> 순으로 크다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "할로게노착이온의 안정도는 <strong>F<sup>-</sup> ≫ I<sup>-</sup> &gt; Br<sup>-</sup> &gt; Cl<sup>-</sup></strong> 순으로 형성상수가 크고 안정합니다."
+      },
+      {
+        id: "연습 Q12",
+        type: "OX",
+        question: "네슬러 시약, 마이어 시약, 드라겐도르프 시약은 모두 요오드의 할로게노 착화합물로 암모니아나 알칼로이드 등 염기성 화합물 검출에 사용된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "네슬러(K<sub>2</sub>[HgI<sub>4</sub>] 알칼리성), 마이어(K<sub>2</sub>[HgI<sub>4</sub>]), 드라겐도르프(K[BiI<sub>4</sub>]) 시약은 모두 요오드 할로게노 착화합물입니다."
+      },
+      {
+        id: "연습 Q13",
+        type: "OX",
+        question: "킬레이트 화합물은 4원환일 때 입체장애가 가장 적어 5원환보다 더 안정하다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "<strong>5원환</strong>일 때 입체장애가 가장 적어 제일 안정합니다. 4원환은 고리 자체의 각 뒤틀림(ring strain)이 커서 덜 안정합니다."
+      },
+      {
+        id: "연습 Q14",
+        type: "OX",
+        question: "Mg<sup>2+</sup>와 Al<sup>3+</sup>가 공존하는 용액에서 F<sup>-</sup>를 가하면 Al<sup>3+</sup>가 [AlF<sub>6</sub>]<sup>3-</sup>로 차폐되어 Mg<sup>2+</sup>만 EDTA로 선택적 적정이 가능하다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "F<sup>-</sup>는 Al<sup>3+</sup>와 매우 안정한 [AlF<sub>6</sub>]<sup>3-</sup> 착이온을 형성하여 차폐(masking)하므로 Mg<sup>2+</sup>만 선택적으로 EDTA 적정할 수 있습니다."
+      },
+      {
+        id: "연습 Q15",
+        type: "OX",
+        question: "Dimethylglyoxime(DMG)은 중성 및 알칼리성에서 Ni<sup>2+</sup>와 반응하여 홍색 침전을 형성하며, Dimercaprol(BAL)은 비소·수은 등 중금속 해독제로 사용된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "DMG는 Ni<sup>2+</sup>와 홍색(적색) 침전을 형성하고, BAL(Dimercaprol)은 비소(As)·수은(Hg) 등 중금속과 수용성 착화합물을 형성해 배설시키는 해독제입니다."
+      },
+      {
+        id: "연습 Q16",
+        type: "OX",
+        question: "킬레이트 화합물에 전하가 남아 있거나 배위자의 배위기 수가 금속의 배위수보다 많을 때 수용성이 된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "킬레이트에 전하가 남아 있거나 배위자의 배위기가 금속의 배위수보다 많아 극성 작용기가 남을 때 수용성이 됩니다."
+      }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 전체 (7장 착화합물·킬레이트적정, 9문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2015 1차 모평 3번",
+        type: "MC",
+        question: "금속이온과 EDTA의 킬레이트 적정곡선에 대한 설명으로 옳은 것은? (단, <span class='math-var'>K</span><sub>MY</sub>는 금속-EDTA의 킬레이트 안정도 상수를 의미한다.)",
+        options: [
+          "① 당량점 이후에는 <span class='math-var'>K</span><sub>MY</sub> 값이 클수록 pM 값이 커진다.",
+          "② 당량점 이전의 pM 값은 <span class='math-var'>K</span><sub>MY</sub> 값이 작으면 커진다.",
+          "③ 당량점의 pM 값은 <span class='math-var'>K</span><sub>MY</sub> 값이 크면 작아진다.",
+          "④ <span class='math-var'>K</span><sub>MY</sub> 값에 관계없이 일정한 pM 값의 비약 구간을 갖는다.",
+          "⑤ 적정곡선의 X축은 pM 값을 나타낸다."
+        ],
+        answer: 0,
+        explanation: "① 당량점 이후 [M] = <span class='math-var'>a</span> / (<span class='math-var'>K</span><sub>MY</sub>·(<span class='math-var'>b</span>-<span class='math-var'>a</span>))이므로 <span class='math-var'>K</span><sub>MY</sub>가 클수록 [M]이 작아지고 pM(= -log[M])은 커집니다(O).<br>② 당량점 이전 pM은 <span class='math-var'>K</span><sub>MY</sub>와 무관하게 남은 금속이온 농도로 결정됩니다.<br>③ 당량점에서는 [M] = &radic;(<span class='math-var'>C</span> / 2<span class='math-var'>K</span><sub>MY</sub>)이므로 <span class='math-var'>K</span><sub>MY</sub>가 클수록 [M]이 작아지고 pM은 커집니다.<br>④ <span class='math-var'>K</span><sub>MY</sub>가 클수록 pM 비약 구간이 커집니다.<br>⑤ X축은 EDTA 표준액 적가 부피, Y축이 pM입니다."
+      },
+      {
+        id: "67회 3번",
+        type: "MC",
+        question: "Zn<sup>2+</sup>를 EDTA로 적정할 때 암모늄염을 첨가하는 이유는?",
+        options: [
+          "① 표준용액 증발방지",
+          "② EDTA 분해 방지",
+          "③ EDTA 용해도 감소",
+          "④ 아연이온 산화방지",
+          "⑤ 아연이온 침전억제"
+        ],
+        answer: 4,
+        explanation: "높은 pH(염기성)에서 Zn<sup>2+</sup>는 가수분해되어 Zn(OH)<sub>2</sub> 수산화물 침전을 형성할 수 있습니다. 암모늄염(NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup> 완충액)을 첨가하면 아연이온이 수용성 암민착이온 [Zn(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>를 형성(보조착화제/차폐)하여 <strong>침전을 억제</strong>합니다."
+      },
+      {
+        id: "68회 1번",
+        type: "MC",
+        question: "[Ag<sup>+</sup>] = 0.01 mol/L인 용액에 KCN을 넣어 평형 시 [CN<sup>-</sup>] = 0.1 mol/L가 되게 하였다. 이때 Ag<sup>+</sup>의 농도(mol/L)는? (단, [Ag(CN)<sub>2</sub>]<sup>-</sup>의 <span class='math-var'>K</span><sub>f</sub> = 1.0 &times; 10<sup>21</sup>이다.)",
+        options: [
+          "① 2.0 &times; 10<sup>-21</sup>",
+          "② 1.0 &times; 10<sup>-20</sup>",
+          "③ 1.0 &times; 10<sup>-18</sup>",
+          "④ 1.0 &times; 10<sup>-19</sup>",
+          "⑤ 1.0 &times; 10<sup>-21</sup>"
+        ],
+        answer: 4,
+        explanation: "<span class='math-var'>K</span><sub>f</sub> = [[Ag(CN)<sub>2</sub>]<sup>-</sup>] / ([Ag<sup>+</sup>][CN<sup>-</sup>]<sup>2</sup>) = 1.0 &times; 10<sup>21</sup>.<br><span class='math-var'>K</span><sub>f</sub>가 매우 크므로 거의 모든 Ag<sup>+</sup>가 착이온을 형성하여 [[Ag(CN)<sub>2</sub>]<sup>-</sup>] &approx; 0.01 mol/L.<br>따라서 [Ag<sup>+</sup>] = 0.01 / (1.0 &times; 10<sup>21</sup> &times; 0.1<sup>2</sup>) = 0.01 / (1.0 &times; 10<sup>21</sup> &times; 0.01) = <strong>1.0 &times; 10<sup>-21</sup> mol/L</strong>입니다."
+      },
+      {
+        id: "69회 3번",
+        type: "MC",
+        question: "킬레이트 적정법으로 물의 총 경도를 측정하려고 한다. 적합한 지시약은?",
+        options: [
+          "① Dithizone",
+          "② Potassium cyanide",
+          "③ EBT (Eriochrome black T)",
+          "④ NN",
+          "⑤ Cu-PAN"
+        ],
+        answer: 2,
+        explanation: "물의 총 경도(Ca<sup>2+</sup> + Mg<sup>2+</sup> 합계)는 pH 10 암모니아 완충액에서 금속지시약 <strong>EBT (Eriochrome Black T)</strong>를 사용하여 EDTA 표준액으로 직접 적정합니다."
+      },
+      {
+        id: "70회 5번",
+        type: "MC",
+        question: "EDTA를 표준액으로 하여 정량분석할 수 있는 약물은?",
+        options: [
+          "① 티오테파",
+          "② 텔미사르탄",
+          "③ 판토테산칼슘",
+          "④ 퀴닌황산염수화물",
+          "⑤ 클로르페니라민말레산염"
+        ],
+        answer: 2,
+        explanation: "EDTA 킬레이트 적정법은 금속이온을 함유한 의약품 정량에 사용됩니다. 보기 중 금속이온(Ca<sup>2+</sup>)을 포함한 약물은 <strong>판토테산칼슘</strong>입니다."
+      },
+      {
+        id: "74회 3번",
+        type: "MC",
+        question: "아트로핀황산염 주사액의 확인시험을 위하여 검액을 박층 크로마토그래프법으로 전개시키고 나서 분리된 반점을 확인하기 위하여 드라겐도르프시액을 분무한다. 드라겐도르프시액의 화학종은?",
+        options: [
+          "① 티오(thio) 착이온",
+          "② 시아노(cyano) 착이온",
+          "③ 암민(ammine) 착이온",
+          "④ 할로게노(halogeno) 착이온",
+          "⑤ 티오시아나토(thiocyanato) 착이온"
+        ],
+        answer: 3,
+        explanation: "드라겐도르프 시약(Dragendorff's reagent)은 K[BiI<sub>4</sub>] 등의 요오드(I<sup>-</sup>) 착화합물로 <strong>할로게노(halogeno) 착이온</strong>에 속합니다."
+      },
+      {
+        id: "74회 4번",
+        type: "MC",
+        question: "건조수산화알루미늄겔을 정량할 때, 0.05 mol/L EDTA 1 mL에 대응하는 Al<sub>2</sub>O<sub>3</sub>(분자량 102)의 양(mg)은?",
+        options: [
+          "① 12.55 &times; 10<sup>-3</sup>",
+          "② 25.10 &times; 10<sup>-3</sup>",
+          "③ 2.55",
+          "④ 5.10",
+          "⑤ 10.2"
+        ],
+        answer: 2,
+        explanation: "EDTA는 금속이온(Al<sup>3+</sup>)과 항상 1 : 1 몰비로 반응합니다. Al<sub>2</sub>O<sub>3</sub> 1몰에는 Al<sup>3+</sup>가 2몰 포함되므로 <strong>2 EDTA : 1 Al<sub>2</sub>O<sub>3</sub></strong>입니다.<br>0.05 mol/L EDTA 1 mL = 0.05 mmol EDTA &rarr; 대응하는 Al<sub>2</sub>O<sub>3</sub> = 0.05 / 2 = 0.025 mmol.<br>질량 = 0.025 mmol &times; 102 mg/mmol = <strong>2.55 mg</strong>입니다."
+      },
+      {
+        id: "75회 3번",
+        type: "MC",
+        question: "점안제 성분인 AgNO<sub>3</sub> 0.060 mol에 Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> 0.32 mol을 넣고 물에 녹여 1 L로 하였다. 이 용액 중 Ag<sup>+</sup>의 농도(mol/L)는? (단, [Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub>]<sup>3-</sup>의 <span class='math-var'>K</span><sub>f</sub> = 1.0 &times; 10<sup>21</sup>이다.)",
+        options: [
+          "① 6.7 &times; 10<sup>-25</sup>",
+          "② 3.0 &times; 10<sup>-23</sup>",
+          "③ 6.7 &times; 10<sup>-22</sup>",
+          "④ 1.5 &times; 10<sup>-21</sup>",
+          "⑤ 3.0 &times; 10<sup>-21</sup>"
+        ],
+        answer: 3,
+        explanation: "반응식: Ag<sup>+</sup> + 2S<sub>2</sub>O<sub>3</sub><sup>2-</sup> &rightleftharpoons; [Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub>]<sup>3-</sup>.<br><span class='math-var'>K</span><sub>f</sub>가 매우 크므로 거의 모든 Ag<sup>+</sup>(0.060 mol)가 착이온 형성 &rarr; [[Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub>]<sup>3-</sup>] &approx; 0.060 M.<br>남은 [S<sub>2</sub>O<sub>3</sub><sup>2-</sup>] = 0.32 - 2(0.060) = 0.20 M.<br>따라서 [Ag<sup>+</sup>] = 0.060 / (1.0 &times; 10<sup>21</sup> &times; 0.20<sup>2</sup>) = 0.060 / (0.04 &times; 10<sup>21</sup>) = <strong>1.5 &times; 10<sup>-21</sup> mol/L</strong>입니다."
+      },
+      {
+        id: "77회 6번",
+        type: "MC",
+        question: "다음은 대한민국약전에 수재된 아스피린알루미늄 중 알루미늄을 정량하는 시험 조건의 일부와 시험 결과이다. 시료 중 알루미늄의 함량(%)은? (단, 알루미늄의 원자량은 27이다.)<br><span class='text-xs sm:text-sm font-normal text-slate-600 block mt-2 bg-slate-50 p-3 rounded-lg border border-slate-200'>[시험 조건] 시료량: 400 mg / 지시약: Cu-PAN 시액 / 표준액: 0.05 mol/L 에틸렌디아민테트라아세트산이나트륨액<br>[시험 결과] 표준액 소비량: 20 mL</span>",
+        options: ["① 2.70", "② 4.05", "③ 5.40", "④ 6.75", "⑤ 8.10"],
+        answer: 3,
+        explanation: "EDTA와 Al<sup>3+</sup>는 1 : 1 몰비로 반응합니다.<br>소비된 EDTA 몰수 = 0.05 mmol/mL &times; 20 mL = 1.0 mmol = Al<sup>3+</sup> 몰수.<br>Al 질량 = 1.0 mmol &times; 27 mg/mmol = 27 mg.<br>함량(%) = (27 mg / 400 mg) &times; 100 = <strong>6.75%</strong>입니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_qual_1_4_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_qual_1_4_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-700">풀이 <strong class="text-indigo-700">${answered}/${grandTotal}</strong></span>
+          <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-md font-bold">정답률 ${accuracy}%</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">
+            진도 초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 보기 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 보기 (${wrongCount})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체 보기'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 연습장 (필압 · 드래그 · 리사이즈 · 하단도킹)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = { "#1e293b": "pen-black", "#1d4ed8": "pen-blue", "#dc2626": "pen-red" };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

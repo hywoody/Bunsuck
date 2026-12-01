@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 2-8. 질량분석법 (MS) 및 응용 (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML/CSS 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 진도판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 13-8·13-9 · 요약집 16장 (21문항) · 단원별 기출 (7문항)</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            2-8. 질량분석법 (MS) 및 응용
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 전체 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-indigo-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📘 술빵 개념 완전정복
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✏️ 요약집 연습문제 (21)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 단원별 기출문제 (7)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">1. 개요·장치 (13-8)</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2. 시료도입·이온화법</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3. 질량분석관 6종</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4. 분자식·동위원소</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5. MS/MS·주사방식·연계 (13-9)</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 개요 및 장치 순서 (13-8) ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">1. 개요 · 장치</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">질량분석법 (MS, Mass Spectrometry) 개요 및 장치 5단계</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <p><strong>1) 정의:</strong> <strong>고진공</strong> 속에서 원자 및 분자를 이온화시켜 하전된 기체상 입자(기체이온)에 대한 <strong>질량 대 전하비 (<span class="math-var">m/z</span>, mass-to-charge ratio)</strong>를 측정하는 방법입니다.</p>
+            <p><strong>2) 응용:</strong> 정성 및 정량분석, 화합물의 화학구조 규명.</p>
+          </div>
+          <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2.5 text-slate-800">
+            <p><strong>3) 전자증폭 검출기 (Electron Multiplier):</strong></p>
+            <p class="text-xs sm:text-sm">① 여러 개의 <strong>다이노드 (dynode)</strong>를 연속 연결하여 사용합니다.</p>
+            <p class="text-xs sm:text-sm">② 이온 한 개당 다수의 전자(술빵 원문 표기: 10개, 실제 다단 증폭 시 10<sup>6</sup>개 수준)를 발생시켜 극미량의 이온 신호를 크게 증폭합니다.</p>
+          </div>
+        </div>
+
+        <!-- 장치 5단계 순서 -->
+        <div class="bg-slate-900 text-white rounded-xl p-3.5 text-center text-xs sm:text-sm font-extrabold tracking-wide">
+          ① 시료도입부 &nbsp;→&nbsp; ② 이온화부 &nbsp;→&nbsp; ③ 질량분석관 &nbsp;→&nbsp; ④ 이온검출부 &nbsp;→&nbsp; ⑤ 이온기록부
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs text-slate-700">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="font-bold text-indigo-900">1) 시료도입부</p>
+            <p class="mt-1">시료를 이온화부로 주입 (DIP, GC, LC 등).</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="font-bold text-indigo-900">2) 이온화부</p>
+            <p class="mt-1">시료를 하전된 기체상 이온으로 만드는 역할.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="font-bold text-indigo-900">3) 질량분석관</p>
+            <p class="mt-1">하전 입자를 질량 대 전하비(<span class="math-var">m/z</span>)에 따라 분리 (직교자기장형, 사중극자형 등).</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="font-bold text-indigo-900">4) 이온검출부</p>
+            <p class="mt-1">검출부에 도달한 극미량의 하전 입자를 전기적 신호로 변환 (전자증폭 검출기 등).</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <p class="font-bold text-indigo-900">5) 이온기록부</p>
+            <p class="mt-1"><span class="math-var">m/z</span>에 따라 전기 신호를 질량스펙트럼 형태로 나타냄.</p>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 1: MS 5단계 + 직교자기장형 + QQQ 구조도 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. (A) 질량분석기 5단계 모식도 &nbsp;|&nbsp; (B) 직교자기장형 (<span class="math-var">m/z</span>별 곡선 반경) &nbsp;|&nbsp; (C) 삼중사중극자 (QQQ) 구조</p>
+          <svg viewBox="0 0 820 295" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="질량분석기 5단계 모식도, 직교자기장형 곡선 반경, 삼중사중극자 QQQ 구조도">
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+              <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+              </marker>
+              <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+            </defs>
+
+            <!-- (A) 상단: 5단계 모식도 -->
+            <rect x="8" y="8" width="804" height="82" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="26" font-size="11.5" font-weight="800" fill="#1e293b">(A) 질량분석기 (MS) 5단계 구성 — 고진공(High Vacuum) 조건</text>
+
+            <rect x="22" y="36" width="128" height="42" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="86" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">① 시료도입부</text>
+            <text x="86" y="69" text-anchor="middle" font-size="9" fill="#4338ca">DIP / GC / LC</text>
+            <line x1="152" y1="57" x2="176" y2="57" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+            <rect x="180" y="36" width="132" height="42" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="246" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">② 이온화부</text>
+            <text x="246" y="69" text-anchor="middle" font-size="9" fill="#b45309">EI · CI / ESI · MALDI</text>
+            <line x1="314" y1="57" x2="338" y2="57" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+            <rect x="342" y="36" width="138" height="42" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+            <text x="411" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">③ 질량분석관</text>
+            <text x="411" y="69" text-anchor="middle" font-size="9" fill="#047857">m/z별 분리</text>
+            <line x1="482" y1="57" x2="506" y2="57" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+            <rect x="510" y="36" width="136" height="42" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="578" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">④ 이온검출부</text>
+            <text x="578" y="69" text-anchor="middle" font-size="9" fill="#be123c">전자증폭기 (다이노드)</text>
+            <line x1="648" y1="57" x2="672" y2="57" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+            <rect x="676" y="36" width="122" height="42" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+            <text x="737" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">⑤ 이온기록부</text>
+            <text x="737" y="69" text-anchor="middle" font-size="9" fill="#475569">질량스펙트럼 출력</text>
+
+            <!-- (B) 좌하단: 직교자기장형 -->
+            <rect x="8" y="102" width="388" height="185" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="202" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(B) 직교자기장형 (Magnetic Sector) 곡선 궤도 반경</text>
+
+            <!-- 자기장 영역 -->
+            <path d="M 110 245 A 120 120 0 0 1 250 135 L 250 245 Z" fill="#e0e7ff" opacity="0.55" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="200" y="236" text-anchor="middle" font-size="10" font-weight="800" fill="#4338ca">자기장 (B) 영역</text>
+
+            <!-- 이온 입사 -->
+            <rect x="24" y="218" width="58" height="26" rx="6" fill="#334155"/>
+            <text x="53" y="235" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">가속 이온</text>
+
+            <!-- 큰 m/z (반경 큼, 덜 휨) -->
+            <path d="M 82 231 Q 175 225, 295 144" fill="none" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arr-rose)"/>
+            <text x="302" y="147" font-size="10" font-weight="800" fill="#be123c">큰 m/z (반경 큼)</text>
+
+            <!-- 중간 m/z (검출기 통과) -->
+            <path d="M 82 231 Q 155 215, 225 140" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-emerald)"/>
+            <text x="232" y="136" font-size="9.5" font-weight="800" fill="#065f46">목표 m/z</text>
+
+            <!-- 작은 m/z (반경 작음, 많이 휨) -->
+            <path d="M 82 231 Q 130 208, 152 150" fill="none" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-indigo)"/>
+            <text x="95" y="148" font-size="10" font-weight="800" fill="#312e81">작은 m/z</text>
+            <text x="95" y="161" font-size="9" fill="#4338ca">(반경 작음)</text>
+
+            <text x="202" y="274" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">플레밍의 왼손법칙 · m/z 클수록 곡선 궤도 반경이 큼</text>
+
+            <!-- (C) 우하단: 삼중사중극자 (QQQ) -->
+            <rect x="408" y="102" width="404" height="185" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="610" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(C) 삼중사중극자 (QQQ · Tandem MS/MS) 구조</text>
+
+            <!-- Q1 -->
+            <rect x="424" y="144" width="96" height="92" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <text x="472" y="166" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">Q1</text>
+            <text x="472" y="185" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">1차 질량분석</text>
+            <text x="472" y="201" text-anchor="middle" font-size="9" fill="#475569">전구이온 선정</text>
+            <text x="472" y="216" text-anchor="middle" font-size="8.5" fill="#64748b">(또는 순차주사)</text>
+
+            <line x1="522" y1="190" x2="546" y2="190" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+
+            <!-- Q2 (충돌실) -->
+            <rect x="550" y="144" width="116" height="92" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+            <text x="608" y="166" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">Q2 (충돌실)</text>
+            <text x="608" y="185" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">이온 조각화</text>
+            <text x="608" y="201" text-anchor="middle" font-size="9" fill="#78350f">비활성기체 충돌</text>
+            <text x="608" y="217" text-anchor="middle" font-size="9" font-weight="800" fill="#be123c">(CAD / CID)</text>
+
+            <line x1="668" y1="190" x2="692" y2="190" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+            <!-- Q3 -->
+            <rect x="696" y="144" width="100" height="92" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="746" y="166" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">Q3</text>
+            <text x="746" y="185" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">2차 질량분석</text>
+            <text x="746" y="201" text-anchor="middle" font-size="9" fill="#475569">조각이온 주사</text>
+            <text x="746" y="216" text-anchor="middle" font-size="8.5" fill="#64748b">(또는 특정 선정)</text>
+
+            <text x="610" y="274" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">※ Q2는 이온 분리가 아니라 비활성기체 충돌을 통한 조각화(CAD/CID) 수행</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 시료도입 및 이온화법 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2. 도입 · 이온화</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">시료도입 3종 및 이온화법 (일반적 이온화법 vs 연이온화법)</h2>
+        </div>
+
+        <!-- 시료도입 3종 -->
+        <div class="space-y-2">
+          <h3 class="font-extrabold text-slate-900 text-base">1) 시료도입 방법 (종류 및 선택 기준)</h3>
+          <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-700">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-indigo-900">① 직접주입탐침 (DIP, Direct Insertion Probe)</p>
+              <p class="mt-1">고체 유기 화합물 시료를 직접주입탐침에 넣고 이온화부로 직접 도입.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-indigo-900">② 기체크로마토그래피 (GC, Gas Chromatography)</p>
+              <p class="mt-1">휘발성이 높고 분자량이 작은 혼합물 시료를 분리하며 도입.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-indigo-900">③ 액체크로마토그래피 (LC, Liquid Chromatography)</p>
+              <p class="mt-1">분자량이 크고 열적 안정성이 낮은 혼합물 시료를 분리하며 도입.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 이온화법 2대 분류 -->
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-rose-950 text-base">2) 일반적 이온화법 (2종)</h3>
+            <div class="bg-white border border-rose-100 rounded-lg p-3 space-y-1.5">
+              <p class="font-bold text-rose-900">① 전자충돌이온화법 (EI, Electron Impact Ionization)</p>
+              <p>• 높은 진공에서 기체상태의 시료 분자에 <strong>전자빔 (70 eV)</strong>을 충돌시켜 <strong>분자라디칼이온 (M<sup>+</sup>·)</strong>을 생성합니다.</p>
+              <p>• 사용된 높은 에너지로 분자이온 외에도 계속해서 <strong>조각이온 (fragment ion)</strong>과 <strong>재배열 이온 (rearrangement ion)</strong>을 형성하여 분자량 및 분자구조 확인/동정에 이용합니다.</p>
+              <p>• 분자의 안정성이 낮으면 분자이온이 생성되지 못할 수 있어 분자량 정보를 얻지 못하는 경우도 있습니다.</p>
+              <p>• <strong>분자량 1,000 이하</strong>의 저분자·휘발성 화합물에 적합합니다.</p>
+            </div>
+            <div class="bg-white border border-rose-100 rounded-lg p-3 space-y-1.5">
+              <p class="font-bold text-rose-900">② 화학이온화법 (CI, Chemical Ionization)</p>
+              <p>• 시약 기체를 사용하여 먼저 시약기체의 이온을 생성시킨 후, 이 이온들을 시료분자와 충돌시켜 분자를 이온화시킵니다.</p>
+              <p>• 열에 불안정한 고분자 화합물에는 부적합합니다.</p>
+            </div>
+          </div>
+
+          <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-indigo-950 text-base">3) 연이온화법 (Soft Ionization)</h3>
+            <p class="text-slate-800">
+              <strong>SIMS</strong> (이차이온질량분석), <strong>FAB</strong> (고속원자폭격법, Fast Atom Bombardment), <strong>MALDI</strong>, <strong>ESI</strong>, <strong>APCI</strong> (상압화학이온화법, Atmospheric Pressure Chemical Ionization) 등이 있으며, <strong>비휘발성 및 열 불안정성 시료 (고분자·단백질 시료 포함)</strong>의 이온화에 사용합니다.
+            </p>
+            <div class="bg-white border border-indigo-100 rounded-lg p-3 space-y-1.5">
+              <p class="font-bold text-indigo-900">• MALDI (매트릭스보조레이저탈착이온화, Matrix-Assisted Laser Desorption/Ionization)</p>
+              <p>시료와 매트릭스(바탕질)의 혼합 고체에 <strong>광자(레이저)</strong>를 충돌시켜 이온화를 유발합니다.</p>
+            </div>
+            <div class="bg-white border border-indigo-100 rounded-lg p-3 space-y-1.5">
+              <p class="font-bold text-indigo-900">• ESI (전기분무이온화, Electrospray Ionization)</p>
+              <p>전기장 내에서 용액 중 동일 전하 이온 간의 <strong>정전기적 척력이 계면 장력을 극복할 때 발생하는 분무 현상</strong>에 의해 이온화가 유발됩니다.</p>
+              <p>모세관 출구와 질량분석관 입구 간 전기장의 <strong>극성 변화 (polarity switch)</strong>를 통하여 <strong>양이온과 음이온 모두</strong> 관찰할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 질량분석관 6종 완전 비교표 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3. 질량분석관</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">질량분석관 (Mass Analyzer) 6종 완전 비교</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">질량분석관 종류</th>
+                <th class="py-2.5 px-3 font-bold w-1/5">전기장 / 자기장 (이온 분리)</th>
+                <th class="py-2.5 px-3 font-bold">원리 및 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">1) 직교자기장형<br><span class="text-xs font-normal text-slate-500">(Magnetic Sector)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-indigo-700">자기장 이용</td>
+                <td class="py-2.5 px-3">플레밍의 왼손법칙 이용(자기장 방향과 직각으로 구부러짐). <strong><span class="math-var">m/z</span>가 클수록 곡선 궤도 반경이 크고</strong>, <span class="math-var">m/z</span>가 작을수록 반경이 작음.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">2) 이중초점형<br><span class="text-xs font-normal text-slate-500">(Double Focusing)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-rose-700">전기장 + 자기장 모두 이용</td>
+                <td class="py-2.5 px-3">전기장과 자기장을 결합하여 운동에너지 퍼짐을 보정, 높은 분해능 구현.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">3) 사중극자형<br><span class="text-xs font-normal text-slate-500">(Quadrupole)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-700">전기장만 이용</td>
+                <td class="py-2.5 px-3">4개의 평행 막대에 직류/교류 전기장을 인가하여 특정 <span class="math-var">m/z</span> 이온만 통과시킴.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">4) 이온트랩형<br><span class="text-xs font-normal text-slate-500">(Ion Trap)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-700">전기장만 이용</td>
+                <td class="py-2.5 px-3">전기장 공간 내에 이온을 포획(trap)한 뒤 순차적으로 방출하여 분석.</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="py-2.5 px-3 font-bold text-amber-950">5) 비행시간형<br><span class="text-xs font-normal text-amber-800">(TOF, Time-of-Flight)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-amber-900">이온 분리 시 전기장·자기장 모두 미사용</td>
+                <td class="py-2.5 px-3">이온 도입(가속)에는 전기장을 이용하나, <span class="math-var">m/z</span>에 따른 이온 분리 구간에서는 전기장·자기장 모두 이용하지 않음. <strong>질량이 큰 입자일수록 비행시간이 길다</strong>.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">6) FT-ICR<br><span class="text-xs font-normal text-slate-500">(Fourier Transform Ion Cyclotron Resonance)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-rose-700">전기장 + 자기장 모두 이용</td>
+                <td class="py-2.5 px-3">자기장 내 이온의 사이클로트론 공명 주파수를 푸리에 변환하여 초고분해능 측정.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 분자량·분자식 결정 및 동위원소 비율 ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4. 분자식 · 동위원소</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">분자량 · 분자식 결정 및 할로겐 동위원소 피크 강도비</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <p><strong>1) 분자량 결정:</strong> 동위원소의 평균 원자량이 아니라, 각 원소의 <strong>참질량 (exact / monoisotopic mass)</strong>의 합으로 측정됩니다.</p>
+            <p><strong>2) 분자식 결정 방법 2가지:</strong><br>
+              ① <strong>정확한 질량 결정</strong> (고분해능 질량분석기 사용)<br>
+              ② 분자이온(M)과 분자이온보다 질량이 더 큰 이온(M+1, M+2, M+4 등)의 피크 상대적 크기를 조사 (<strong>동위원소 비율 데이터</strong>)</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-2.5 font-bold">할로겐 조합</th>
+                  <th class="py-2 px-2.5 font-bold">자연 존재비 근거</th>
+                  <th class="py-2 px-2.5 font-bold">M : M+2 : M+4 강도비</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td class="py-2 px-2.5 font-bold text-indigo-800">Cl (1개)</td>
+                  <td class="py-2 px-2.5"><sup>35</sup>Cl : <sup>37</sup>Cl &approx; 3 : 1</td>
+                  <td class="py-2 px-2.5 font-extrabold">3 : 1 <span class="text-[11px] font-normal text-slate-500">(100 : 32.6)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2.5 font-bold text-rose-800">Br (1개)</td>
+                  <td class="py-2 px-2.5"><sup>79</sup>Br : <sup>81</sup>Br &approx; 1 : 1</td>
+                  <td class="py-2 px-2.5 font-extrabold">1 : 1 <span class="text-[11px] font-normal text-slate-500">(100 : 97.7)</span></td>
+                </tr>
+                <tr class="bg-rose-50/40">
+                  <td class="py-2 px-2.5 font-bold text-rose-900">Br<sub>2</sub> (2개)</td>
+                  <td class="py-2 px-2.5">(1 + 1)<sup>2</sup> 전개</td>
+                  <td class="py-2 px-2.5 font-extrabold text-rose-800">1 : 2 : 1</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2.5 font-bold text-indigo-800">Cl<sub>2</sub> (2개)</td>
+                  <td class="py-2 px-2.5">(3 + 1)<sup>2</sup> 전개</td>
+                  <td class="py-2 px-2.5 font-extrabold">9 : 6 : 1</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2.5 font-bold text-emerald-800">BrCl</td>
+                  <td class="py-2 px-2.5">(1 + 1)(3 + 1) 전개</td>
+                  <td class="py-2 px-2.5 font-extrabold">3 : 4 : 1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 5: MS의 응용 (13-9) + SVG 2 ==================== -->
+      <article id="sec-5" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5. MS 응용 (13-9)</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">텐덤 질량분석(MS/MS) · 주사방식 4종 · GC-MS &amp; LC-MS</h2>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
+          <p><strong>1) 텐덤 질량분석법 (MS/MS, Tandem Mass Spectrometry):</strong> 이온을 조각낸 뒤 조각이온의 <span class="math-var">m/z</span>를 측정하는 방법입니다.</p>
+          <p>• 주로 <strong>삼중 사중극자 (QQQ, Triple Quadrupole)</strong>를 이용하며, <strong>Q2 (충돌실)</strong> 안에서 <strong>전구이온 (precursor ion)</strong>과 비활성기체의 충돌로 조각이온을 형성합니다. 이 과정을 <strong>CAD (Collision-Associated/Activated Dissociation)</strong> 또는 <strong>CID (Collision-Induced Dissociation)</strong>라 합니다.</p>
+        </div>
+
+        <!-- 주사방식 4종 비교표 -->
+        <div class="space-y-2">
+          <h3 class="font-extrabold text-slate-900 text-base">2) 주사 (Scan) 방식 4종 완전 비교표</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">주사 방식</th>
+                  <th class="py-2.5 px-3 font-bold">Q1</th>
+                  <th class="py-2.5 px-3 font-bold">Q2 (충돌실)</th>
+                  <th class="py-2.5 px-3 font-bold">Q3</th>
+                  <th class="py-2.5 px-3 font-bold w-1/3">특징 및 주요 용도</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">1) Full MS scan</td>
+                  <td class="py-2.5 px-3">순차주사</td>
+                  <td class="py-2.5 px-3 text-slate-400">X</td>
+                  <td class="py-2.5 px-3 text-slate-400">X</td>
+                  <td class="py-2.5 px-3">범용성, 전체 물질의 구성분포 확인 (단일 사중극자 가능)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-indigo-900">2) 선택 이온 검출<br><span class="text-[11px] font-normal">(SIM, Selected Ion Monitoring)</span></td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">특정이온 선정</td>
+                  <td class="py-2.5 px-3 text-slate-400">X</td>
+                  <td class="py-2.5 px-3 text-slate-400">X</td>
+                  <td class="py-2.5 px-3">선택성 · 감도 우수, 특정 물질의 선별 확인 및 정량</td>
+                </tr>
+                <tr class="bg-indigo-50/30">
+                  <td class="py-2.5 px-3 font-bold text-indigo-950">3) Product ion scan</td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">특정이온 선정</td>
+                  <td class="py-2.5 px-3 font-semibold text-amber-700">선정이온 조각화</td>
+                  <td class="py-2.5 px-3 font-semibold text-emerald-700">조각이온 순차주사</td>
+                  <td class="py-2.5 px-3">대표적 MS/MS 방식, <strong>화학 구조 유추 / 확인</strong></td>
+                </tr>
+                <tr class="bg-emerald-50/40">
+                  <td class="py-2.5 px-3 font-bold text-emerald-950">4) SRM<br><span class="text-[11px] font-normal">(Selected Reaction Monitoring)</span></td>
+                  <td class="py-2.5 px-3 font-semibold text-indigo-700">특정이온 선정</td>
+                  <td class="py-2.5 px-3 font-semibold text-amber-700">선정이온 조각화</td>
+                  <td class="py-2.5 px-3 font-semibold text-emerald-700">특정 조각이온 선정</td>
+                  <td class="py-2.5 px-3">조각화 전/후 <strong>이중 선별</strong> → 선택성·감도 매우 우수, <strong>특정 물질의 선별적 확인 및 정량</strong>에 매우 적합</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 2: 4대 주사방식 Q1-Q2-Q3 모식도 + 할로겐 동위원소 질량스펙트럼 패턴 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. (A) 4대 주사방식(Full MS / SIM / Product ion / SRM) Q1-Q2-Q3 통과 비교 &nbsp;|&nbsp; (B) Cl · Br · Br<sub>2</sub> 동위원소 스펙트럼 패턴</p>
+          <svg viewBox="0 0 820 265" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4대 주사방식 Q1 Q2 Q3 통과 모식도와 Cl, Br, Br2 동위원소 질량스펙트럼 패턴 비교">
+            <!-- (A) 좌측: 4대 주사방식 -->
+            <rect x="8" y="8" width="442" height="249" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="229" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(A) 4대 주사방식 Q1 · Q2 · Q3 작동 비교</text>
+
+            <!-- 헤더 -->
+            <g font-size="10" font-weight="800" fill="#475569" text-anchor="middle">
+              <text x="66" y="48">방식</text>
+              <text x="164" y="48">Q1</text>
+              <text x="266" y="48">Q2 (충돌실)</text>
+              <text x="376" y="48">Q3</text>
+            </g>
+
+            <!-- 1. Full MS -->
+            <text x="66" y="78" text-anchor="middle" font-size="10" font-weight="800" fill="#334155">Full MS</text>
+            <rect x="122" y="58" width="84" height="32" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+            <text x="164" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312e81">순차주사</text>
+            <rect x="224" y="58" width="84" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+            <text x="266" y="78" text-anchor="middle" font-size="9.5" fill="#94a3b8">통과 (X)</text>
+            <rect x="334" y="58" width="84" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+            <text x="376" y="78" text-anchor="middle" font-size="9.5" fill="#94a3b8">통과 (X)</text>
+
+            <!-- 2. SIM -->
+            <text x="66" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">SIM</text>
+            <rect x="122" y="104" width="84" height="32" rx="6" fill="#4f46e5"/>
+            <text x="164" y="124" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">특정 선정</text>
+            <rect x="224" y="104" width="84" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+            <text x="266" y="124" text-anchor="middle" font-size="9.5" fill="#94a3b8">통과 (X)</text>
+            <rect x="334" y="104" width="84" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+            <text x="376" y="124" text-anchor="middle" font-size="9.5" fill="#94a3b8">통과 (X)</text>
+
+            <!-- 3. Product ion -->
+            <text x="66" y="170" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">Product ion</text>
+            <rect x="122" y="150" width="84" height="32" rx="6" fill="#4f46e5"/>
+            <text x="164" y="170" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">특정 선정</text>
+            <rect x="224" y="150" width="84" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="266" y="170" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">조각화(CID)</text>
+            <rect x="334" y="150" width="84" height="32" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+            <text x="376" y="170" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">순차주사</text>
+
+            <!-- 4. SRM -->
+            <text x="66" y="216" text-anchor="middle" font-size="10" font-weight="800" fill="#065f46">SRM</text>
+            <rect x="122" y="196" width="84" height="32" rx="6" fill="#4f46e5"/>
+            <text x="164" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">특정 선정</text>
+            <rect x="224" y="196" width="84" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="266" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">조각화(CID)</text>
+            <rect x="334" y="196" width="84" height="32" rx="6" fill="#059669"/>
+            <text x="376" y="216" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">특정 선정</text>
+
+            <text x="229" y="247" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Product ion = 구조 규명  |  SRM = 이중 선별(최고 선택성·감도 정량)</text>
+
+            <!-- (B) 우측: 동위원소 스펙트럼 패턴 3종 -->
+            <rect x="462" y="8" width="350" height="249" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="637" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(B) 할로겐 동위원소 질량스펙트럼 패턴</text>
+
+            <!-- Cl (3:1) -->
+            <rect x="476" y="42" width="102" height="196" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="527" y="60" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">Cl 1개 (3 : 1)</text>
+            <line x1="488" y1="205" x2="566" y2="205" stroke="#334155" stroke-width="1.5"/>
+            <line x1="510" y1="205" x2="510" y2="85" stroke="#4f46e5" stroke-width="5"/>
+            <line x1="544" y1="205" x2="544" y2="165" stroke="#4f46e5" stroke-width="5"/>
+            <text x="510" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">M</text>
+            <text x="544" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">M+2</text>
+
+            <!-- Br (1:1) -->
+            <rect x="586" y="42" width="102" height="196" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="637" y="60" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">Br 1개 (1 : 1)</text>
+            <line x1="598" y1="205" x2="676" y2="205" stroke="#334155" stroke-width="1.5"/>
+            <line x1="620" y1="205" x2="620" y2="85" stroke="#e11d48" stroke-width="5"/>
+            <line x1="654" y1="205" x2="654" y2="88" stroke="#e11d48" stroke-width="5"/>
+            <text x="620" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">M</text>
+            <text x="654" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">M+2</text>
+
+            <!-- Br2 (1:2:1) -->
+            <rect x="696" y="42" width="104" height="196" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="748" y="60" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Br₂ (1 : 2 : 1)</text>
+            <line x1="706" y1="205" x2="790" y2="205" stroke="#334155" stroke-width="1.5"/>
+            <line x1="722" y1="205" x2="722" y2="145" stroke="#059669" stroke-width="5"/>
+            <line x1="748" y1="205" x2="748" y2="85" stroke="#059669" stroke-width="5"/>
+            <line x1="774" y1="205" x2="774" y2="145" stroke="#059669" stroke-width="5"/>
+            <text x="722" y="220" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">M</text>
+            <text x="748" y="220" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">M+2</text>
+            <text x="774" y="220" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">M+4</text>
+          </svg>
+        </div>
+
+        <!-- 분리방법과 MS 연결 (GC-MS, LC-MS, CE-MS) -->
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">3) 분리방법과 MS 연결 (GC-MS, LC-MS, CE-MS)</h3>
+            <p><strong>• 공통 장점:</strong> ① 크로마토그래피상에서 분리되지 않는 물질이라도 <strong><span class="math-var">m/z</span> 값이 다르면 개별 분석 가능</strong>, ② 주사방식 선택으로 범용성·선택성 확보.</p>
+            <p><strong>• GC-MS:</strong> 비점이 낮고 분자량이 작은 물질에 적합. GC를 거치며 이미 기화되어 있으므로 <strong>추가 기화장치 불필요</strong>. 주로 <strong>EI</strong> 사용(조각이온으로 구조 유추/확인, 저분자 정성·정량, Full MS scan으로 광범위 검출).</p>
+            <p><strong>• LC-MS / LC-MS/MS:</strong> 액체상 분리 → 이온화법 선택이 매우 중요(비점 낮은 물질 X). 주로 <strong>ESI</strong>(단백질·펩티드 포함 광범위 적용) 및 <strong>APCI</strong> 사용. 응용: 구조정보(<strong>product ion scan</strong>), 선별 확인·정량(<strong>SRM</strong>), 광범위 성분 검출(<strong>Full MS scan</strong>).</p>
+          </div>
+
+          <!-- 학습 정리 팁 박스 -->
+          <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 space-y-2.5 text-sky-950">
+            <h3 class="font-extrabold text-sky-900 text-base">💡 학습 정리 팁 (한눈에 대비)</h3>
+            <div class="bg-white border border-sky-200 rounded-lg p-2.5 text-xs space-y-1">
+              <p class="font-bold text-slate-900">① 질량분석관별 전기장/자기장 사용 여부</p>
+              <p>• <strong>자기장만:</strong> 직교자기장형(Magnetic sector)</p>
+              <p>• <strong>전기장만:</strong> 사중극자형(Quadrupole), 이온트랩형(Ion trap)</p>
+              <p>• <strong>전기장 + 자기장:</strong> 이중초점형(Double focusing), FT-ICR</p>
+              <p>• <strong>분리 시 둘 다 X:</strong> 비행시간형(TOF) <span class="text-slate-500">(가속에는 전기장)</span></p>
+            </div>
+            <div class="bg-white border border-sky-200 rounded-lg p-2.5 text-xs space-y-1">
+              <p class="font-bold text-slate-900">② EI vs ESI vs MALDI 한눈에 대비</p>
+              <p>• <strong>EI:</strong> 고진공·기체·70 eV·조각화 많음(구조 규명)·저분자(MW≤1000)·GC-MS</p>
+              <p>• <strong>ESI:</strong> 전기장 분무·연이온화·양/음이온 전환·고분자/단백질·LC-MS/MS</p>
+              <p>• <strong>MALDI:</strong> 시료+매트릭스 고체·레이저 광자 충돌·고분자/단백질</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 21문항 풀기 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 (21문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 7문항 풀기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (7문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+        <button onclick="setPenColor('#059669')" id="pen-green"
+          class="w-6 h-6 rounded-full bg-emerald-600 transition" title="초록"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 인라인 SVG 구조식 (16-7, 16-8, 72회 10번)
+    // =========================================================================
+    const svg16_7 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3 overflow-x-auto">
+        <p class="text-[11px] font-bold text-slate-600 mb-1.5">🧪 [16-7 구조식] 1-phenylbutan-2-one (Ph-CH<sub>2</sub>-C(=O)-CH<sub>2</sub>-CH<sub>3</sub>) 개열 조각 위치 ①~⑤</p>
+        <svg viewBox="0 0 540 135" class="w-full h-auto max-w-lg mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- 페닐기 (Ph) -->
+          <polygon points="34,64 52,40 84,40 102,64 84,88 52,88" fill="#eef2ff" stroke="#334155" stroke-width="2"/>
+          <circle cx="68" cy="64" r="14" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+          <!-- -CH2- -->
+          <line x1="102" y1="64" x2="148" y2="64" stroke="#334155" stroke-width="2"/>
+          <text x="166" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">CH₂</text>
+
+          <!-- -C(=O)- -->
+          <line x1="184" y1="64" x2="246" y2="64" stroke="#334155" stroke-width="2"/>
+          <text x="258" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">C</text>
+          <line x1="255" y1="53" x2="255" y2="28" stroke="#334155" stroke-width="2"/>
+          <line x1="261" y1="53" x2="261" y2="28" stroke="#334155" stroke-width="2"/>
+          <text x="258" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">O</text>
+
+          <!-- -CH2- -->
+          <line x1="270" y1="64" x2="328" y2="64" stroke="#334155" stroke-width="2"/>
+          <text x="346" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">CH₂</text>
+
+          <!-- -CH3 -->
+          <line x1="364" y1="64" x2="418" y2="64" stroke="#334155" stroke-width="2"/>
+          <text x="436" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">CH₃</text>
+
+          <!-- 개열 점선 & 번호 (①~⑤) -->
+          <!-- ① Ph (77) -->
+          <line x1="124" y1="36" x2="124" y2="96" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="68" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#4338ca">① Ph (77)</text>
+
+          <!-- ② Ph-CH2 (91) / ③ O=C-CH2-CH3 (57) -->
+          <line x1="214" y1="32" x2="214" y2="104" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="166" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">← ② Ph-CH₂ (91)</text>
+          <text x="288" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">③ O=C-CH₂-CH₃ (57) →</text>
+
+          <!-- ④ CH2-CH3 (29) -->
+          <line x1="300" y1="36" x2="300" y2="92" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="346" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">④ Et (29) →</text>
+
+          <!-- ⑤ CH3 (15) -->
+          <line x1="392" y1="36" x2="392" y2="92" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="436" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#4338ca">⑤ CH₃ (15)</text>
+        </svg>
+      </div>
+    `;
+
+    const svg16_8 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <p class="text-[11px] font-bold text-slate-600 mb-1.5">🧪 [16-8 구조식] 브로모벤젠 유도체 (Br 1개 함유)</p>
+        <svg viewBox="0 0 320 96" class="w-full h-auto max-w-xs mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="88,48 106,24 138,24 156,48 138,72 106,72" fill="#eef2ff" stroke="#334155" stroke-width="2"/>
+          <circle cx="122" cy="48" r="14" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <line x1="156" y1="48" x2="196" y2="48" stroke="#334155" stroke-width="2"/>
+          <rect x="198" y="34" width="34" height="28" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+          <text x="215" y="53" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">Br</text>
+        </svg>
+      </div>
+    `;
+
+    const svg72_10 = `
+      <div class="my-3 bg-slate-50 border border-slate-200 rounded-xl p-3 overflow-x-auto">
+        <p class="text-[11px] font-bold text-slate-600 mb-1.5">🧪 [72회 10번 구조식] 암브록솔 (Ambroxol) — 방향족 고리에 Br 원자 2개 치환</p>
+        <svg viewBox="0 0 460 125" class="w-full h-auto max-w-md mx-auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- H2N- -->
+          <text x="34" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">H₂N</text>
+          <line x1="52" y1="64" x2="78" y2="64" stroke="#334155" stroke-width="2"/>
+
+          <!-- 벤젠고리 -->
+          <polygon points="78,64 96,38 130,38 148,64 130,90 96,90" fill="#eef2ff" stroke="#334155" stroke-width="2"/>
+          <circle cx="113" cy="64" r="15" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+          <!-- Br 1 (위쪽) -->
+          <line x1="96" y1="38" x2="84" y2="20" stroke="#e11d48" stroke-width="2"/>
+          <rect x="64" y="4" width="30" height="20" rx="5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.4"/>
+          <text x="79" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Br</text>
+
+          <!-- Br 2 (아래쪽) -->
+          <line x1="130" y1="90" x2="142" y2="106" stroke="#e11d48" stroke-width="2"/>
+          <rect x="132" y="102" width="30" height="20" rx="5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.4"/>
+          <text x="147" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">Br</text>
+
+          <!-- -CH2-NH- -->
+          <line x1="148" y1="64" x2="180" y2="64" stroke="#334155" stroke-width="2"/>
+          <text x="198" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">CH₂</text>
+          <line x1="216" y1="64" x2="244" y2="64" stroke="#334155" stroke-width="2"/>
+          <text x="260" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">NH</text>
+
+          <!-- 사이클로헥산올 고리 -->
+          <line x1="276" y1="64" x2="304" y2="64" stroke="#334155" stroke-width="2"/>
+          <polygon points="304,64 322,38 356,38 374,64 356,90 322,90" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <line x1="374" y1="64" x2="404" y2="64" stroke="#334155" stroke-width="2"/>
+          <text x="422" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">OH</text>
+        </svg>
+      </div>
+    `;
+
+    // =========================================================================
+    // 1. 요약집 연습문제 16장 전체 (16-1 ~ 16-21, 총 21문항)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "16-1", type: "OX", question: "직교자기장형 분석관을 이용한 질량분석기에서 가속된 이온이 자장을 통과할 때, 질량 대 전하비(<span class='math-var'>m/z</span>)가 작은 이온일수록 곡선궤도의 반경이 크다.", options: ["O", "X"], answer: 1, explanation: "질량 대 전하비(m/z)가 <strong>큰 이온일수록</strong> 곡선궤도의 반경이 크고, m/z가 작은 이온일수록 반경이 작습니다." },
+      { id: "16-2", type: "OX", question: "질량분석기에는 시료도입부, 이온화부, 질량분석관, 이온검출부, 이온기록부 등이 있다.", options: ["O", "X"], answer: 0, explanation: "질량분석기는 시료도입부 → 이온화부 → 질량분석관 → 이온검출부 → 이온기록부의 5단계로 구성됩니다." },
+      { id: "16-3", type: "OX", question: "ESI는 양이온의 관찰에만 활용될 수 있다.", options: ["O", "X"], answer: 1, explanation: "ESI는 모세관 출구와 질량분석관 입구 간 전기장의 극성 변화(polarity switch)를 통해 <strong>양이온 또는 음이온 모두</strong> 관찰할 수 있습니다." },
+      { id: "16-4", type: "OX", question: "EI를 이용하여 얻어진 질량스펙트럼에는 반드시 분자이온의 피크가 나타난다.", options: ["O", "X"], answer: 1, explanation: "EI는 고에너지(70 eV) 전자 충돌을 이용하므로 분자 안정성이 낮으면 결합 개열이 쉽게 일어나 분자이온이 생성되지 못할 수 있습니다." },
+      { id: "16-5", type: "OX", question: "질량분석법은 상압에서 이온의 질량 대 전하비를 측정하는 방법이다.", options: ["O", "X"], answer: 1, explanation: "질량분석관 내에서의 이온 분리 및 측정은 <strong>고진공</strong> 조건에서 이루어집니다." },
+      { id: "16-6", type: "OX", question: "고분자 물질의 질량분석에 일반적으로 사용되는 이온화법은 EI법이다.", options: ["O", "X"], answer: 1, explanation: "EI법은 분자량 1,000 이하의 저분자·휘발성 물질에 적합하며, 고분자 물질에는 ESI, MALDI 등 연이온화법을 사용합니다." },
+      { id: "16-7", type: "OX", question: `EI를 이용하여 얻어진 1-phenylbutan-2-one의 질량분석 스펙트럼에서 기준 피크(base peak)의 <span class='math-var'>m/z</span>는 57이며, 이에 해당하는 조각이온은 ②이다. (단, 원자량은 C: 12, H: 1, O: 16)${svg16_7}`, options: ["O", "X"], answer: 1, explanation: "조각이온 ①(Ph) = 77, ②(Ph-CH<sub>2</sub>) = 91, <strong>③(O=C-CH<sub>2</sub>-CH<sub>3</sub>) = 57</strong>, ④(CH<sub>2</sub>-CH<sub>3</sub>) = 29, ⑤(CH<sub>3</sub>) = 15이므로 m/z 57은 ②가 아니라 <strong>③</strong>입니다." },
+      { id: "16-8", type: "OX", question: `아래의 구조식을 가진 분자를 EI를 이용하여 얻은 질량분석 스펙트럼에서 분자이온 신호를 관찰하였더니 M, M+2의 신호가 거의 1:1의 비율로 존재하였다. 그 이유는 구조 중에 함유되어 있는 Br 때문이다.${svg16_8}`, options: ["O", "X"], answer: 0, explanation: "<sup>79</sup>Br과 <sup>81</sup>Br의 자연 존재비가 약 1:1이므로 M : M+2가 약 1:1로 나타납니다. (참고: Cl은 <sup>35</sup>Cl : <sup>37</sup>Cl ≈ 3:1)" },
+      { id: "16-9", type: "OX", question: "질량분석법은 특정 물질의 화학 구조 해석 용도로 사용할 수 있으며, GC나 HPLC 등의 검출기로도 사용할 수 있다.", options: ["O", "X"], answer: 0, explanation: "질량분석법은 화학구조 규명뿐 아니라 GC-MS, LC-MS 형태로 크로마토그래피의 검출기로도 널리 사용됩니다." },
+      { id: "16-10", type: "OX", question: "선택이온검출법(SIM)은 특정 <span class='math-var'>m/z</span> 값을 갖는 이온만을 검출하는 방법으로, 이 방법을 이용하면 선택성과 감도를 높일 수 있다.", options: ["O", "X"], answer: 0, explanation: "SIM(Selected Ion Monitoring)은 Q1에서 특정 m/z 이온만 선별하여 검출하므로 선택성과 감도가 우수합니다." },
+      { id: "16-11", type: "OX", question: "LC-MS의 이온화 방법으로 EI가 주로 이용된다.", options: ["O", "X"], answer: 1, explanation: "LC-MS는 주로 <strong>ESI, APCI</strong>를 이용하며, EI는 GC-MS에서 주로 이용됩니다." },
+      { id: "16-12", type: "OX", question: "GC-MS 및 LC-MS/MS는 관심 분자의 화학구조 유추 및 특정 물질의 선별적 정량에 활용 가능하다.", options: ["O", "X"], answer: 0, explanation: "GC-MS(EI 조각이온·SIM) 및 LC-MS/MS(Product ion scan·SRM) 모두 구조 유추와 선별적 정량에 활용 가능합니다." },
+      { id: "16-13", type: "OX", question: "GC-MS는 일반적으로 EI법을 이온화 방법으로 이용하고, 휘발성이 있고 비교적 분자량이 작은 물질들의 분석에 적합하다.", options: ["O", "X"], answer: 0, explanation: "GC-MS는 비점이 낮고(휘발성) 분자량이 작은 물질에 적합하며, 일반적으로 EI법을 이온화 방법으로 사용합니다." },
+      { id: "16-14", type: "OX", question: "GC-MS에서는 칼럼에서 분리된 물질들은 기화 장치 통과 후에 질량 분석기로 도입되고, 조각 이온을 이용한 물질의 확인은 불가능하며, 광범위한 성분의 검출 역시 불가능하다.", options: ["O", "X"], answer: 1, explanation: "GC 칼럼에서 이미 기화되므로 추가 기화장치가 불필요하며, EI 조각이온으로 물질 확인이 가능하고 Full MS scan으로 광범위 검출도 가능합니다." },
+      { id: "16-15", type: "OX", question: "LC-MS/MS에서는 LC 상에서 분리되지 않는 개별 성분의 분석은 불가능하고, 특정 물질의 선별 확인 및 정량은 불가능하다.", options: ["O", "X"], answer: 1, explanation: "LC 상으로 분리되지 않더라도 m/z 값에 차이가 있으면 개별 분석이 가능하며, SRM 등을 통해 특정 물질의 선별 확인 및 정량이 가능합니다." },
+      { id: "16-16", type: "OX", question: "단백질 의약품의 정성 분석에 LC-MS/MS를 이용할 수 있다.", options: ["O", "X"], answer: 0, explanation: "ESI와 결합된 LC-MS/MS는 단백질·펩티드 혼합물의 분리와 아미노산 서열 결정 등 단백질 의약품 분석에 널리 사용됩니다." },
+      { id: "16-17", type: "OX", question: "동일한 물질이라도 이온화방식에 따라 얻어지는 질량스펙트럼은 다르다.", options: ["O", "X"], answer: 0, explanation: "EI(조각화 많음)와 ESI/CI(조각화 적음) 등 이온화 방식에 따라 생성되는 이온의 종류와 패턴이 달라집니다." },
+      { id: "16-18", type: "OX", question: "삼중사중극질량분석기(QQQ)의 경우 Q2에서 이온의 분리가 일어난다.", options: ["O", "X"], answer: 1, explanation: "Q2(충돌실)에서는 이온의 분리가 아니라 비활성기체와의 충돌에 의한 <strong>이온의 조각화 (CAD/CID)</strong>가 일어납니다." },
+      { id: "16-19", type: "OX", question: "비행시간형질량분석기(TOF)에서 질량이 큰 입자는 비행시간이 길다.", options: ["O", "X"], answer: 0, explanation: "동일한 에너지로 가속될 때 질량이 큰 입자일수록 속도가 느려 검출기까지 도달하는 비행시간이 길어집니다." },
+      { id: "16-20", type: "OX", question: "질량분석기는 LC와 GC의 검출기로 모두 활용될 수 있다.", options: ["O", "X"], answer: 0, explanation: "질량분석기는 GC-MS, LC-MS, CE-MS 등 다양한 분리분석 기법의 검출기로 활용됩니다." },
+      { id: "16-21", type: "OX", question: "텐덤질량분석법 중 product ion scan 분석을 통하여 물질의 구조에 관한 정보를 얻을 수 있다.", options: ["O", "X"], answer: 0, explanation: "Product ion scan은 Q1에서 전구이온을 선별하고 Q2에서 조각화한 뒤 Q3에서 조각이온을 순차주사하여 화학 구조 정보를 얻습니다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 16장 전체 (총 7문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2015 1차 모평 9번",
+        type: "MC",
+        question: "질량분석법 주사방식 중 대표적인 MS/MS 주사방식의 하나로 조각이온 중 특정 <span class='math-var'>m/z</span> 값을 갖는 이온만을 검출하여 선택성 및 감도가 우수한 것은?",
+        options: [
+          "① 선택이온검출 (SIM)",
+          "② Product ion scan",
+          "③ Full MS scan",
+          "④ Selected reaction monitoring (SRM)",
+          "⑤ Double focusing"
+        ],
+        answer: 3,
+        explanation: "<strong>SRM (Selected Reaction Monitoring)</strong>은 Q1에서 특정 전구이온을 선별하고 Q2에서 조각화한 뒤 Q3에서 특정 m/z의 조각이온만 이중 선별하여 검출하므로 선택성과 감도가 매우 우수합니다."
+      },
+      {
+        id: "2015 1차 모평 13번",
+        type: "MC",
+        question: "개별 크로마토그래피법 및 질량분석 연계에 대한 설명 중 옳은 것은?",
+        options: [
+          "① LC-MS/MS의 경우, LC상에서 분리되지 않는 개별 성분의 분석은 불가능하다.",
+          "② GC-MS에서는 일반적으로 APCI를 이온화 방법으로 이용한다.",
+          "③ ESI를 이용한 LC-MS/MS는 단백질 의약품 분석에 적합하다.",
+          "④ LC-MS/MS는 특정 물질의 화학 구조 해석 용도 이외에 정량 용도로는 적합하지 않다.",
+          "⑤ LC-ELSD는 혈중 에탄올 농도 측정에 적합하다."
+        ],
+        answer: 2,
+        explanation: "③ ESI-LC-MS/MS는 단백질·펩티드 혼합물의 분리와 서열 분석 등 단백질 의약품 분석에 적합합니다.<br>① LC에서 분리되지 않아도 m/z가 다르면 개별 분석 가능. ② GC-MS는 주로 EI 이용. ④ LC-MS/MS는 SRM 등으로 정량에도 매우 적합. ⑤ ELSD는 비휘발성 시료용이므로 휘발성 에탄올에는 부적합합니다."
+      },
+      {
+        id: "2015 2차 모평 7번",
+        type: "MC",
+        question: "다음 질량 분석 이온화 방법 중 일반적 이온화법에 해당되는 것은?",
+        options: [
+          "① 전자분무이온화법 (ESI)",
+          "② 매트릭스보조레이저탈착이온화법 (MALDI)",
+          "③ 전자충돌이온화법 (EI)",
+          "④ 고속원자폭격법 (FAB)",
+          "⑤ 상압화학이온화법 (APCI)"
+        ],
+        answer: 2,
+        explanation: "일반적 이온화법에는 <strong>EI(전자충돌이온화법)</strong>과 <strong>CI(화학이온화법)</strong>가 있으며, ESI·MALDI·FAB·APCI·SIMS는 연이온화법(soft ionization)에 해당합니다."
+      },
+      {
+        id: "67회 10번",
+        type: "MC",
+        question: "높은 진공에서 기체 상태의 시료 분자에 전자빔을 충돌시켜 이온화시키는 방법은?",
+        options: [
+          "① 화학이온화법 (CI)",
+          "② 전자충돌이온화법 (EI)",
+          "③ 고속 원자 충격법 (FAB)",
+          "④ 대기압 화학 이온화법 (APCI)",
+          "⑤ 매트릭스보조레이저탈착 이온화 (MALDI)"
+        ],
+        answer: 1,
+        explanation: "높은 진공에서 기체 상태의 시료 분자에 전자빔(70 eV)을 충돌시켜 분자라디칼이온 및 조각이온을 생성하는 방법은 <strong>전자충돌이온화법 (EI)</strong>입니다."
+      },
+      {
+        id: "69회 14번",
+        type: "MC",
+        question: "모세관 컬럼을 이용한 GC-MS로 의약품 분석 시 가장 적절한 이온화 방법은?",
+        options: ["① FD", "② SIMS", "③ FAB", "④ EI", "⑤ MALDI"],
+        answer: 3,
+        explanation: "GC-MS의 이온화 방법으로는 일반적으로 <strong>전자충돌이온화법 (EI)</strong>이 이용됩니다."
+      },
+      {
+        id: "72회 10번",
+        type: "MC",
+        question: `전자충돌이온화-질량분석법(EI-MS)을 이용하여 얻은 암브록솔(Ambroxol)의 질량스펙트럼에서 M, M+2, M+4 피크의 대략적인 강도비는? (단, M: 분자이온의 <span class='math-var'>m/z</span>)${svg72_10}`,
+        options: ["① 1 : 1 : 1", "② 1 : 1 : 2", "③ 1 : 2 : 1", "④ 1 : 2 : 2", "⑤ 1 : 3 : 2"],
+        answer: 2,
+        explanation: "<sup>79</sup>Br과 <sup>81</sup>Br의 자연 존재비가 약 1:1이고 암브록솔 분자에 Br이 2개 치환되어 있으므로, (79+79), (79+81), (81+79), (81+81)의 조합에 의해 M : M+2 : M+4 = <strong>1 : 2 : 1</strong>이 됩니다."
+      },
+      {
+        id: "76회 10번",
+        type: "MC",
+        question: "질량분석법에서 약 70 eV의 이온화 전압을 사용하여 분자이온의 조각화가 재현성 있게 나타나서 구조 정보 확인에 도움을 주는 이온화법은?",
+        options: [
+          "① 화학이온화법 (CI)",
+          "② 전자충격이온화법 (EI)",
+          "③ 전기분무이온화법 (ESI)",
+          "④ 대기압화학이온화법 (APCI)",
+          "⑤ 바탕질보조레이저탈착이온화법 (MALDI)"
+        ],
+        answer: 1,
+        explanation: "약 70 eV의 전자빔을 충돌시켜 재현성 있는 조각이온을 형성하고 구조 정보 확인에 도움을 주는 이온화법은 <strong>전자충격(충돌)이온화법 (EI)</strong>입니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_spectro_2_8_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_spectro_2_8_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">풀이 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md font-bold">정답 ${correct} (${accuracy}%)</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            전체 초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-indigo-600 text-white border border-indigo-700 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = {
+        "#1e293b": "pen-black",
+        "#1d4ed8": "pen-blue",
+        "#dc2626": "pen-red",
+        "#059669": "pen-green"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

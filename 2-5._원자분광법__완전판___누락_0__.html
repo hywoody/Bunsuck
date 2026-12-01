@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 2-5. 원자분광법 (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 13-5 · 문제집 13장</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            2-5. 원자분광법 (술빵 13-5 · 문제집 13장)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-emerald-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📖 1. 술빵 개념 완전정복 (13-5 전체)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✏️ 2. 요약집 연습문제 (13-1 ~ 13-23 · 23문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 3. 단원별 기출문제 (13장 · 7문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">1. 개요</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2. 장치 &amp; 원자화방식</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3. 원리 (AAS·AES·ICP)</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4. 방해인자 3종</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5. 약어 &amp; 학습 정리 팁</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 개요 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">1. 개요</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">정의 · 응용 · 파장범위 · 상호작용</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <p><strong>1) 정의:</strong> 원자에 의한 빛의 흡수와 방출을 이용하여 시료에 함유되어 있는 <strong>금속 원소들의 종류와 그 양</strong>을 분석하는 방법입니다 (분석 전 금속을 기체 상태의 중성 원자로 <strong>원자화</strong>해야 함).</p>
+            <p><strong>2) 응용:</strong> 의약품의 <strong>중금속 시험</strong>에 일반적으로 사용됩니다. 원자들의 결합 상태(분자 구조)보다는 시료 중의 <strong>원자의 종류와 양</strong>을 분석합니다.</p>
+          </div>
+
+          <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2.5 text-slate-800">
+            <p><strong>3) 파장범위:</strong>
+              <br>• 자외부 (UV, Ultraviolet): <strong>180 ~ 400 nm</strong>
+              <br>• 가시부 (Vis, Visible): <strong>400 ~ 780 nm</strong>
+              <br>• X-선 (X-ray): <strong>0.1 ~ 100 Å</strong> (단위 참고: 1 Å [옹스트롬] = 0.1 nm = 10<sup>-10</sup> m)</p>
+            <p><strong>4) 상호작용:</strong> 원자의 <strong>최외각 전자 전이</strong> → 분자와 달리 진동·회전 전이가 없어 폭이 매우 좁은 <strong>선스펙트럼 (line spectrum)</strong>으로 나타납니다 (분자의 넓은 띠스펙트럼과 대조).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 장치 + SVG 1 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2. 장치</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">광원(HCL) · 원자화장치 3종 비교 · 파장선택기</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">1) 광원 (원자흡광법 AAS에만 적용)</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              <li>• 원자 흡수선은 폭이 매우 좁기 때문에 각 원자의 고유한 복사선을 방출하는 광원 장치가 필요합니다.</li>
+              <li>• 측정하고자 하는 원소가 코팅된 <strong>속빈음극램프 (중공음극램프, Hollow Cathode Lamp, HCL)</strong>를 사용합니다.</li>
+              <li>• 측정하고자 하는 원소에 따라 <strong>램프를 교체</strong>해야 합니다.</li>
+              <li class="text-indigo-800 font-semibold">※ 원자흡광법(AAS)에서는 화염·전기가열·냉증기 세 가지 원자화 방식 모두 광원램프(HCL)가 필요합니다.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">3) 파장선택기 &amp; 검출부</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              <li>• <strong>파장선택기 (단색화장치):</strong> 주로 <strong>회절격자 (grating)</strong>를 사용하여 분석 원소의 고유 파장을 선택합니다.</li>
+              <li>• <strong>원자화장치의 역할:</strong> 시료 중의 금속 화합물을 기체 상태의 <strong>중성원자</strong>로 만들어 주는 장치입니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2) 원자화장치 3가지 비교표 -->
+        <div class="space-y-2.5">
+          <h3 class="font-extrabold text-slate-900 text-base">2) 원자화장치 3가지 방식 상세 비교</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">원자화 방식</th>
+                  <th class="py-2.5 px-3 font-bold w-2/5">원리 및 구성</th>
+                  <th class="py-2.5 px-3 font-bold w-1/5">장점</th>
+                  <th class="py-2.5 px-3 font-bold w-1/5">단점</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">① 화염방식<br><span class="text-xs font-normal text-slate-500">(Flame)</span></td>
+                  <td class="py-2.5 px-3"><strong>가연성 가스</strong>[아세틸렌(C<sub>2</sub>H<sub>2</sub>), 수소(H<sub>2</sub>)] + <strong>조연성 가스</strong>[공기 또는 아산화질소(N<sub>2</sub>O)]를 혼합해 불꽃을 만들어 이 열에 의해 시료를 원자화</td>
+                  <td class="py-2.5 px-3 text-emerald-800">가장 보편적</td>
+                  <td class="py-2.5 px-3 text-rose-800">유기화합물은 분석에 방해가 되므로 미리 분해시켜야 함</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">② 전기가열방식<br><span class="text-xs font-normal text-slate-500">(Electrothermal /<br>흑연로, Graphite Furnace)</span></td>
+                  <td class="py-2.5 px-3">흑연로에 시료 용액을 가한 다음 전류를 통과시켜 가열. 가열 온도 및 시간을 조절하여 3단계를 거침:<br><strong>건조 (Drying) → 회화 (Ashing) → 원자화 (Atomization)</strong></td>
+                  <td class="py-2.5 px-3 text-emerald-800">• 소량의 시료로 측정 가능<br>• 감도가 좋음 (원자화 효율 높음)<br>• 약간의 유기물이 있어도 무방 (회화 단계 존재)</td>
+                  <td class="py-2.5 px-3 text-rose-800">• 재현성이 떨어짐<br>• 장치가 복잡함</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">③ 냉증기방식<br><span class="text-xs font-normal text-slate-500">(Cold Vapor)</span></td>
+                  <td class="py-2.5 px-3">휘발성이 큰 시료(대표적으로 <strong>수은, Hg</strong>)로 화염방식이나 전기가열방식에서 시료 소실이 큰 경우에 사용.<br>금속을 <strong>화학반응</strong>하여 원자화한 후 <strong>비활성기체</strong>를 가하여 원자증기를 광로로 이동시킴</td>
+                  <td class="py-2.5 px-3 text-emerald-800">수은(Hg)의 경우 감도가 매우 좋음</td>
+                  <td class="py-2.5 px-3 text-rose-800">장치가 복잡함</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 1: AAS vs AES vs ICP 광학 경로 및 장치 구조 비교 모식도 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. AAS (원자흡광법) vs AES (원자발광법) vs ICP (유도결합플라즈마법) 광학 경로 및 장치 구조 비교</p>
+          <svg viewBox="0 0 820 300" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AAS, AES, ICP 광학 경로 및 장치 구조 비교 모식도">
+            <defs>
+              <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+              <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+            </defs>
+
+            <!-- 행 1: AAS -->
+            <rect x="8" y="8" width="804" height="86" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.4"/>
+            <text x="24" y="30" font-size="11.5" font-weight="800" fill="#312e81">1) 원자흡광법 (AAS) — 외부 광원램프(HCL) 필수</text>
+
+            <rect x="24" y="40" width="136" height="44" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="92" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">속빈음극램프 (HCL)</text>
+            <text x="92" y="74" text-anchor="middle" font-size="9" fill="#4338ca">원소별 램프 교체</text>
+
+            <line x1="162" y1="62" x2="210" y2="62" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+            <text x="186" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#4338ca">고유 복사선</text>
+
+            <rect x="214" y="40" width="176" height="44" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="302" y="58" text-anchor="middle" font-size="10.5" font-weight="800" fill="#312e81">원자화장치 (중성원자)</text>
+            <text x="302" y="74" text-anchor="middle" font-size="9" fill="#475569">화염 · 흑연로 · 냉증기</text>
+
+            <line x1="392" y1="62" x2="452" y2="62" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+            <text x="422" y="54" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4338ca">흡수 후 투과광</text>
+
+            <rect x="456" y="40" width="146" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+            <text x="529" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">파장선택기</text>
+            <text x="529" y="74" text-anchor="middle" font-size="9" fill="#475569">회절격자 (Grating)</text>
+
+            <line x1="604" y1="62" x2="646" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+            <rect x="650" y="40" width="146" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+            <text x="723" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">검출기 · 판독</text>
+            <text x="723" y="74" text-anchor="middle" font-size="9" fill="#475569">흡광도 정량 (개별 원소)</text>
+
+            <!-- 행 2: AES -->
+            <rect x="8" y="106" width="804" height="86" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.4"/>
+            <text x="24" y="128" font-size="11.5" font-weight="800" fill="#065f46">2) 원자발광법 (AES) — 외부 광원램프 불필요 (광원 X)</text>
+
+            <rect x="24" y="138" width="136" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="92" y="164" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">외부 광원 없음 (X)</text>
+
+            <rect x="214" y="138" width="176" height="44" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+            <text x="302" y="156" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">열/불꽃 들뜸원</text>
+            <text x="302" y="172" text-anchor="middle" font-size="9" fill="#047857">들뜬 원자 → 바닥상태 발광</text>
+
+            <line x1="392" y1="160" x2="452" y2="160" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+            <text x="422" y="152" text-anchor="middle" font-size="8.8" font-weight="700" fill="#047857">고유 방출광</text>
+
+            <rect x="456" y="138" width="146" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+            <text x="529" y="157" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">파장선택기</text>
+            <text x="529" y="172" text-anchor="middle" font-size="9" fill="#475569">회절격자 (Grating)</text>
+
+            <line x1="604" y1="160" x2="646" y2="160" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+            <rect x="650" y="138" width="146" height="44" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+            <text x="723" y="157" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">검출기 · 판독</text>
+            <text x="723" y="172" text-anchor="middle" font-size="9" fill="#475569">예: 정맥주사액 Na, K</text>
+
+            <!-- 행 3: ICP -->
+            <rect x="8" y="204" width="804" height="88" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.4"/>
+            <text x="24" y="226" font-size="11.5" font-weight="800" fill="#92400e">3) 유도결합플라즈마법 (ICP) — Ar 플라즈마 (6,000~10,000 K) · 다원소 동시분석</text>
+
+            <rect x="24" y="236" width="136" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+            <text x="92" y="255" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">검액 분무 + Ar 가스</text>
+            <text x="92" y="270" text-anchor="middle" font-size="9" fill="#b45309">고유 광원램프 불필요</text>
+
+            <line x1="162" y1="258" x2="210" y2="258" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+            <rect x="214" y="236" width="176" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="302" y="255" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Ar 플라즈마 토치</text>
+            <text x="302" y="270" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">초고온 6,000 ~ 10,000 K</text>
+
+            <line x1="392" y1="258" x2="452" y2="258" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+            <text x="422" y="250" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45309">방출광 / 이온</text>
+
+            <rect x="456" y="236" width="166" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+            <text x="539" y="255" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">ICP-OES (방출분광)</text>
+            <text x="539" y="270" text-anchor="middle" font-size="9" fill="#475569">특유 파장·강도 동시 측정</text>
+
+            <rect x="634" y="236" width="162" height="44" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+            <text x="715" y="255" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">ICP-MS (질량분석)</text>
+            <text x="715" y="270" text-anchor="middle" font-size="9" fill="#475569">이온 m/z · 피크강도 측정</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 원리 (AAS vs AES vs ICP) ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3. 원리</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">원자흡광법 (AAS) · 원자발광법 (AES) · 유도결합플라즈마법 (ICP)</h2>
+        </div>
+
+        <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <h3 class="font-extrabold text-indigo-950 text-base">1) 원자흡광법 (AAS, Atomic Absorption Spectrophotometry)</h3>
+            <p>• 금속 원자를 높은 온도로 가열하여 기체 상태의 <strong>중성원자화</strong>한 뒤, UV/Vis 영역의 빛을 흡수하는 것을 검출하는 방법입니다 (원자가 광원의 빛을 흡수한 후 <strong>흡수되지 않은 복사선</strong>을 검출).</p>
+            <p>• 주로 <strong>정량분석</strong>에 이용합니다 (<strong>표준곡선법[검량선법]</strong>과 <strong>표준물첨가법</strong> 이용).</p>
+            <p>• 측정하고자 하는 원소에 따라 램프(HCL)를 교체해야 하므로 정성분석이나 다원소 동시분석에는 잘 쓰지 않습니다.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <h3 class="font-extrabold text-emerald-950 text-base">2) 원자발광법 (AES, Atomic Emission Spectrophotometry)</h3>
+            <p>• 빛 또는 열에너지(불꽃 등)를 흡수한 원자가 바닥상태로 돌아오면서 방출시키는 <strong>고유 파장의 빛</strong>을 검출합니다.</p>
+            <p>• 외부 <strong>광원램프가 필요 없습니다</strong> (광원 X).</p>
+            <p>• 예: 혈액대용제(정맥 주사액) 중 <strong>칼륨(K), 나트륨(Na)</strong> 함량 정량.</p>
+          </div>
+
+          <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-amber-950 text-base">3) 유도결합플라즈마법 (ICP, Inductively Coupled Plasma spectroscopy)</h3>
+            <p>• <strong>플라즈마(고온의 이온화되어 있는 기체)</strong>를 이용하여 방출분광법(<strong>ICP-OES/AES</strong>)이나 질량분석법(<strong>ICP-MS</strong>)으로 원소를 분석합니다 (주로 원자발광법에 이용).</p>
+            <p>• <strong>아르곤(Ar) 가스</strong>를 사용하며 매우 높은 온도(<strong>6,000 ~ 10,000 K</strong>; K는 절대온도 켈빈)에서 검액을 분무 시 원자가 특유 파장을 방출하며, 이 방출 빛의 파장과 강도를 측정하여 각 원소를 동정 및 정량합니다.</p>
+            <p>• <strong>장점 4가지:</strong> ① 검출감도가 좋음 &nbsp;② 분석 가능한 농도 범위가 넓음 &nbsp;③ 매질(matrix)에 의한 방해 효과가 적음 &nbsp;④ 여러 원소의 동시 분석 가능 (고유 광원램프 불필요).</p>
+            <p>• <strong>적용 범위:</strong> <strong>아르곤(Ar)을 제외한 대부분의 원소</strong>에 적용 가능합니다.</p>
+          </div>
+        </div>
+
+        <!-- AAS vs AES vs ICP 핵심 비교표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/6">비교 항목</th>
+                <th class="py-2.5 px-3 font-bold">원자흡광법 (AAS)</th>
+                <th class="py-2.5 px-3 font-bold">원자발광법 (AES)</th>
+                <th class="py-2.5 px-3 font-bold">유도결합플라즈마법 (ICP)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2 px-3 font-bold bg-slate-50">검출 원리</td>
+                <td class="py-2 px-3">중성원자가 빛을 흡수한 후 남은 투과광 측정</td>
+                <td class="py-2 px-3">들뜬 원자가 바닥상태로 돌아오며 방출하는 빛 측정</td>
+                <td class="py-2 px-3">고온 Ar 플라즈마에서 방출광(OES) 또는 이온(MS) 측정</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold bg-slate-50">광원램프</td>
+                <td class="py-2 px-3 font-semibold text-indigo-700">필요 (속빈음극램프 HCL)</td>
+                <td class="py-2 px-3 font-semibold text-emerald-700">불필요 (광원 X)</td>
+                <td class="py-2 px-3 font-semibold text-amber-700">불필요 (Ar 플라즈마 자체 들뜸/이온화)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold bg-slate-50">동시 다원소 분석</td>
+                <td class="py-2 px-3">불리 (원소별 램프 교체 필요)</td>
+                <td class="py-2 px-3">가능</td>
+                <td class="py-2 px-3 font-semibold text-amber-800">매우 유리 (동시 분석 가능)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold bg-slate-50">주요 응용</td>
+                <td class="py-2 px-3">생약·의약품 중 개별 중금속 정량 (Pb, Cd, Hg 등)</td>
+                <td class="py-2 px-3">정맥 주사액 중 Na, K 정량</td>
+                <td class="py-2 px-3">Ar 제외 대부분 원소, 극미량 다원소 동시 정량</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 원자분광법에서의 방해인자 + SVG 2 ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4. 방해인자</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">원자분광법에서의 방해인자 3종 및 해결책</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <h3 class="font-extrabold text-indigo-950 text-base">1) 스펙트럼 방해인자</h3>
+            <p>① <strong>분자성 물질의 생성</strong>으로 넓은 흡수대 또는 방출대의 스펙트럼이 생기는 경우</p>
+            <p>② 빛을 반사하는 <strong>산화물 형성</strong></p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <h3 class="font-extrabold text-amber-950 text-base">2) 화학적 방해인자</h3>
+            <p>① <strong>휘발성이 낮은 화합물</strong>이 생성되는 경우 (원자화가 잘 이루어지지 않음)</p>
+          </div>
+
+          <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-4 space-y-1.5">
+            <h3 class="font-extrabold text-rose-950 text-base">3) 이온화 방해인자</h3>
+            <p>① <strong>알칼리금속</strong>은 이온화전위가 낮아 높은 열에너지에서 쉽게 이온화되어 중성원자화가 어려움 → <strong>분석 감도 저하</strong>.</p>
+            <p class="pt-1 border-t border-rose-200 text-rose-950"><strong>해결책:</strong> <strong>염화세슘 (CsCl)</strong> 등 이온화 억제제를 첨가하여 제거 (세슘이 대신 이온화되어 전자를 공급함으로써 분석 원소의 이온화를 억제).</p>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 2: 선스펙트럼 vs 띠스펙트럼 + 흑연로 3단계 온도 프로파일 + 방해인자 3종 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. (A) 원자 선스펙트럼 vs 분자 띠스펙트럼 &nbsp;|&nbsp; (B) 흑연로 3단계 온도 프로파일 &nbsp;|&nbsp; (C) 방해인자 3종 요약</p>
+          <svg viewBox="0 0 820 250" class="w-full h-auto max-w-4xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="원자 선스펙트럼 대 분자 띠스펙트럼, 흑연로 3단계 온도 프로파일, 방해인자 3종 요약">
+            <!-- (A) 선스펙트럼 vs 띠스펙트럼 -->
+            <rect x="8" y="8" width="256" height="234" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="136" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(A) 원자 vs 분자 스펙트럼</text>
+
+            <rect x="28" y="42" width="218" height="162" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- 분자 띠스펙트럼 (넓은 종모양, 연한 파랑) -->
+            <path d="M 42 202 C 75 200, 96 108, 136 108 C 176 108, 198 200, 232 202" fill="rgba(99,102,241,0.14)" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <!-- 원자 선스펙트럼 (매우 좁고 예리한 선, 빨강) -->
+            <line x1="136" y1="202" x2="136" y2="54" stroke="#e11d48" stroke-width="3"/>
+            <text x="136" y="49" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">원자 선스펙트럼 (매우 좁음)</text>
+            <text x="136" y="132" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4338ca">분자 띠스펙트럼</text>
+            <text x="136" y="145" text-anchor="middle" font-size="8.5" fill="#64748b">(전자+진동+회전)</text>
+
+            <line x1="28" y1="204" x2="246" y2="204" stroke="#334155" stroke-width="1.6"/>
+            <text x="136" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">파장 (λ) →</text>
+
+            <!-- (B) 흑연로 3단계 온도 프로파일 -->
+            <rect x="276" y="8" width="276" height="234" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="414" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(B) 전기가열(흑연로) 3단계 온도</text>
+
+            <rect x="306" y="42" width="232" height="162" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- 계단식 온도 프로파일 -->
+            <polyline points="312,196 322,174 374,174 388,136 446,136 458,64 516,64 526,196" fill="none" stroke="#d97706" stroke-width="3"/>
+
+            <!-- 단계 라벨 -->
+            <text x="348" y="166" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">① 건조</text>
+            <text x="348" y="188" text-anchor="middle" font-size="8.5" fill="#64748b">(Drying)</text>
+
+            <text x="417" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">② 회화</text>
+            <text x="417" y="150" text-anchor="middle" font-size="8.5" fill="#64748b">(유기물 제거)</text>
+
+            <text x="487" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">③ 원자화</text>
+            <text x="487" y="80" text-anchor="middle" font-size="8.5" fill="#be123c">(Atomization)</text>
+
+            <line x1="306" y1="204" x2="538" y2="204" stroke="#334155" stroke-width="1.6"/>
+            <line x1="306" y1="42" x2="306" y2="204" stroke="#334155" stroke-width="1.6"/>
+            <text x="292" y="124" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155" transform="rotate(-90 292 124)">온도 (℃)</text>
+            <text x="422" y="224" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">가열 시간 →</text>
+
+            <!-- (C) 방해인자 3종 요약 -->
+            <rect x="564" y="8" width="248" height="234" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="688" y="29" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">(C) 원자분광법 방해인자 3종</text>
+
+            <rect x="578" y="42" width="220" height="54" rx="8" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/>
+            <text x="588" y="60" font-size="10.5" font-weight="800" fill="#312e81">1. 스펙트럼 방해</text>
+            <text x="588" y="75" font-size="9.2" fill="#3730a3">• 분자성 물질 넓은 띠 흡수/방출</text>
+            <text x="588" y="88" font-size="9.2" fill="#3730a3">• 빛을 반사하는 산화물 형성</text>
+
+            <rect x="578" y="104" width="220" height="48" rx="8" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.2"/>
+            <text x="588" y="122" font-size="10.5" font-weight="800" fill="#92400e">2. 화학적 방해</text>
+            <text x="588" y="138" font-size="9.2" fill="#78350f">• 휘발성 낮은 화합물 생성 (원자화↓)</text>
+
+            <rect x="578" y="160" width="220" height="70" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+            <text x="588" y="178" font-size="10.5" font-weight="800" fill="#9f1239">3. 이온화 방해</text>
+            <text x="588" y="194" font-size="9.2" fill="#881337">• 알칼리금속 고온 이온화 → 감도↓</text>
+            <text x="588" y="210" font-size="9.2" font-weight="800" fill="#be123c">→ 해결: CsCl(이온화 억제제) 첨가</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 5: 약어 풀이 & 학습 정리 팁 ==================== -->
+      <article id="sec-5" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-emerald-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5. 정리 팁</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">주요 약어·기호 친절 풀이 및 혼동 포인트 정리</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>AAS:</strong> Atomic Absorption Spectrophotometry (원자흡광광도법)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>AES:</strong> Atomic Emission Spectrophotometry (원자발광광도법)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>ICP:</strong> Inductively Coupled Plasma (유도결합플라즈마)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>ICP-MS:</strong> ICP Mass Spectrometry (유도결합플라즈마 질량분석법)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>HCL:</strong> Hollow Cathode Lamp (속빈음극램프 / 중공음극램프)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>N<sub>2</sub>O / C<sub>2</sub>H<sub>2</sub>:</strong> 아산화질소(조연성) / 아세틸렌(가연성)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>Ar / K:</strong> 아르곤 가스 / 절대온도 켈빈 (Kelvin)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>CsCl:</strong> 염화세슘 (이온화 억제제)</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong>Å (옹스트롬):</strong> 1 Å = 0.1 nm = 10<sup>-10</sup> m</div>
+        </div>
+
+        <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 space-y-1.5 text-xs sm:text-sm text-sky-950 leading-relaxed">
+          <p class="font-extrabold text-sky-900">💡 혼동 포인트 한눈에 정리</p>
+          <p>• <strong>광원램프 유무:</strong> AAS(화염·전기가열·냉증기 모두 포함) = <strong>HCL 필요</strong> &nbsp;|&nbsp; AES, ICP = <strong>광원램프 불필요</strong></p>
+          <p>• <strong>수은(Hg) 원자화:</strong> 휘발성이 커서 화염·흑연로에서 소실이 크므로 <strong>냉증기방식 (Cold Vapor)</strong> 사용</p>
+          <p>• <strong>알칼리금속 이온화 방해:</strong> 이온화되면 중성원자 수 감소 → 감도 저하 → <strong>CsCl (염화세슘)</strong> 첨가로 억제</p>
+          <p>• <strong>ICP 기체와 온도:</strong> 아세틸렌이 아니라 <strong>아르곤(Ar) 가스</strong>로 <strong>6,000 ~ 10,000 K</strong> 형성 (Ar 제외 대부분 원소 동시분석 가능)</p>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 23문항 풀기 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 (13-1 ~ 13-23 · 23문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 7문항 풀기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (13장 · 7문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- 펜 색상 4종 (검정/파랑/빨강/초록) -->
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+        <button onclick="setPenColor('#059669')" id="pen-green"
+          class="w-6 h-6 rounded-full bg-emerald-600 transition" title="초록"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 13장 전체 (13-1 ~ 13-23, 총 23문항)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "13-1", type: "OX", question: "원자흡광법에서는 원자핵 스핀의 전이를 검출한다.", options: ["O", "X"], answer: 1, explanation: "원자흡광법은 원자의 최외각 전자의 전이와 관련된 빛의 흡수나 방출을 이용하는 것이다. 원자핵 스핀 전이는 NMR이다." },
+      { id: "13-2", type: "OX", question: "원자에서의 빛의 흡수 및 방출 스펙트럼은 선스펙트럼 형태로 나타난다.", options: ["O", "X"], answer: 0, explanation: "원자는 분자와 달리 진동·회전 전이가 없고 순수 전자전이만 일어나므로 폭이 매우 좁은 선스펙트럼으로 나타난다." },
+      { id: "13-3", type: "OX", question: "의약품의 중금속 시험에는 주로 핵자기공명법이 사용된다.", options: ["O", "X"], answer: 1, explanation: "일반적으로 원자분광법을 이용하여 중금속과 같은 무기이온을 분석한다." },
+      { id: "13-4", type: "OX", question: "화염방식의 원자흡광광도계에서는 아세틸렌과 같은 가연성 가스가 필요하다.", options: ["O", "X"], answer: 0, explanation: "화염방식은 아세틸렌(C<sub>2</sub>H<sub>2</sub>), 수소 같은 가연성 가스와 공기 또는 N<sub>2</sub>O를 혼합해 불꽃 열로 시료를 원자화한다." },
+      { id: "13-5", type: "OX", question: "원자발광법은 분석 대상 원소에 따라 고유한 광원램프가 필요하다.", options: ["O", "X"], answer: 1, explanation: "원자발광법은 열/플라즈마 에너지를 흡수한 원자가 스스로 방출하는 빛을 측정하므로 광원램프가 필요 없다." },
+      { id: "13-6", type: "OX", question: "혈액대용제로 사용되는 정맥 주사액 중 칼륨과 나트륨의 함량은 원자발광법을 이용하여 정량할 수 있다.", options: ["O", "X"], answer: 0, explanation: "Na, K 같은 알칼리금속 원소는 들뜸이 잘 일어나 원자발광법(불꽃발광법 등)으로 정량할 수 있다." },
+      { id: "13-7", type: "OX", question: "원자흡광법을 이용하여 생약인 오미자 중 불순물인 수은의 혼입여부를 분석할 때, 화염방식을 이용하여 시료를 원자화한다.", options: ["O", "X"], answer: 1, explanation: "수은(Hg)은 휘발성이 큰 금속이므로 화염방식이나 전기가열방식에서는 소실이 크다. 따라서 냉증기 방식을 이용하여 원자화한다." },
+      { id: "13-8", type: "OX", question: "유도결합플라즈마법은 이론적으로 아르곤을 제외한 거의 모든 원소의 분석이 가능하다.", options: ["O", "X"], answer: 0, explanation: "ICP는 아르곤(Ar) 가스를 플라즈마 형성 기체로 사용하므로 아르곤을 제외한 대부분의 원소에 적용 가능하다." },
+      { id: "13-9", type: "OX", question: "생약의 순도시험 중 중금속 분석을 위해 적외선분광광도법을 사용한다.", options: ["O", "X"], answer: 1, explanation: "생약 중 중금속 분석에는 주로 원자분광법이 사용된다. 적외선분광광도법은 유기화합물의 작용기 확인에 쓰인다." },
+      { id: "13-10", type: "OX", question: "중공음극램프(속빈음극램프)는 원자흡광광도계에서 사용되는 광원이다.", options: ["O", "X"], answer: 0, explanation: "원자 흡수선은 매우 좁으므로 측정 원소가 코팅된 중공음극램프(HCL)를 광원으로 사용한다." },
+      { id: "13-11", type: "OX", question: "원자흡광법에서 주로 사용하는 빛의 영역은 자외선 및 가시광선이다.", options: ["O", "X"], answer: 0, explanation: "원자흡광법은 기체 상태 중성원자의 최외각 전자 전이에 해당하는 자외선(180~400 nm) 및 가시광선(400~780 nm) 영역을 주로 사용한다." },
+      { id: "13-12", type: "OX", question: "원자흡광법에서는 측정하고자 하는 원소가 코팅된 중공음극램프를 광원으로 사용한다.", options: ["O", "X"], answer: 0, explanation: "각 원자의 고유 흡수선과 일치하는 파장의 복사선을 방출하기 위해 측정 원소가 코팅된 램프를 사용한다." },
+      { id: "13-13", type: "OX", question: "생약 중 개별 중금속의 분석에는 원자흡광법을 주로 사용한다.", options: ["O", "X"], answer: 0, explanation: "원자흡광법은 원소별 고유 램프를 사용하여 생약 중 납, 카드뮴, 비소, 수은 등 개별 중금속 정량에 주로 사용된다." },
+      { id: "13-14", type: "OX", question: "원자흡광법에서 원자화 과정 시 높은 열에너지에 의한 이온화 현상은 분석의 감도를 증가시킨다.", options: ["O", "X"], answer: 1, explanation: "원자화 과정 시 높은 열에너지에 의한 이온화 현상은 중성원자 수를 감소시켜 분석의 주요 방해요인(감도 저하)이 된다. CsCl 첨가로 억제한다." },
+      { id: "13-15", type: "OX", question: "원자발광광도법은 최외각 전자의 전이 현상을 이용한 분석법이다.", options: ["O", "X"], answer: 0, explanation: "원자흡광법과 원자발광법 모두 원자의 최외각 전자 전이를 이용한다." },
+      { id: "13-16", type: "OX", question: "원자에서의 빛의 방출 스펙트럼은 연속스펙트럼의 형태로 나타난다.", options: ["O", "X"], answer: 1, explanation: "원자에서의 빛의 흡수 및 방출 스펙트럼은 모두 폭이 좁은 선스펙트럼 형태로 나타난다." },
+      { id: "13-17", type: "OX", question: "원자흡광법에서 원자화 장치로 화염방식, 전기가열방식, 냉증기방식 등이 사용된다.", options: ["O", "X"], answer: 0, explanation: "AAS의 3대 원자화 장치는 화염방식, 전기가열방식(흑연로), 냉증기방식이다." },
+      { id: "13-18", type: "OX", question: "원자흡광법에서 전기가열방식의 원자화법을 이용 시 광원램프는 필요 없다.", options: ["O", "X"], answer: 1, explanation: "원자흡광법(AAS)은 사용되는 원자화 방식(화염·전기가열·냉증기)과 무관하게 셋 다 광원램프(HCL)가 필요하다." },
+      { id: "13-19", type: "OX", question: "유도결합플라즈마법은 에너지를 흡수한 원자가 방출시키는 고유 파장의 빛을 검출하는 원자발광법의 대표적인 방법이다.", options: ["O", "X"], answer: 0, explanation: "ICP는 고온 아르곤 플라즈마에서 들뜬 원자가 방출하는 고유 파장의 빛을 측정하는 원자발광법(ICP-OES)에 주로 이용된다." },
+      { id: "13-20", type: "OX", question: "유도결합플라즈마법은 아세틸렌과 공기의 혼합 기체를 이용하여 높은 온도의 플라즈마로 만들어 원소들을 분석하는데 이용한다.", options: ["O", "X"], answer: 1, explanation: "ICP는 아르곤(Ar) 가스를 이용하여 6,000~10,000 K의 고온 플라즈마를 만든다. 아세틸렌은 화염방식 AAS에 쓰이며 고온 플라즈마에는 불안정해 쓰지 않는다." },
+      { id: "13-21", type: "OX", question: "유도결합플라즈마 광원은 분석 가능한 농도 범위가 좁고, 다른 물질들에 의한 매질 효과가 많아서 분석에 있어서 큰 방해 요인이 된다.", options: ["O", "X"], answer: 1, explanation: "ICP 광원은 온도가 매우 높고 도넛 모양의 플라즈마를 형성하여, 분석 가능한 농도 범위가 매우 넓고 다른 물질들에 의한 매질 효과(matrix effect)가 적다." },
+      { id: "13-22", type: "OX", question: "유도결합플라즈마 광원은 원소에 따른 고유의 광원램프가 필요 없다.", options: ["O", "X"], answer: 0, explanation: "아르곤 플라즈마 자체가 원자화 및 들뜸원 역할을 하므로 원소별 고유 램프가 필요 없어 여러 원소의 동시 분석이 가능하다." },
+      { id: "13-23", type: "OX", question: "유도결합플라즈마 광원을 이온화원으로 사용하여 질량분석법에 응용하여 정성·정량 분석이 가능하다.", options: ["O", "X"], answer: 0, explanation: "질량분석계를 검출계로 연결하여 ICP로 이온화된 원소의 m/z값과 피크 강도를 측정하는 방법을 유도결합플라즈마 질량분석법(ICP-MS)이라 하며 정성·정량에 활용된다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 13장 전체 (총 7문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2014 모평 10번",
+        type: "MC",
+        question: "원자분광법으로 수은을 분석할 때, 가장 적합한 원자화 장치는 무엇인가?",
+        options: [
+          "① 질량분석 방식",
+          "② 냉증기 방식",
+          "③ 전기가열 방식",
+          "④ 화염 방식",
+          "⑤ 유도결합플라즈마 방식"
+        ],
+        answer: 1,
+        explanation: "수은(Hg)은 휘발성이 커서 화염방식이나 전기가열방식에서는 시료의 소실이 크다. 화학반응으로 원자화한 뒤 비활성기체로 원자증기를 광로로 이동시키는 냉증기 방식이 가장 적합하며 감도가 매우 좋다."
+      },
+      {
+        id: "2015 1차 모평 8번",
+        type: "MC",
+        question: "다음 중 생약에 불순물로 존재하는 중금속을 정량하는데 가장 적절한 분석법은?",
+        options: [
+          "① 자외가시부흡광도측정법",
+          "② 핵자기공명분광법",
+          "③ 원자흡광광도법",
+          "④ 라만분광법",
+          "⑤ 적외부스펙트럼측정법"
+        ],
+        answer: 2,
+        explanation: "원자분광법(원자흡광광도법)은 원자에 의한 빛의 흡수와 방출을 이용하여 시료에 함유된 금속 원소(중금속)의 종류와 양을 분석하는 데 가장 적절하다."
+      },
+      {
+        id: "67회 8번",
+        type: "MC",
+        question: "생체 시료에 있는 미량의 Cr, Cu, Mn, Zn 금속원소를 동시에 확인하고자 할 때 적합한 분석법은?",
+        options: [
+          "① 라만분광법",
+          "② 핵자기공명분광법",
+          "③ 유도결합플라즈마법",
+          "④ 기체크로마토그래피",
+          "⑤ UV/Vis 분광법"
+        ],
+        answer: 2,
+        explanation: "유도결합플라즈마법(ICP)은 Ar 가스로 6,000~10,000 K의 고온을 형성하여 원소별 램프 교체 없이 여러 금속 원소(Cr, Cu, Mn, Zn)의 동시 분석이 가능하고 검출감도가 우수하다."
+      },
+      {
+        id: "72회 8번",
+        type: "MC",
+        question: "유도결합플라즈마발광광도법(ICP)을 이용하여 정량하는 약물은?",
+        options: [
+          "① D-소르비톨 액",
+          "② 포도당 주사액",
+          "③ 셀레늄 가루",
+          "④ 레티놀팔미테이트유",
+          "⑤ 클로르페니라민말레산염 정"
+        ],
+        answer: 2,
+        explanation: "ICP는 원자들의 결합 상태보다는 시료 중 원소(금속·준금속)의 종류와 양을 분석하는 방법이다. 셀레늄 가루는 셀레늄(Se) 원자의 양을 측정하여 정량하므로 ICP가 가장 적절하다. 나머지 선지는 C, H, O, N 위주의 유기화합물이다."
+      },
+      {
+        id: "73회 8번",
+        type: "MC",
+        question: "미나마타병으로 입원한 환자의 소변 시료에서 수은 농도를 직접적으로 측정할 수 있는 분석법은?",
+        options: [
+          "① 라만분광법",
+          "② 형광광도법",
+          "③ 적외선분광광도법",
+          "④ 자외가시부흡광광도법",
+          "⑤ 유도결합플라즈마분광법"
+        ],
+        answer: 4,
+        explanation: "수은(Hg)과 같은 금속 원소의 직접 정량은 원자분광법(유도결합플라즈마분광법, ICP)으로 수행한다. ① 라만분광법(분자 진동 편극도), ② 형광(수은은 형광 없음), ③ IR(유기물 작용기), ④ UV-Vis(발색단 필요)는 직접 측정에 부적절하다."
+      },
+      {
+        id: "76회 7번",
+        type: "MC",
+        question: "원자흡광광도법에서 냉증기 방식으로 시료를 원자화시켜 분석하는 것은?",
+        options: ["① Cu", "② Fe", "③ Hg", "④ Pb", "⑤ Zn"],
+        answer: 2,
+        explanation: "냉증기 방식은 휘발성이 큰 시료의 원자화에 사용되며 대표적으로 수은(Hg) 분석에 쓰여 매우 높은 감도를 얻는다."
+      },
+      {
+        id: "77회 9번",
+        type: "MC",
+        question: "윌슨병(Wilson disease)이 있는 환자의 혈액 시료에서 구리 농도를 직접적으로 측정할 수 있는 분석법은?",
+        options: [
+          "① 라만분광법",
+          "② 형광분광법",
+          "③ 적외부스펙트럼측정법",
+          "④ 자외가시부흡광도측정법",
+          "⑤ 유도결합 플라즈마 분광법"
+        ],
+        answer: 4,
+        explanation: "구리(Cu)와 같은 극미량 금속 원소를 직접 정량하는 데는 고온 아르곤 플라즈마를 이용하는 유도결합 플라즈마 분광법(ICP)이 적합하다. UV-Vis는 별도의 발색 시약 착물 형성이 필요해 직접 측정이 아니며, 라만·형광·IR은 원자 상태 금속 직접 측정에 부적절하다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_spectro_2_5_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_spectro_2_5_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">풀이 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답만 다시 풀기
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-indigo-600 text-white border border-indigo-700 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = {
+        "#1e293b": "pen-black",
+        "#1d4ed8": "pen-blue",
+        "#dc2626": "pen-red",
+        "#059669": "pen-green"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

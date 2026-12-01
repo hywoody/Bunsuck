@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 정성분석 1-2. 산, 염기, 완충용액 (완전판)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > span:last-child {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-radical {
+      font-size: 1.2em;
+      line-height: 1;
+      margin-right: 1px;
+      font-weight: 700;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid currentColor;
+      padding: 1px 4px 0 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* 깔끔한 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-500 font-medium">정성분석 · 2장 산·염기·완충용액</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            정성분석 1-2. 산, 염기, 완충용액
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700">
+          📘 1. 술빵 개념 완전정복
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          ✍️ 2. 요약집 연습문제 (17문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+          🎯 3. 단원별 기출문제 (15문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-2-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2-1. 산과 염기</a>
+        <a href="#sec-2-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2-2. 산·염기 수용액의 평형</a>
+        <a href="#sec-2-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2-3. 완충 용액</a>
+      </div>
+
+      <!-- ==================== Section 2-1. 산과 염기 ==================== -->
+      <article id="sec-2-1" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2-1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">산과 염기 — 정의, 짝산·짝염기, 수평화 효과, pH</h2>
+        </div>
+
+        <!-- (1) 산과 염기의 개념 (3열 비교표) -->
+        <div class="space-y-3">
+          <h3 class="text-base font-extrabold text-indigo-950">(1) 산과 염기의 개념</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">이론 구분</th>
+                  <th class="py-2.5 px-3 font-bold w-1/4">산 (Acid)</th>
+                  <th class="py-2.5 px-3 font-bold w-1/4">염기 (Base)</th>
+                  <th class="py-2.5 px-3 font-bold">비고 및 적용 범위</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">Arrhenius 설</td>
+                  <td class="py-2.5 px-3"><strong>H<sup>+</sup> donor</strong><br><span class="text-xs text-slate-500">(수용액에서 H<sup>+</sup> 내놓음)</span></td>
+                  <td class="py-2.5 px-3"><strong>OH<sup>-</sup> donor</strong><br><span class="text-xs text-slate-500">(수용액에서 OH<sup>-</sup> 내놓음)</span></td>
+                  <td class="py-2.5 px-3 text-slate-700">수용액에 한정</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">Brønsted-Lowry 설</td>
+                  <td class="py-2.5 px-3"><strong>proton (H<sup>+</sup>) donor</strong><br><span class="text-xs text-slate-500">(양성자 주개)</span></td>
+                  <td class="py-2.5 px-3"><strong>proton (H<sup>+</sup>) acceptor</strong><br><span class="text-xs text-slate-500">(양성자 받개)</span></td>
+                  <td class="py-2.5 px-3 text-slate-700">비수용매나 기체상까지 산·염기 개념 확장, 짝산·짝염기 개념을 설명</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-bold text-slate-900">Lewis 설</td>
+                  <td class="py-2.5 px-3"><strong>electron-pair acceptor</strong><br><span class="text-xs text-slate-500">(전자쌍 받개)</span></td>
+                  <td class="py-2.5 px-3"><strong>electron-pair donor</strong><br><span class="text-xs text-slate-500">(전자쌍 주개)</span></td>
+                  <td class="py-2.5 px-3 text-slate-700">배위결합에 의한 착화합물 생성반응 설명</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- (2) 짝산과 짝염기 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(2) 짝산과 짝염기</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div>
+              <p class="font-bold text-slate-900">1) 정의</p>
+              <p class="text-slate-700 mt-1">서로 proton(H<sup>+</sup>)을 잃거나 얻음으로써 산 또는 염기로 상호 관계를 갖게 되는 쌍</p>
+              <div class="mt-2 space-y-2 bg-white border border-slate-200 rounded-xl p-3 text-xs sm:text-sm">
+                <div>
+                  • <strong>예시 반응식 1</strong>: HCl(g) <span class="text-rose-700 font-bold">[산1]</span> + H<sub>2</sub>O(l) <span class="text-blue-700 font-bold">[염기2]</span> ⇌ H<sub>3</sub>O<sup>+</sup>(aq) <span class="text-blue-700 font-bold">[산2]</span> + Cl<sup>-</sup>(aq) <span class="text-rose-700 font-bold">[염기1]</span><br>
+                  <span class="text-slate-500">→ 짝산-짝염기 쌍: (HCl / Cl<sup>-</sup>), (H<sub>3</sub>O<sup>+</sup> / H<sub>2</sub>O)</span>
+                </div>
+                <div class="pt-1 border-t border-slate-100">
+                  • <strong>예시 반응식 2</strong>: NH<sub>3</sub> <span class="text-rose-700 font-bold">[염기1]</span> + H<sub>2</sub>O <span class="text-blue-700 font-bold">[산2]</span> ⇌ OH<sup>-</sup> <span class="text-blue-700 font-bold">[염기2]</span> + NH<sub>4</sub><sup>+</sup> <span class="text-rose-700 font-bold">[산1]</span><br>
+                  <span class="text-slate-500">→ 짝산-짝염기 쌍: (NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub>), (H<sub>2</sub>O / OH<sup>-</sup>)</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-bold text-slate-900">2) 세기 관계</p>
+              <p class="text-slate-700 mt-1">일반적으로 강산의 짝염기는 약염기이고, 약산의 짝염기는 강염기입니다.</p>
+              <ul class="mt-1.5 space-y-1 text-xs sm:text-sm text-slate-700 pl-2">
+                <li>※ 초산(CH<sub>3</sub>COOH)의 짝염기(CH<sub>3</sub>COO<sup>-</sup>)는 염산(HCl)의 짝염기(Cl<sup>-</sup>)보다 강합니다. 하지만 매우 약한 산의 짝염기도 OH<sup>-</sup>보다 강할 수 없습니다.</li>
+                <li>※ 수용액에서 강염기의 짝산은 산으로서의 특성이 거의 없습니다.</li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-bold text-slate-900">3) 물의 양쪽성과 이온적 (<span class="math-var">K</span><sub>w</sub>)</p>
+              <p class="text-slate-700 mt-1">물(H<sub>2</sub>O)은 OH<sup>-</sup>의 짝산이고 H<sub>3</sub>O<sup>+</sup>의 짝염기입니다.</p>
+              <div class="mt-2 bg-white border border-slate-200 rounded-xl p-3 text-center space-y-1">
+                <div class="font-bold text-slate-800">H<sub>2</sub>O + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>-</sup></div>
+                <div class="text-base math-eq text-indigo-950"><span class="math-var">K</span><sub>w</sub> = [H<sup>+</sup>][OH<sup>-</sup>] = 1.0 × 10<sup>-14</sup> <span class="text-xs font-normal text-slate-500">(25℃ 기준)</span></div>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs mt-2">
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">K</span><sub>w</sub></strong>: 물의 이온적 / 자동이온화 상수 (무단위, 온도 의존적)</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>[H<sup>+</sup>], [OH<sup>-</sup>]</strong>: 수소이온 및 수산화이온 몰농도 (mol/L)</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-bold text-slate-900">4) 짝산-짝염기 해리상수 관계</p>
+              <p class="text-slate-700 mt-1">산해리상수(<span class="math-var">K</span><sub>a</sub>)와 그 짝염기의 염기해리상수(<span class="math-var">K</span><sub>b</sub>)의 곱은 <span class="math-var">K</span><sub>w</sub>로 항상 일정합니다.</p>
+              <div class="mt-2 bg-white border border-slate-200 rounded-xl p-3 text-center text-sm sm:text-base math-eq text-indigo-950">
+                <span class="math-var">K</span><sub>a</sub> · <span class="math-var">K</span><sub>b</sub> = [H<sup>+</sup>]<span class="math-var">γ</span><sub>H+</sub> · [OH<sup>-</sup>]<span class="math-var">γ</span><sub>OH-</sub> = <span class="math-var">K</span><sub>w</sub>
+                <span class="text-xs font-normal text-slate-500 block mt-1">(몰농도 근사 시: <span class="math-var">K</span><sub>a</sub> · <span class="math-var">K</span><sub>b</sub> = <span class="math-var">K</span><sub>w</sub> = 10<sup>-14</sup>, &nbsp; p<span class="math-var">K</span><sub>a</sub> + p<span class="math-var">K</span><sub>b</sub> = 14)</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs mt-2">
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">K</span><sub>a</sub></strong>: 산해리상수</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">K</span><sub>b</sub></strong>: 짝염기의 염기해리상수</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">γ</span><sub>H+</sub>, <span class="math-var">γ</span><sub>OH-</sub></strong>: 각 이온의 활동도계수 (무단위)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (3) 수평화 효과 (Leveling effect) -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(3) 수평화 효과 (Leveling effect)</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-slate-700 leading-relaxed">
+            <p>• 수용액에서 가능한 가장 센 산은 <strong>H<sub>3</sub>O<sup>+</sup> (H<sup>+</sup>)</strong>이고, 가장 센 염기는 <strong>OH<sup>-</sup></strong>입니다.</p>
+            <p>• H<sub>3</sub>O<sup>+</sup>보다 센 산은 물에 양성자를 주어 H<sub>3</sub>O<sup>+</sup>의 세기로 감소시키며, OH<sup>-</sup>보다 더 센 모든 염기는 물에서 H<sup>+</sup>를 제거하여 OH<sup>-</sup> 수준으로 세기를 감소시키는 현상입니다.</p>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs sm:text-sm">
+              <p>※ <strong>비수용성 용매에서의 구별</strong>: 수용액에서 구별되지 않는 산과 염기의 세기가 비수용성 용매에서는 구별될 수 있습니다. 예: HClO<sub>4</sub>와 HCl은 수용액에서 거의 100% 해리하므로 세기가 구별되지 않지만(수평화 효과), <strong>빙초산 용매</strong>에서는 HClO<sub>4</sub>가 HCl보다 훨씬 더 강한 산입니다.</p>
+              <p>※ <strong>양성자성 용매(protic solvent)가 갖는 성질</strong>: <strong>자기해리(자기이온화, autoprotolysis)</strong>, <strong>수평화 효과(leveling effect)</strong>.</p>
+              <p>※ <strong>염인 동시에 산인 것의 예</strong>: <strong>Pyridine·HCl</strong> (피리딘염산염)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- (4) pH -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(4) pH</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div>
+              <p class="font-bold text-slate-900">1) pH의 정확한 정의</p>
+              <div class="mt-2 bg-white border border-slate-200 rounded-xl p-3 text-center text-base math-eq text-indigo-950">
+                pH = -log(<span class="math-var">A</span><sub>H+</sub>) = -log([H<sup>+</sup>] · <span class="math-var">γ</span><sub>H+</sub>)
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs mt-2">
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">A</span><sub>H+</sub></strong>: 수소이온의 활동도</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong>[H<sup>+</sup>]</strong>: 수소이온 몰농도 (mol/L)</span>
+                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">γ</span><sub>H+</sub></strong>: 수소이온 활동도계수 (무단위)</span>
+              </div>
+            </div>
+            <p><strong>2) 액성 판별</strong>: <span class="math-var">A</span><sub>H+</sub> &gt; <span class="math-var">A</span><sub>OH-</sub> 인 용액은 <strong>산성</strong>, <span class="math-var">A</span><sub>H+</sub> &lt; <span class="math-var">A</span><sub>OH-</sub> 인 용액은 <strong>염기성</strong>입니다.</p>
+            <p><strong>3) pH 측정 방법</strong>: 지시약법, pH 미터법</p>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+              <strong>※ pH 미터의 원리와 알칼리 오차 (알칼리 효과):</strong><br>
+              pH 미터는 수소 이온에 선택적인 <strong>유리전극</strong>을 장치한 전위차계로, 전극에 내장된 용액과 검액 간의 <strong>수소이온 농도(활동도) 차</strong>로 인해 생성되는 전위차를 전극으로 감지하여 측정합니다(수소이온이 유리막을 통과하는 것이 아닙니다).<br>
+              이 유리전극은 <strong>Na<sup>+</sup> 이온</strong>에 대해서도 상당한 정도로 감응하기 때문에, 다량의 Na<sup>+</sup>가 함유된 강알칼리 용액에서는 <strong>pH가 실제보다 낮게 측정</strong>됩니다(즉, 수소이온 농도가 실제보다 높게 측정됨 → 알칼리 오차/알칼리 효과).
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== Section 2-2. 산·염기 수용액의 평형 ==================== -->
+      <article id="sec-2-2" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2-2</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">산·염기 수용액의 평형 — 강/약산·염기, 체계적 계산, 다양성자성, 공통이온, 등전점</h2>
+        </div>
+
+        <!-- (1) 강산과 강염기 -->
+        <div class="space-y-2.5 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(1) 강산과 강염기 (수용액 중 완전전리)</h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-slate-900">강산</p>
+              <p class="text-slate-700 mt-1">HCl, HBr, HI, H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub>, HClO<sub>4</sub></p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold text-slate-900">강염기</p>
+              <p class="text-slate-700 mt-1">LiOH, NaOH, KOH, RbOH, CsOH, R<sub>4</sub>NOH (4급 암모늄 수산화물)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- (2) 약산과 약염기 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(2) 약산과 약염기</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-xs sm:text-sm space-y-1">
+              <p>• <strong>대표 약산</strong> — 초산(HAc, CH<sub>3</sub>COOH): HAc + H<sub>2</sub>O ⇌ Ac<sup>-</sup> + H<sub>3</sub>O<sup>+</sup> (<span class="math-var">K</span><sub>a</sub> = 1.8 × 10<sup>-5</sup>)</p>
+              <p>• <strong>대표 약염기</strong> — 메틸아민(CH<sub>3</sub>NH<sub>2</sub>): CH<sub>3</sub>NH<sub>2</sub> + H<sub>2</sub>O ⇌ CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> + OH<sup>-</sup> (<span class="math-var">K</span><sub>b</sub> = 4.4 × 10<sup>-4</sup>)</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-bold text-slate-900">1) 약산 수용액 (<span class="math-var">C</span> ≫ [H<sup>+</sup>] ≫ [OH<sup>-</sup>])</p>
+                <div class="text-base math-eq text-indigo-950">
+                  [H<sup>+</sup>] = <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="math-var">K</span><sub>a</sub> · <span class="math-var">C</span></span></span> = <span class="math-var">C</span> · <span class="math-var">α</span>
+                </div>
+                <p class="text-xs text-slate-600">유도: √(<span class="math-var">C</span>·<span class="math-var">α</span><sup>2</sup> · <span class="math-var">C</span>) = <span class="math-var">C</span>·<span class="math-var">α</span><br>
+                (<span class="math-var">K</span><sub>a</sub>: 산해리상수, <span class="math-var">C</span>: 초기 몰농도[mol/L], <span class="math-var">α</span>: 전리도)</p>
+                <p class="text-xs text-indigo-900 font-semibold">※ 짝산의 <span class="math-var">K</span><sub>a</sub>가 작을수록 그 짝염기의 염기도(<span class="math-var">K</span><sub>b</sub> = <span class="math-var">K</span><sub>w</sub>/<span class="math-var">K</span><sub>a</sub>)가 큽니다.</p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-bold text-slate-900">2) 약염기 수용액 (<span class="math-var">C</span> ≫ [OH<sup>-</sup>] ≫ [H<sup>+</sup>])</p>
+                <div class="text-base math-eq text-indigo-950">
+                  [OH<sup>-</sup>] = <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="math-var">K</span><sub>b</sub> · <span class="math-var">C</span></span></span> = <span class="math-var">C</span> · <span class="math-var">α</span>
+                </div>
+                <p class="text-xs text-slate-600">예: NH<sub>4</sub>OH 수용액 (<span class="math-var">K</span><sub>b</sub>: 염기해리상수, <span class="math-var">C</span>: 초기 몰농도[mol/L])</p>
+                <p class="text-xs text-indigo-900 font-semibold">※ 질량작용의 법칙: 약전해질의 용액은 온도가 일정할 때 농도에 관계없이 전리상수(<span class="math-var">K</span><sub>a</sub>, <span class="math-var">K</span><sub>b</sub>)가 일정합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (3) 평형식의 체계적인 계산법 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(3) 평형식의 체계적인 계산법 (이양성자산 H<sub>2</sub>A의 예)</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-slate-700">
+            <p><strong>1) 존재하는 모든 평형식 및 평형상수식 작성:</strong></p>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs sm:text-sm">
+              <div>• H<sub>2</sub>A + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + HA<sup>-</sup> &nbsp;→&nbsp; <span class="math-var">K</span><sub>1</sub> = <span class="frac"><span>[H<sup>+</sup>][HA<sup>-</sup>]</span><span>[H<sub>2</sub>A]</span></span></div>
+              <div>• HA<sup>-</sup> + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>2-</sup> &nbsp;→&nbsp; <span class="math-var">K</span><sub>2</sub> = <span class="frac"><span>[H<sup>+</sup>][A<sup>2-</sup>]</span><span>[HA<sup>-</sup>]</span></span></div>
+              <div>• 2H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>-</sup> &nbsp;→&nbsp; <span class="math-var">K</span><sub>w</sub> = [H<sup>+</sup>][OH<sup>-</sup>]</div>
+            </div>
+            <p><strong>2) 질량균형식 (Mass balance):</strong> [H<sub>2</sub>A] + [HA<sup>-</sup>] + [A<sup>2-</sup>] = <span class="math-var">C</span> (<span class="math-var">C</span>: H<sub>2</sub>A의 포르말농도, mol/L)</p>
+            <p><strong>3) 전하균형식 (Charge balance):</strong> [H<sup>+</sup>] = [OH<sup>-</sup>] + [HA<sup>-</sup>] + <strong>2</strong>[A<sup>2-</sup>]<br>
+            <span class="text-xs text-rose-700 font-semibold">※ 2가 전하를 띤 A<sup>2-</sup>에 계수 2를 곱하였음을 반드시 유의하세요!</span></p>
+            <p><strong>4) 풀이:</strong> 미지항의 수와 식의 수를 비교하여 수식을 풀며, 근사식 적용 가능 여부를 확인합니다.</p>
+          </div>
+        </div>
+
+        <!-- (4) 다양성자성 산·염기 수용액 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(4) 다양성자성 산·염기 수용액</h3>
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 text-center text-sm sm:text-base math-eq text-indigo-950">
+            삼양성자성 산·염기 해리상수 관계식: &nbsp; <span class="math-var">K</span><sub>a1</sub> · <span class="math-var">K</span><sub>b3</sub> = <span class="math-var">K</span><sub>a2</sub> · <span class="math-var">K</span><sub>b2</sub> = <span class="math-var">K</span><sub>a3</sub> · <span class="math-var">K</span><sub>b1</sub> = <span class="math-var">K</span><sub>w</sub>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <!-- 이양성자성 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+              <p class="font-bold text-slate-900">1) 이양성자성 약산 (H<sub>2</sub>A)</p>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <strong>① 산성형 (H<sub>2</sub>A, 예: H<sub>2</sub>S)</strong>: 대부분 <span class="math-var">K</span><sub>1</sub> ≫ <span class="math-var">K</span><sub>2</sub>이므로 <span class="math-var">K</span><sub>a</sub> = <span class="math-var">K</span><sub>a1</sub>인 일양성자성 약산처럼 취급.<br>
+                  → <strong>[H<sup>+</sup>] ≈ √(<span class="math-var">K</span><sub>a1</sub> · <span class="math-var">C</span>)</strong>, 이때 <strong>[A<sup>2-</sup>] ≈ <span class="math-var">K</span><sub>a2</sub></strong> (농도 <span class="math-var">C</span>와 무관!)
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  <strong>② 염기성형 (A<sup>2-</sup>)</strong>: <span class="math-var">K</span><sub>b1</sub> ≫ <span class="math-var">K</span><sub>b2</sub>이므로 <span class="math-var">K</span><sub>b</sub> = <span class="math-var">K</span><sub>b1</sub> (= <span class="math-var">K</span><sub>w</sub>/<span class="math-var">K</span><sub>a2</sub>)인 일양성자성 약염기처럼 취급.<br>
+                  → <strong>[OH<sup>-</sup>] ≈ √(<span class="math-var">K</span><sub>b1</sub> · <span class="math-var">C</span>)</strong>, 이때 <strong>[H<sub>2</sub>A] ≈ <span class="math-var">K</span><sub>b2</sub> (= <span class="math-var">K</span><sub>w</sub>/<span class="math-var">K</span><sub>a1</sub>)</strong>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-200 space-y-1.5">
+                  <strong>③ 중간형 (HA<sup>-</sup>, 예: NaHCO<sub>3</sub> 등 양쪽성 물질)</strong>:<br>
+                  • 정밀 근사식 (<span class="math-var">C</span> ≫ [H<sup>+</sup>], <span class="math-var">C</span> ≫ [OH<sup>-</sup>]):<br>
+                  [H<sup>+</sup>] = <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="frac"><span><span class="math-var">K</span><sub>1</sub>·<span class="math-var">K</span><sub>2</sub>·<span class="math-var">C</span> + <span class="math-var">K</span><sub>1</sub>·<span class="math-var">K</span><sub>w</sub></span><span><span class="math-var">K</span><sub>1</sub> + <span class="math-var">C</span></span></span></span></span><br>
+                  • 간편 근사식 (<span class="math-var">K</span><sub>2</sub>·<span class="math-var">C</span> ≫ <span class="math-var">K</span><sub>w</sub> 이고 <span class="math-var">K</span><sub>1</sub> ≪ <span class="math-var">C</span>):<br>
+                  <strong>[H<sup>+</sup>] = √(<span class="math-var">K</span><sub>1</sub> · <span class="math-var">K</span><sub>2</sub>) → pH = <span class="frac"><span>p<span class="math-var">K</span><sub>1</sub> + p<span class="math-var">K</span><sub>2</sub></span><span>2</span></span></strong><br>
+                  <span class="text-indigo-800 font-semibold">※ 약산 중간형(HA<sup>-</sup>)의 pH는 p<span class="math-var">K</span><sub>1</sub>과 p<span class="math-var">K</span><sub>2</sub>의 평균치에 가깝습니다.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 삼양성자성 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+              <p class="font-bold text-slate-900">2) 삼양성자성 약산 (H<sub>3</sub>A, 예: H<sub>3</sub>PO<sub>4</sub>)</p>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  • <strong>H<sub>3</sub>A</strong>: <span class="math-var">K</span><sub>a</sub> = <span class="math-var">K</span><sub>1</sub>인 일양성자성 약산으로 다룹니다.
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  • <strong>H<sub>2</sub>A<sup>-</sup> (1차 중간형)</strong>:<br>
+                  [H<sup>+</sup>] ≈ <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="frac"><span><span class="math-var">K</span><sub>1</sub>·<span class="math-var">K</span><sub>2</sub>·<span class="math-var">C</span> + <span class="math-var">K</span><sub>1</sub>·<span class="math-var">K</span><sub>w</sub></span><span><span class="math-var">K</span><sub>1</sub> + <span class="math-var">C</span></span></span></span></span> ≈ <strong>√(<span class="math-var">K</span><sub>1</sub> · <span class="math-var">K</span><sub>2</sub>)</strong>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  • <strong>HA<sup>2-</sup> (2차 중간형)</strong>:<br>
+                  [H<sup>+</sup>] ≈ <span class="sqrt-wrap"><span class="sqrt-radical">√</span><span class="sqrt-body"><span class="frac"><span><span class="math-var">K</span><sub>2</sub>·<span class="math-var">K</span><sub>3</sub>·<span class="math-var">C</span> + <span class="math-var">K</span><sub>2</sub>·<span class="math-var">K</span><sub>w</sub></span><span><span class="math-var">K</span><sub>2</sub> + <span class="math-var">C</span></span></span></span></span> ≈ <strong>√(<span class="math-var">K</span><sub>2</sub> · <span class="math-var">K</span><sub>3</sub>)</strong>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                  • <strong>A<sup>3-</sup></strong>: <span class="math-var">K</span><sub>b</sub> = <span class="math-var">K</span><sub>b1</sub> = <span class="math-var">K</span><sub>w</sub> / <span class="math-var">K</span><sub>a3</sub> 인 일양성자성 약염기로 다룹니다.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ※ 공통이온 효과 & 등전점 vs 등이온점 -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1.5">
+            <p class="font-bold text-amber-950">※ 공통이온 효과 (Common-ion effect)</p>
+            <p class="text-slate-800 leading-relaxed">
+              약전해질 수용액에 그 약전해질의 염을 가하면 공통되지 않는 이온의 농도를 감소시키는 현상입니다.<br>
+              • <strong>예</strong>: HAc 수용액에 NaAc를 가하면 Ac<sup>-</sup>의 농도가 증가하여 초산의 전리를 억제해 [H<sup>+</sup>]가 감소합니다(산성의 약화).
+            </p>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-1.5">
+            <p class="font-bold text-indigo-950">※ 등전점 (Isoelectric point, pI) vs 등이온점 (Isoionic point)</p>
+            <ul class="space-y-1 text-slate-800 text-xs sm:text-sm leading-relaxed">
+              <li>• <strong>등전점 (pI)</strong>: 다양성자성 산 또는 염기(아미노산 등)에서 분자 내 <strong>평균 전하(net charge)가 0</strong>이 되는 pH 지점.</li>
+              <li>▶ 등전점에서 [H<sup>+</sup>] = √(<span class="math-var">K</span><sub>1</sub> · <span class="math-var">K</span><sub>2</sub>) (이양성자성: pI = (p<span class="math-var">K</span><sub>1</sub>+p<span class="math-var">K</span><sub>2</sub>)/2; p<span class="math-var">K</span>가 3개면 <strong>중성 형태 양옆의 두 p<span class="math-var">K</span> 평균</strong>).</li>
+              <li>▶ 일반적으로 등전점에서 <strong>수용액에서의 용해도가 가장 낮으며</strong>, 전기적으로 중성이므로 <strong>전기장(전장, 電場)에서 움직이지 않습니다</strong>.</li>
+              <li>• <strong>등이온점</strong>: 순수 중성의 다양성자산을 순수한 물에 녹였을 때의 pH. 등전점과 달리 평균 전하가 정확히 0이 아니므로 전기장에서 전극 쪽으로 이동합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 고해상도 SVG 도식 1: 다양성자성 분자의 pH에 따른 화학종 분포, 완충영역, 등전점 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📊 도식 1. 다양성자성 분자(중성 아미노산 H<sub>2</sub>A<sup>+</sup> ⇌ HA ⇌ A<sup>-</sup>, p<span class="math-var">K</span><sub>1</sub>=2.3, p<span class="math-var">K</span><sub>2</sub>=9.7)의 pH별 화학종 분포, 완충영역 및 등전점(pI)</p>
+          <svg viewBox="0 0 700 290" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="다양성자성 분자의 pH에 따른 화학종 분포와 등전점 도식">
+            <!-- 배경 -->
+            <rect x="60" y="25" width="580" height="205" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+            <!-- 완충영역 음영 (pK1 ± 1: pH 1.3~3.3 -> x=114~197, pK2 ± 1: pH 8.7~10.7 -> x=420~503) -->
+            <rect x="114" y="25" width="83" height="205" fill="#e0e7ff" opacity="0.6"/>
+            <rect x="420" y="25" width="83" height="205" fill="#e0e7ff" opacity="0.6"/>
+            <text x="155" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">완충영역</text>
+            <text x="155" y="55" text-anchor="middle" font-size="10" fill="#4338ca">(pK₁ ± 1)</text>
+            <text x="461" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338ca">완충영역</text>
+            <text x="461" y="55" text-anchor="middle" font-size="10" fill="#4338ca">(pK₂ ± 1)</text>
+
+            <!-- 등전점 pI = 6.0 수직선 (x = 60 + 6/14 * 580 = 308.6) -->
+            <line x1="309" y1="25" x2="309" y2="230" stroke="#059669" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="249" y="64" width="120" height="36" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="309" y="80" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">등전점 pI = 6.0</text>
+            <text x="309" y="94" text-anchor="middle" font-size="10" fill="#047857">(순전하 0 · 용해도 최소)</text>
+
+            <!-- 50% 수평선 -->
+            <line x1="60" y1="127.5" x2="640" y2="127.5" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- 곡선 1: H2A+ (빨강) -->
+            <path d="M 60 27 L 110 34 C 135 50, 145 95, 155 127.5 C 165 160, 180 212, 220 227 L 640 230" fill="none" stroke="#e11d48" stroke-width="2.8"/>
+
+            <!-- 곡선 2: HA 중성형 (초록) -->
+            <path d="M 60 228 L 110 221 C 135 205, 145 160, 155 127.5 C 165 95, 180 43, 220 28 L 395 28 C 435 43, 450 95, 461 127.5 C 472 160, 485 205, 515 221 L 640 229" fill="none" stroke="#059669" stroke-width="3"/>
+
+            <!-- 곡선 3: A- (파랑) -->
+            <path d="M 60 230 L 395 228 C 435 212, 450 160, 461 127.5 C 472 95, 485 50, 515 34 L 640 27" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+
+            <!-- 교차점 표시 (pK1, pK2) -->
+            <circle cx="155" cy="127.5" r="4.5" fill="#4f46e5"/>
+            <circle cx="461" cy="127.5" r="4.5" fill="#4f46e5"/>
+
+            <!-- 좌표축 -->
+            <line x1="60" y1="230" x2="645" y2="230" stroke="#334155" stroke-width="2"/>
+            <line x1="60" y1="20" x2="60" y2="230" stroke="#334155" stroke-width="2"/>
+
+            <!-- Y축 라벨 -->
+            <text x="52" y="30" text-anchor="end" font-size="11" font-weight="700" fill="#334155">1.0</text>
+            <text x="52" y="131" text-anchor="end" font-size="11" fill="#475569">0.5</text>
+            <text x="52" y="234" text-anchor="end" font-size="11" fill="#475569">0.0</text>
+            <text x="18" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b" transform="rotate(-90 18 128)">화학종 분율</text>
+
+            <!-- X축 라벨 (pH 0 ~ 14) -->
+            <text x="60" y="248" text-anchor="middle" font-size="11" fill="#475569">0</text>
+            <text x="155" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#4338ca">pK₁(2.3)</text>
+            <text x="309" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">pI(6.0)</text>
+            <text x="461" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#4338ca">pK₂(9.7)</text>
+            <text x="640" y="248" text-anchor="middle" font-size="11" fill="#475569">14</text>
+            <text x="350" y="274" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">용액의 pH</text>
+
+            <!-- 범례 -->
+            <g font-size="11.5" font-weight="800">
+              <text x="86" y="88" fill="#e11d48">H₂A⁺</text>
+              <text x="309" y="18" text-anchor="middle" fill="#059669">HA (양쪽성 중성형)</text>
+              <text x="585" y="88" fill="#2563eb">A⁻</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== Section 2-3. 완충 용액 ==================== -->
+      <article id="sec-2-3" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-32">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2-3</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">완충 용액 (Buffer solution) — 원리, H-H식, 한계, 완충용량</h2>
+        </div>
+
+        <!-- (1) 정의 및 대표 예시 -->
+        <div class="space-y-2 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(1) 정의 및 대표 예시</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-700 leading-relaxed">
+            외부에서 소량의 산이나 염기 또는 물을 가하여도 그 용액의 pH가 크게 변화하지 않도록 만들어진 용액으로, 보통 <strong>약산과 그 짝염기(또는 약염기와 그 짝산)</strong>의 혼합물로 이루어집니다.<br>
+            • <strong>대표 예</strong>: HAc + NaAc 혼합용액 (pH ≈ 4.76), NH<sub>4</sub>OH + NH<sub>4</sub>Cl 혼합용액 (pH ≈ 9.56).
+          </div>
+        </div>
+
+        <!-- (2) 완충 원리 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(2) 완충 원리 (HAc와 NaAc 혼합용액의 예)</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-xs sm:text-sm space-y-1">
+              <p>① CH<sub>3</sub>COOH ⇌ CH<sub>3</sub>COO<sup>-</sup> + H<sup>+</sup> (약산: 이온화도 작음)</p>
+              <p>② CH<sub>3</sub>COONa → CH<sub>3</sub>COO<sup>-</sup> + Na<sup>+</sup> (강전해질: 완전해리)</p>
+              <p class="text-slate-500">→ 혼합 시 용액 중 CH<sub>3</sub>COO<sup>-</sup> 농도는 거의 CH<sub>3</sub>COONa에서 유래합니다.</p>
+            </div>
+            <div class="space-y-2 text-slate-700">
+              <p><strong>1) 강산(HCl 등) 첨가 시</strong>: 첨가된 H<sup>+</sup>가 대량의 CH<sub>3</sub>COO<sup>-</sup>와 반응해 CH<sub>3</sub>COOH를 생성(식 ① 역반응 진행) → 용액 중 [H<sup>+</sup>] 및 pH 거의 유지.</p>
+              <div class="bg-white border border-indigo-200 rounded-xl p-3 space-y-2 text-xs sm:text-sm">
+                <div>※ HA와 A<sup>-</sup> 완충액에 <strong>강산 Δ<span class="math-var">C</span> mol/L 첨가 시</strong>: &nbsp; <strong>pH = p<span class="math-var">K</span><sub>a</sub> + log <span class="frac"><span>[A<sup>-</sup>] - Δ<span class="math-var">C</span></span><span>[HA] + Δ<span class="math-var">C</span></span></span></strong></div>
+                <div>※ 반대로 <strong>강염기 Δ<span class="math-var">C</span> mol/L 첨가 시</strong>: &nbsp; <strong>pH = p<span class="math-var">K</span><sub>a</sub> + log <span class="frac"><span>[A<sup>-</sup>] + Δ<span class="math-var">C</span></span><span>[HA] - Δ<span class="math-var">C</span></span></span></strong></div>
+                <p class="text-indigo-900 font-semibold">※ HAc가 10배 진해지면 pH 1 저하, NaAc가 10배 진해지면 pH 1 증가합니다.</p>
+              </div>
+              <p><strong>2) 강염기(NaOH 등) 첨가 시</strong>: 첨가된 OH<sup>-</sup>가 용액 중 H<sup>+</sup>와 중화되어 H<sub>2</sub>O를 생성 → 식 ① 정반응이 진행되어 H<sup>+</sup> 보충 → pH 거의 유지.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- (3) Henderson-Hasselbalch 식 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-indigo-950">(3) Henderson-Hasselbalch 식 (H-H식, 완충용액 pH 계산식)</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2 text-center math-eq text-indigo-950">
+              <div class="text-sm sm:text-base">
+                1) 일양성자성: &nbsp; pH = p<span class="math-var">K</span><sub>a</sub> + log <span class="frac"><span>[A<sup>-</sup>]</span><span>[HA]</span></span> = p<span class="math-var">K</span><sub>a</sub> + log <span class="frac"><span>[B]</span><span>[BH<sup>+</sup>]</span></span> = p<span class="math-var">K</span><sub>a</sub> + log <span class="frac"><span>[염기(이온형)]</span><span>[산(비이온형)]</span></span>
+              </div>
+              <div class="text-xs sm:text-sm font-normal text-slate-600">
+                (약염기 BOH + 염 B<sup>+</sup>X<sup>-</sup> 기준: <strong>pOH = p<span class="math-var">K</span><sub>b</sub> + log <span class="frac"><span>[B<sup>+</sup>]</span><span>[BOH]</span></span></strong>, &nbsp; <strong>pH = 14 - pOH</strong>)
+              </div>
+              <div class="text-sm sm:text-base pt-1 border-t border-slate-100">
+                2) 이양성자성: &nbsp; pH = p<span class="math-var">K</span><sub>1</sub> + log <span class="frac"><span>[HA<sup>-</sup>]</span><span>[H<sub>2</sub>A]</span></span> = p<span class="math-var">K</span><sub>2</sub> + log <span class="frac"><span>[A<sup>2-</sup>]</span><span>[HA<sup>-</sup>]</span></span>
+              </div>
+            </div>
+            <div class="space-y-1 text-slate-700">
+              <p class="font-bold text-slate-900">3) H-H식의 의미 3가지</p>
+              <p>① 산의 p<span class="math-var">K</span><sub>a</sub>와 짝산-짝염기의 농도비만 알면 용액의 pH를 구할 수 있습니다.</p>
+              <p>② 로그항의 분자와 분모에서 부피가 상쇄되므로, 완충용액의 pH는 용액 부피(희석)에 크게 영향받지 않습니다.</p>
+              <p>③ 짝산-짝염기의 농도가 같을 경우 <strong>pH = p<span class="math-var">K</span><sub>a</sub></strong>이며, 농도비가 10배 변할 때마다 pH는 1씩 변합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- (4) 완충용액의 한계 5가지 & (5) 완충용량 (β) -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <p class="font-bold text-slate-900">(4) 완충용액의 한계 (실제 pH가 맞지 않는 이유 5가지)</p>
+            <ol class="list-decimal pl-5 space-y-1 text-slate-700 text-xs sm:text-sm">
+              <li><strong>활동도 계수</strong>: 실제 H-H식의 정확한 표현은 농도가 아닌 활동도로 표시되어야 함</li>
+              <li><strong>온도</strong>: 대부분의 완충제는 온도에 따라 p<span class="math-var">K</span><sub>a</sub> 값이 현저하게 변화함</li>
+              <li><strong>CO<sub>2</sub> 영향</strong>: 물에 녹아 있는 이산화탄소(탄산 형성)에 의해 pH가 영향을 받음</li>
+              <li><strong>근사값 계산에 따른 영향</strong>: 실제 계산 시 산과 짝염기의 평형농도를 초기농도 근사값으로 대입하기 때문</li>
+              <li><strong>기타</strong>: 불순 시약 사용, 칭량 오차</li>
+            </ol>
+          </div>
+
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2">
+            <p class="font-bold text-indigo-950">(5) 완충용량 (Buffer capacity, <span class="math-var">β</span>)</p>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>1) 정의</strong>: 완충용액 1 L의 pH를 1 단위 변화시키는 데 필요한 강산 또는 강염기의 몰수 (단위: <strong>mol/L·pH</strong>).</p>
+            <div class="text-xs sm:text-sm text-slate-800 space-y-1">
+              <p class="font-bold">2) 특징 3가지:</p>
+              <p>① <span class="math-var">β</span> 값이 클수록 용액의 pH 변화를 효과적으로 방지합니다.</p>
+              <p>② 완충용량은 <strong>pH = p<span class="math-var">K</span><sub>a</sub>일 때</strong> (즉 [HA] = [A<sup>-</sup>]일 때) 최대점에 도달합니다.</p>
+              <p>③ 완충용액의 <strong>전체 농도를 증가</strong>시키면 완충용량도 증가합니다.</p>
+            </div>
+            <p class="text-xs text-indigo-950 font-semibold pt-1 border-t border-indigo-200">
+              ※ 완충제 선택 기준: 원하는 pH에 가능한 가장 가까운 p<span class="math-var">K</span><sub>a</sub> 값을 갖고, 농도가 큰 완충제를 선택합니다.<br>
+              ※ 완충용액의 유용한 pH 범위: 대체로 <strong>p<span class="math-var">K</span><sub>a</sub> ± 1</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 고해상도 SVG 도식 2: 완충용량(β) vs pH 곡선 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. 완충용량(<span class="math-var">β</span>) vs pH 곡선 (pH = p<span class="math-var">K</span><sub>a</sub> 최대점, 유효범위 p<span class="math-var">K</span><sub>a</sub> ± 1, 고농도 vs 저농도 비교)</p>
+          <svg viewBox="0 0 660 270" class="w-full h-auto max-w-2xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="완충용량 베타와 pH 관계 곡선">
+            <!-- 배경 -->
+            <rect x="65" y="25" width="530" height="190" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+            <!-- 유효 완충 범위 pKa ± 1 음영 (중심 x=330, 폭 176px -> x=242 ~ 418) -->
+            <rect x="242" y="25" width="176" height="190" fill="#e0e7ff" opacity="0.65"/>
+            <text x="330" y="43" text-anchor="middle" font-size="11" font-weight="800" fill="#4338ca">유효 완충 범위 (pKₐ ± 1)</text>
+
+            <!-- pH = pKa 수직선 -->
+            <line x1="330" y1="50" x2="330" y2="215" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+            <!-- 고농도 완충액 곡선 (예: 0.1 M, 진한 인디고) -->
+            <path d="M 85 212 C 155 210, 200 198, 242 155 C 280 112, 305 64, 330 64 C 355 64, 380 112, 418 155 C 460 198, 505 210, 575 212" fill="none" stroke="#4338ca" stroke-width="3.2"/>
+
+            <!-- 저농도 완충액 곡선 (예: 0.05 M, 청록색) -->
+            <path d="M 85 213 C 155 212, 200 206, 242 185 C 280 163, 305 138, 330 138 C 355 138, 380 163, 418 185 C 460 206, 505 212, 575 213" fill="none" stroke="#0d9488" stroke-width="2.8" stroke-dasharray="6 3"/>
+
+            <!-- 최대점 표시 -->
+            <circle cx="330" cy="64" r="5" fill="#4338ca"/>
+            <circle cx="330" cy="138" r="4.5" fill="#0d9488"/>
+
+            <!-- 곡선 설명 라벨 -->
+            <text x="410" y="72" font-size="11.5" font-weight="800" fill="#312e81">고농도 완충액 (예: 0.10 M)</text>
+            <text x="424" y="138" font-size="11.5" font-weight="800" fill="#0f766e">저농도 완충액 (예: 0.05 M)</text>
+
+            <!-- 좌표축 -->
+            <line x1="65" y1="215" x2="600" y2="215" stroke="#334155" stroke-width="2"/>
+            <line x1="65" y1="20" x2="65" y2="215" stroke="#334155" stroke-width="2"/>
+
+            <!-- 축 라벨 -->
+            <text x="24" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b" transform="rotate(-90 24 120)">완충용량 (β)</text>
+            <text x="154" y="233" text-anchor="middle" font-size="11" fill="#64748b">pKₐ - 2</text>
+            <text x="242" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">pKₐ - 1</text>
+            <text x="330" y="233" text-anchor="middle" font-size="11.5" font-weight="800" fill="#312e81">pH = pKₐ (최대)</text>
+            <text x="418" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">pKₐ + 1</text>
+            <text x="506" y="233" text-anchor="middle" font-size="11" fill="#64748b">pKₐ + 2</text>
+            <text x="330" y="256" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">용액의 pH</text>
+          </svg>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 17문항 풀기 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 (17문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 15문항 풀기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (15문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 전체 (1-13 ~ 1-27, 총 17문항)
+    // =========================================================================
+    const practiceQuestions = [
+      {
+        id: "연습 1-13",
+        type: "OX",
+        question: "pH 측정기로 측정되는 값을 가장 정확하게 표현하면 pH = -log([H<sup>+</sup>] · <span class='math-var'>γ</span><sub>H+</sub>)이다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "pH의 정확한 정의는 수소이온의 활동도 <span class='math-var'>A</span><sub>H+</sub> = [H<sup>+</sup>]<span class='math-var'>γ</span><sub>H+</sub>에 -log를 취한 값이며, pH 미터는 유리막 내외의 수소이온 활동도 차에 의한 전위차를 측정합니다."
+      },
+      {
+        id: "연습 1-14",
+        type: "MC",
+        question: "아미노산 알라닌(alanine, 이양성자성: H<sub>2</sub>A<sup>+</sup> ⇌ HA ⇌ A<sup>-</sup>)의 등전점에서의 [H<sup>+</sup>]를 <span class='math-var'>K</span><sub>1</sub>과 <span class='math-var'>K</span><sub>2</sub>로 옳게 나타낸 것은?",
+        options: [
+          "① <span class='math-var'>K</span><sub>1</sub> · <span class='math-var'>K</span><sub>2</sub>",
+          "② √(<span class='math-var'>K</span><sub>1</sub> · <span class='math-var'>K</span><sub>2</sub>)",
+          "③ <span class='math-var'>K</span><sub>1</sub> / <span class='math-var'>K</span><sub>2</sub>",
+          "④ √(<span class='math-var'>K</span><sub>1</sub> / <span class='math-var'>K</span><sub>2</sub>)",
+          "⑤ (<span class='math-var'>K</span><sub>1</sub> + <span class='math-var'>K</span><sub>2</sub>) / 2"
+        ],
+        answer: 1,
+        explanation: "이양성자성 약산의 중간형(등전점, 평균전하 0)에서는 [H<sup>+</sup>] = √(<span class='math-var'>K</span><sub>1</sub> · <span class='math-var'>K</span><sub>2</sub>)이며, 양변에 -log를 취하면 pI = (p<span class='math-var'>K</span><sub>1</sub> + p<span class='math-var'>K</span><sub>2</sub>)/2가 됩니다."
+      },
+      {
+        id: "연습 1-15 (1)",
+        type: "OX",
+        question: "약산(HA)과 그 염(A<sup>-</sup>)으로 이루어진 완충용액의 pH 식은 pH = p<span class='math-var'>K</span><sub>a</sub> + log([A<sup>-</sup>]/[HA])이다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "Henderson-Hasselbalch 식의 기본형으로, 분자에 짝염기 [A<sup>-</sup>], 분모에 짝산 [HA]가 옵니다."
+      },
+      {
+        id: "연습 1-15 (2)",
+        type: "OX",
+        question: "약염기(BOH)와 그 염(B<sup>+</sup>X<sup>-</sup>)으로 이루어진 완충용액에서는 pOH = p<span class='math-var'>K</span><sub>b</sub> + log([B<sup>+</sup>]/[BOH]) → pH = 14 - pOH이다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "약염기 완충용액에서는 pOH 기준으로 분자에 짝산 [B<sup>+</sup>], 분모에 약염기 [BOH]를 둡니다."
+      },
+      {
+        id: "연습 1-15 (3)",
+        type: "OX",
+        question: "약산(HA)과 그 염(A<sup>-</sup>)으로 이루어진 완충용액의 pH 식은 pH = p<span class='math-var'>K</span><sub>a</sub> + log([HA]/[A<sup>-</sup>])이다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "분자와 분모가 바뀌었습니다. pH = p<span class='math-var'>K</span><sub>a</sub> + log([A<sup>-</sup>]/[HA]) 또는 pH = p<span class='math-var'>K</span><sub>a</sub> - log([HA]/[A<sup>-</sup>])가 옳습니다."
+      },
+      {
+        id: "연습 1-16",
+        type: "MC",
+        question: "HA와 A<sup>-</sup>로 이루어진 완충용액에 강산을 Δ<span class='math-var'>C</span> mol/L만큼 첨가하였을 때, 완충용액의 pH를 나타내는 식은?",
+        options: [
+          "① p<span class='math-var'>K</span><sub>a</sub> + log(([A<sup>-</sup>] - Δ<span class='math-var'>C</span>) / ([HA] + Δ<span class='math-var'>C</span>))",
+          "② p<span class='math-var'>K</span><sub>a</sub> + log(([A<sup>-</sup>] + Δ<span class='math-var'>C</span>) / ([HA] - Δ<span class='math-var'>C</span>))",
+          "③ p<span class='math-var'>K</span><sub>a</sub> + log(([HA] + Δ<span class='math-var'>C</span>) / ([A<sup>-</sup>] - Δ<span class='math-var'>C</span>))",
+          "④ p<span class='math-var'>K</span><sub>a</sub> - log(([A<sup>-</sup>] - Δ<span class='math-var'>C</span>) / ([HA] + Δ<span class='math-var'>C</span>))"
+        ],
+        answer: 0,
+        explanation: "강산 Δ<span class='math-var'>C</span>가 첨가되면 짝염기 [A<sup>-</sup>]가 Δ<span class='math-var'>C</span>만큼 소모되어 약산 [HA]로 전환되므로 분자는 [A<sup>-</sup>] - Δ<span class='math-var'>C</span>, 분모는 [HA] + Δ<span class='math-var'>C</span>가 됩니다."
+      },
+      {
+        id: "연습 1-17",
+        type: "MC",
+        question: "0.1 mol/L NH<sub>4</sub>Cl 수용액의 [H<sup>+</sup>] 값은? (단, NH<sub>4</sub>OH의 <span class='math-var'>K</span><sub>b</sub> = 1.0 × 10<sup>-5</sup>, <span class='math-var'>K</span><sub>w</sub> = 1.0 × 10<sup>-14</sup>)",
+        options: [
+          "① 1.0 × 10<sup>-3</sup> mol/L",
+          "② 1.0 × 10<sup>-4</sup> mol/L",
+          "③ 1.0 × 10<sup>-5</sup> mol/L",
+          "④ 1.0 × 10<sup>-6</sup> mol/L",
+          "⑤ 1.0 × 10<sup>-9</sup> mol/L"
+        ],
+        answer: 2,
+        explanation: "NH<sub>4</sub>Cl은 약염기(NH<sub>4</sub>OH)와 강산(HCl)의 염이므로 산성을 띱니다.<br>NH<sub>4</sub><sup>+</sup>의 산해리상수 <span class='math-var'>K</span><sub>a</sub> = <span class='math-var'>K</span><sub>w</sub>/<span class='math-var'>K</span><sub>b</sub> = 10<sup>-14</sup> / 10<sup>-5</sup> = 1.0 × 10<sup>-9</sup>.<br>따라서 [H<sup>+</sup>] = √(<span class='math-var'>K</span><sub>a</sub>·<span class='math-var'>C</span>) = √(10<sup>-9</sup> × 0.1) = √(10<sup>-10</sup>) = <strong>1.0 × 10<sup>-5</sup> mol/L</strong>입니다."
+      },
+      {
+        id: "연습 1-18",
+        type: "MC",
+        question: "NH<sub>4</sub>OH와 NH<sub>4</sub>Cl로 구성된 완충용액의 pH가 9.24일 때, [NH<sub>4</sub>OH] : [NH<sub>4</sub>Cl]의 농도 비는? (단, NH<sub>4</sub><sup>+</sup>의 p<span class='math-var'>K</span><sub>a</sub> = 9.24)",
+        options: ["① 1 : 10", "② 1 : 2", "③ 1 : 1", "④ 2 : 1", "⑤ 10 : 1"],
+        answer: 2,
+        explanation: "H-H식 pH = p<span class='math-var'>K</span><sub>a</sub> + log([NH<sub>4</sub>OH]/[NH<sub>4</sub><sup>+</sup>])에서 pH = p<span class='math-var'>K</span><sub>a</sub> = 9.24이므로 log([NH<sub>4</sub>OH]/[NH<sub>4</sub><sup>+</sup>]) = 0 → 농도비는 <strong>1 : 1</strong>입니다."
+      },
+      {
+        id: "연습 1-19",
+        type: "MC",
+        question: "아미노산 glutamic acid(H<sub>3</sub>A<sup>+</sup>)는 분자 내 2개의 -COOH기를 가지고 있다. p<span class='math-var'>K</span><sub>1</sub> = 2, p<span class='math-var'>K</span><sub>2</sub> = 4, p<span class='math-var'>K</span><sub>3</sub> = 10이라면 pH 3에서 존재하는 glutamic acid의 주요 형태는?",
+        options: ["① H<sub>3</sub>A<sup>+</sup>", "② H<sub>2</sub>A", "③ HA<sup>-</sup>", "④ A<sup>2-</sup>"],
+        answer: 1,
+        explanation: "pH &lt; 2에서는 H<sub>3</sub>A<sup>+</sup>, 2 &lt; pH &lt; 4에서는 H<sup>+</sup> 하나가 떨어진 중성형 H<sub>2</sub>A, 4 &lt; pH &lt; 10에서는 HA<sup>-</sup>, pH &gt; 10에서는 A<sup>2-</sup>가 주화학종입니다. 따라서 pH 3에서는 <strong>H<sub>2</sub>A</strong>가 주요 형태입니다."
+      },
+      {
+        id: "연습 1-20",
+        type: "OX",
+        question: "0.005 mol NaH<sub>2</sub>PO<sub>4</sub>와 0.005 mol Na<sub>2</sub>HPO<sub>4</sub>를 물에 녹여 1 L로 만들면 생체와 비슷한 0.01 mol/L 인산완충액(pH = 7.4)이 만들어진다. (단, H<sub>3</sub>PO<sub>4</sub>의 p<span class='math-var'>K</span><sub>a1</sub> = 2.2, p<span class='math-var'>K</span><sub>a2</sub> = 7.4, p<span class='math-var'>K</span><sub>a3</sub> = 12.2)",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "총 인산염 농도 = 0.005 + 0.005 = 0.01 mol/L이며, [HPO<sub>4</sub><sup>2-</sup>] = [H<sub>2</sub>PO<sub>4</sub><sup>-</sup>] = 0.005 M이므로 pH = p<span class='math-var'>K</span><sub>a2</sub> + log(1) = <strong>7.4</strong>가 됩니다."
+      },
+      {
+        id: "연습 1-21",
+        type: "OX",
+        question: "등전점은 분자의 평균 전하(net charge)가 0이며, 등전점에 있는 물질은 전기장(전장)에서 움직이지 않는다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "등전점에서는 양전하와 음전하가 균형을 이루어 평균 전하가 0(전기적 중성)이므로 전기장에서 어느 전극으로도 이동하지 않습니다."
+      },
+      {
+        id: "연습 1-22",
+        type: "MC",
+        question: "다음 5가지 화합물 중 염기도가 가장 큰 것은?",
+        options: [
+          "① C<sub>6</sub>H<sub>5</sub>ONa (C<sub>6</sub>H<sub>5</sub>OH의 <span class='math-var'>K</span><sub>a</sub> = 1.1 × 10<sup>-10</sup>)",
+          "② CH<sub>3</sub>COONa (CH<sub>3</sub>COOH의 <span class='math-var'>K</span><sub>a</sub> = 1.8 × 10<sup>-5</sup>)",
+          "③ C<sub>3</sub>H<sub>7</sub>COONa (C<sub>3</sub>H<sub>7</sub>COOH의 <span class='math-var'>K</span><sub>a</sub> = 1.5 × 10<sup>-5</sup>)",
+          "④ NaNO<sub>2</sub> (HNO<sub>2</sub>의 <span class='math-var'>K</span><sub>a</sub> = 7.1 × 10<sup>-4</sup>)",
+          "⑤ HCOONa (HCOOH의 <span class='math-var'>K</span><sub>a</sub> = 1.8 × 10<sup>-4</sup>)"
+        ],
+        answer: 0,
+        explanation: "약산의 짝염기의 염기도(<span class='math-var'>K</span><sub>b</sub> = <span class='math-var'>K</span><sub>w</sub>/<span class='math-var'>K</span><sub>a</sub>)는 짝산의 <span class='math-var'>K</span><sub>a</sub> 값이 작을수록 큽니다. 5개 중 짝산(페놀)의 <span class='math-var'>K</span><sub>a</sub>가 1.1 × 10<sup>-10</sup>으로 가장 작은 <strong>C<sub>6</sub>H<sub>5</sub>ONa</strong>의 염기도가 가장 큽니다."
+      },
+      {
+        id: "연습 1-23",
+        type: "OX",
+        question: "양성자성 용매(protic solvent)는 킬레이트 효과(chelate effect)와 가리움 효과(masking effect)를 갖는다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "양성자성 용매가 갖는 고유 성질은 <strong>자기해리(자체이온화, autoprotolysis)</strong>와 <strong>수평화 효과(leveling effect)</strong>입니다."
+      },
+      {
+        id: "연습 1-24",
+        type: "OX",
+        question: "다음 반응식에서 NH<sub>3</sub>와 OH<sup>-</sup>는 서로 짝산과 짝염기 관계이다. [ NH<sub>3</sub> + H<sub>2</sub>O ⇌ OH<sup>-</sup> + NH<sub>4</sub><sup>+</sup> ]",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "짝산-짝염기 쌍은 H<sup>+</sup> 1개 차이로 상호 변환되는 쌍입니다. NH<sub>3</sub>의 짝산은 NH<sub>4</sub><sup>+</sup>이고, OH<sup>-</sup>의 짝산은 H<sub>2</sub>O입니다."
+      },
+      {
+        id: "연습 1-25",
+        type: "OX",
+        question: "NaH<sub>2</sub>PO<sub>4</sub> 0.025 mol과 Na<sub>2</sub>HPO<sub>4</sub> 0.025 mol을 물에 녹여 1 L로 하면 이론상 0.05 mol/L 인산완충액(pH = 7.2)이 된다. (단, H<sub>3</sub>PO<sub>4</sub>의 p<span class='math-var'>K</span><sub>1</sub> = 2.1, p<span class='math-var'>K</span><sub>2</sub> = 7.2, p<span class='math-var'>K</span><sub>3</sub> = 12.1)",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "전체 인산 농도 = 0.025 + 0.025 = 0.05 mol/L이고, 짝산과 짝염기의 몰비가 1:1이므로 pH = p<span class='math-var'>K</span><sub>2</sub> = <strong>7.2</strong>가 됩니다."
+      },
+      {
+        id: "연습 1-26",
+        type: "OX",
+        question: "다양성자성 산의 등전점은 분자가 띠고 있는 전하의 평균이 0이 되는 점이며, 일반적으로 등전점에서 수용액에서의 용해도가 가장 낮다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "등전점에서는 순전하가 0이 되어 분자 간 정전기적 반발력이 최소가 되고 물과의 수화도 줄어들어 일반적으로 용해도가 가장 낮아집니다."
+      },
+      {
+        id: "연습 1-27",
+        type: "OX",
+        question: "0.1 mol/L H<sub>2</sub>A 수용액 중에 존재하는 [A<sup>2-</sup>]의 농도는 10<sup>-7</sup> M이다. (단, H<sub>2</sub>A의 <span class='math-var'>K</span><sub>1</sub> = 10<sup>-7</sup>, <span class='math-var'>K</span><sub>2</sub> = 10<sup>-15</sup>)",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "이양성자성 약산 H<sub>2</sub>A 수용액에서 [H<sup>+</sup>] ≈ [HA<sup>-</sup>] ≈ √(<span class='math-var'>K</span><sub>1</sub>·<span class='math-var'>C</span>)이므로, <span class='math-var'>K</span><sub>2</sub> = [H<sup>+</sup>][A<sup>2-</sup>]/[HA<sup>-</sup>] ≈ [A<sup>2-</sup>]가 됩니다. 따라서 [A<sup>2-</sup>] ≈ <span class='math-var'>K</span><sub>2</sub> = <strong>10<sup>-15</sup> M</strong>입니다."
+      }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 전체 (2015 모평 ~ 77회 약사국시, 총 15문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2015 1차 모평 1번",
+        type: "MC",
+        question: "해리상수에 대한 바른 설명은?",
+        options: [
+          "① <span class='math-var'>K</span><sub>w</sub> 값은 온도에 관계없이 일정하다.",
+          "② 짝산의 <span class='math-var'>K</span><sub>a</sub> 값과 <span class='math-var'>K</span><sub>w</sub> 값을 곱하면 짝염기의 <span class='math-var'>K</span><sub>b</sub> 값을 구할 수 있다.",
+          "③ p<span class='math-var'>K</span><sub>b</sub> 값이 8인 염기성 물질은 pH 9의 수용액에서 대부분 해리형 분자로 존재한다.",
+          "④ p<span class='math-var'>K</span><sub>a</sub> 값은 해리형과 비해리형 분자종이 동일 몰농도로 존재하는 용액의 pH와 같다.",
+          "⑤ p<span class='math-var'>K</span><sub>a</sub> 값이 작을수록 산성 세기가 작다."
+        ],
+        answer: 3,
+        explanation: "① <span class='math-var'>K</span><sub>w</sub>는 온도에 따라 변합니다. ② <span class='math-var'>K</span><sub>a</sub> × <span class='math-var'>K</span><sub>b</sub> = <span class='math-var'>K</span><sub>w</sub>이므로 <span class='math-var'>K</span><sub>b</sub> = <span class='math-var'>K</span><sub>w</sub> / <span class='math-var'>K</span><sub>a</sub>입니다. ③ p<span class='math-var'>K</span><sub>b</sub> = 8이면 짝산의 p<span class='math-var'>K</span><sub>a</sub> = 6이므로 pH 9(&gt; p<span class='math-var'>K</span><sub>a</sub>)에서는 대부분 비해리 염기형(B)으로 존재합니다. ④ H-H식에서 [A<sup>-</sup>] = [HA]이면 pH = p<span class='math-var'>K</span><sub>a</sub>입니다. ⑤ p<span class='math-var'>K</span><sub>a</sub>가 작을수록 <span class='math-var'>K</span><sub>a</sub>가 크므로 산성 세기가 큽니다."
+      },
+      {
+        id: "2015 2차 모평 1번",
+        type: "MC",
+        question: "0.1 mol/L NaOAc 수용액의 pH는? (단, HOAc의 전리상수 <span class='math-var'>K</span><sub>a</sub> = 2.5 × 10<sup>-5</sup>, <span class='math-var'>K</span><sub>w</sub> = 1.0 × 10<sup>-14</sup>, log 2 = 0.30, log 3 = 0.48)",
+        options: ["① 8.8", "② 9.3", "③ 8.4", "④ 7.3", "⑤ 7.9"],
+        answer: 0,
+        explanation: "NaOAc는 약산(HOAc)의 짝염기(OAc<sup>-</sup>) 염입니다.<br><span class='math-var'>K</span><sub>b</sub> = <span class='math-var'>K</span><sub>w</sub> / <span class='math-var'>K</span><sub>a</sub> = 1.0 × 10<sup>-14</sup> / (2.5 × 10<sup>-5</sup>) = 4.0 × 10<sup>-10</sup>.<br>[OH<sup>-</sup>] = √(<span class='math-var'>K</span><sub>b</sub> · <span class='math-var'>C</span>) = √(4.0 × 10<sup>-10</sup> × 0.1) = √(4 × 10<sup>-11</sup>) = 2 × 10<sup>-5.5</sup>.<br>pOH = -log(2 × 10<sup>-5.5</sup>) = 5.5 - log 2 = 5.5 - 0.30 = 5.2.<br>따라서 pH = 14 - 5.2 = <strong>8.8</strong>입니다."
+      },
+      {
+        id: "66회 1번",
+        type: "MC",
+        question: "0.1 mol/L CH<sub>3</sub>COOH 100 mL와 0.1 mol/L NaOH 50 mL를 혼합한 용액은 어떤 용액인가?",
+        options: ["① 중성용액", "② 약산성 완충용액", "③ 약염기성 완충용액", "④ 강염기성 완충용액", "⑤ 강염기성 용액"],
+        answer: 1,
+        explanation: "CH<sub>3</sub>COOH = 0.1 × 100 = 10 mmol, NaOH = 0.1 × 50 = 5 mmol. 반응 후 남은 CH<sub>3</sub>COOH = 5 mmol, 생성된 CH<sub>3</sub>COO<sup>-</sup> = 5 mmol로 1:1 비율이 되어 pH = p<span class='math-var'>K</span><sub>a</sub> (≈ 4.76)인 <strong>약산성 완충용액</strong>이 됩니다."
+      },
+      {
+        id: "67회 17번",
+        type: "MC",
+        question: "pH 6.2의 0.05 M 인산완충액에서 [HPO<sub>4</sub><sup>2-</sup>] / [H<sub>2</sub>PO<sub>4</sub><sup>-</sup>]의 비는? (단, H<sub>3</sub>PO<sub>4</sub>의 p<span class='math-var'>K</span><sub>a1</sub> = 2.2, p<span class='math-var'>K</span><sub>a2</sub> = 7.2, p<span class='math-var'>K</span><sub>a3</sub> = 12.2)",
+        options: ["① 0.01", "② 0.1", "③ 1", "④ 10", "⑤ 100"],
+        answer: 1,
+        explanation: "H<sub>2</sub>PO<sub>4</sub><sup>-</sup> / HPO<sub>4</sub><sup>2-</sup> 쌍은 p<span class='math-var'>K</span><sub>a2</sub> = 7.2를 사용합니다. H-H식에 대입하면 6.2 = 7.2 + log([HPO<sub>4</sub><sup>2-</sup>]/[H<sub>2</sub>PO<sub>4</sub><sup>-</sup>]) → log([HPO<sub>4</sub><sup>2-</sup>]/[H<sub>2</sub>PO<sub>4</sub><sup>-</sup>]) = -1 → 비율 = 10<sup>-1</sup> = <strong>0.1</strong>입니다."
+      },
+      {
+        id: "69회 1번",
+        type: "MC",
+        question: "0.2 mol/L CO<sub>3</sub><sup>2-</sup> 20 mL를 0.1 mol/L HCl로 적정하는데 40 mL를 소비했다. 이 당량점에서 [H<sup>+</sup>]의 농도는? (단, H<sub>2</sub>CO<sub>3</sub>의 해리상수는 <span class='math-var'>K</span><sub>a1</sub>, <span class='math-var'>K</span><sub>a2</sub>이다.)",
+        options: [
+          "① <span class='math-var'>K</span><sub>a1</sub>",
+          "② <span class='math-var'>K</span><sub>a2</sub>",
+          "③ √(<span class='math-var'>K</span><sub>a1</sub> · <span class='math-var'>K</span><sub>a2</sub>)",
+          "④ <span class='math-var'>K</span><sub>a1</sub> · <span class='math-var'>K</span><sub>a2</sub>",
+          "⑤ <span class='math-var'>K</span><sub>a1</sub> / <span class='math-var'>K</span><sub>a2</sub>"
+        ],
+        answer: 2,
+        explanation: "CO<sub>3</sub><sup>2-</sup> = 0.2 × 20 = 4 mmol, HCl = 0.1 × 40 = 4 mmol로 1:1 반응하여 모두 이양성자성 약산의 중간형인 HCO<sub>3</sub><sup>-</sup>로 전환됩니다. 중간형(HA<sup>-</sup>) 수용액의 [H<sup>+</sup>]는 근사식 <strong>√(<span class='math-var'>K</span><sub>a1</sub> · <span class='math-var'>K</span><sub>a2</sub>)</strong>로 구합니다."
+      },
+      {
+        id: "70회 2번",
+        type: "MC",
+        question: "pH 9.0의 수용액에 페놀이 녹아 있을 때, 총 페놀 중 해리된 페놀(A<sup>-</sup>)의 몰분율은? (단, 페놀의 <span class='math-var'>K</span><sub>a</sub> = 10<sup>-10</sup>이다.)",
+        options: ["① 1/9", "② 1/11", "③ 9/10", "④ 9/11", "⑤ 10/11"],
+        answer: 1,
+        explanation: "페놀의 p<span class='math-var'>K</span><sub>a</sub> = 10. H-H식에 대입하면 9.0 = 10 + log([A<sup>-</sup>]/[HA]) → [A<sup>-</sup>]/[HA] = 10<sup>-1</sup> = 1/10. 따라서 총 페놀 중 해리형 몰분율 = [A<sup>-</sup>] / ([HA] + [A<sup>-</sup>]) = 1 / (10 + 1) = <strong>1/11</strong>입니다."
+      },
+      {
+        id: "70회 3번",
+        type: "MC",
+        question: "0.1 mol/L 에페드린(약염기 B) 20 mL를 0.2 mol/L HCl 표준액으로 적정할 때 HCl 표준액 (A) mL를 가하면 당량점이 된다. 한편 HCl 표준액 4 mL를 적가한 적정용액의 pH는 (B)이다. (A), (B)에 적합한 것은? (단, 에페드린 짝산의 p<span class='math-var'>K</span><sub>a</sub> = 9.4이다.)",
+        options: [
+          "① A: 4, B: 9.4 + log 1.5",
+          "② A: 4, B: 9.4 + log 2",
+          "③ A: 10, B: 9.4 + log 1.5",
+          "④ A: 10, B: 9.4 + log 2",
+          "⑤ A: 10, B: 9.4 + log 4"
+        ],
+        answer: 2,
+        explanation: "① 당량점 A: 0.1 × 20 = 0.2 × A → A = <strong>10 mL</strong>.<br>② HCl 4 mL 적가 시: 에페드린 총 2.0 mmol 중 HCl 0.8 mmol(0.2 × 4)이 반응해 짝산 [BH<sup>+</sup>] = 0.8 mmol 생성, 남은 염기 [B] = 1.2 mmol.<br>pH = p<span class='math-var'>K</span><sub>a</sub> + log([B]/[BH<sup>+</sup>]) = 9.4 + log(1.2 / 0.8) = <strong>9.4 + log 1.5</strong>입니다."
+      },
+      {
+        id: "71회 1번",
+        type: "MC",
+        question: "완충용량 효과가 가장 큰 Tris 완충용액은? (단, Tris·H<sup>+</sup>의 p<span class='math-var'>K</span><sub>a</sub> = 8.1이다.)",
+        options: [
+          "① 0.01 mol/L 완충용액 (pH 7.0)",
+          "② 0.05 mol/L 완충용액 (pH 7.0)",
+          "③ 0.01 mol/L 완충용액 (pH 8.0)",
+          "④ 0.05 mol/L 완충용액 (pH 8.0)",
+          "⑤ 0.01 mol/L 완충용액 (pH 9.0)"
+        ],
+        answer: 3,
+        explanation: "완충용량(<span class='math-var'>β</span>)은 ① pH가 p<span class='math-var'>K</span><sub>a</sub>(8.1)에 가까울수록(pH 8.0), ② 완충용액의 전체 농도가 클수록(0.05 mol/L) 큽니다."
+      },
+      {
+        id: "71회 2번",
+        type: "MC",
+        question: "식품보존제로 사용되는 sorbic acid (약산, p<span class='math-var'>K</span><sub>a</sub> = 4.8)의 항균작용이 용액 중의 비해리 분자(HA)에 의해 나타날 때, sorbic acid의 항균력이 가장 큰 용액의 pH는?",
+        options: ["① 2.8", "② 3.8", "③ 4.8", "④ 5.8", "⑤ 6.8"],
+        answer: 0,
+        explanation: "약산 HA ⇌ H<sup>+</sup> + A<sup>-</sup>에서 용액의 pH가 낮을수록([H<sup>+</sup>]가 클수록) 평형이 왼쪽으로 이동하여 비해리 분자(HA)의 비율이 최대가 됩니다. 보기 중 가장 낮은 pH인 <strong>2.8</strong>에서 비해리형 비율이 가장 높습니다."
+      },
+      {
+        id: "71회 3번",
+        type: "MC",
+        question: "Lysine 분자 내에 2개의 -NH<sub>2</sub>기와 1개의 -COOH기가 있다. 이 분자의 등전점(pI)은? (단, lysine의 <span class='math-var'>K</span><sub>1</sub> = 1 × 10<sup>-2</sup>, <span class='math-var'>K</span><sub>2</sub> = 1 × 10<sup>-9</sup>, <span class='math-var'>K</span><sub>3</sub> = 1 × 10<sup>-11</sup>이다.)",
+        options: ["① 2.0", "② 4.5", "③ 5.5", "④ 9.0", "⑤ 10.0"],
+        answer: 4,
+        explanation: "p<span class='math-var'>K</span><sub>1</sub> = 2, p<span class='math-var'>K</span><sub>2</sub> = 9, p<span class='math-var'>K</span><sub>3</sub> = 11. Lysine은 염기성 아미노산으로 완전 양성자화 형태가 H<sub>3</sub>L<sup>2+</sup>입니다.<br>단계별 해리: H<sub>3</sub>L<sup>2+</sup> —(p<span class='math-var'>K</span><sub>1</sub>=2)→ H<sub>2</sub>L<sup>+</sup> —(p<span class='math-var'>K</span><sub>2</sub>=9)→ HL(전하 0) —(p<span class='math-var'>K</span><sub>3</sub>=11)→ L<sup>-</sup>.<br>평균전하가 0인 HL 양옆의 p<span class='math-var'>K</span><sub>2</sub>와 p<span class='math-var'>K</span><sub>3</sub>의 평균이므로 pI = (9 + 11) / 2 = <strong>10.0</strong>입니다."
+      },
+      {
+        id: "74회 2번",
+        type: "MC",
+        question: "자외가시부흡광도측정법을 이용한 크로모글리크산나트륨의 확인시험을 위하여 pH 7.4인 인산염완충용액을 만들려고 한다. 적합한 시약의 조합은? (단, H<sub>3</sub>PO<sub>4</sub>의 p<span class='math-var'>K</span><sub>a1</sub> = 2.15, p<span class='math-var'>K</span><sub>a2</sub> = 7.20, p<span class='math-var'>K</span><sub>a3</sub> = 12.35)",
+        options: [
+          "① H<sub>3</sub>PO<sub>4</sub>와 NaH<sub>2</sub>PO<sub>4</sub>",
+          "② NaH<sub>2</sub>PO<sub>4</sub>와 Na<sub>2</sub>HPO<sub>4</sub>",
+          "③ Na<sub>2</sub>HPO<sub>4</sub>와 Na<sub>3</sub>PO<sub>4</sub>",
+          "④ NaOH와 Na<sub>2</sub>HPO<sub>4</sub>",
+          "⑤ NaOH와 Na<sub>3</sub>PO<sub>4</sub>"
+        ],
+        answer: 1,
+        explanation: "만들고자 하는 pH 7.4에 가장 가까운 해리상수는 p<span class='math-var'>K</span><sub>a2</sub> = 7.20이며, 이 단계(H<sub>2</sub>PO<sub>4</sub><sup>-</sup> ⇌ H<sup>+</sup> + HPO<sub>4</sub><sup>2-</sup>)에 대응하는 짝산-짝염기 시약 조합은 <strong>NaH<sub>2</sub>PO<sub>4</sub>와 Na<sub>2</sub>HPO<sub>4</sub></strong>입니다."
+      },
+      {
+        id: "75회 1번",
+        type: "MC",
+        question: "L-이소류신 원료의약품의 등전점(pI)은 25℃에서 6.0이다. 이때 p<span class='math-var'>K</span><sub>a1</sub>이 2.4이면, p<span class='math-var'>K</span><sub>a2</sub>는?",
+        options: ["① 3.6", "② 4.8", "③ 6.4", "④ 8.4", "⑤ 9.6"],
+        answer: 4,
+        explanation: "중성 아미노산의 등전점 공식 pI = (p<span class='math-var'>K</span><sub>a1</sub> + p<span class='math-var'>K</span><sub>a2</sub>) / 2에 대입하면 6.0 = (2.4 + p<span class='math-var'>K</span><sub>a2</sub>) / 2 → 12.0 = 2.4 + p<span class='math-var'>K</span><sub>a2</sub> → p<span class='math-var'>K</span><sub>a2</sub> = <strong>9.6</strong>입니다."
+      },
+      {
+        id: "75회 2번",
+        type: "MC",
+        question: "0.1 mol/L 인도메타신(약산 HA) 검액 20 mL에 0.2 mol/L 수산화나트륨액 4 mL를 적가한 용액의 pH는? (단, 인도메타신의 p<span class='math-var'>K</span><sub>a</sub> = 3.8이다.)",
+        options: [
+          "① 3.8",
+          "② 3.8 + log(2/3) (= 3.8 - log 1.5)",
+          "③ 3.8 + log 1.5",
+          "④ 3.8 + log 2",
+          "⑤ 3.8 + log 4"
+        ],
+        answer: 1,
+        explanation: "인도메타신(HA) 초기량 = 0.1 × 20 = 2.0 mmol, 첨가된 NaOH = 0.2 × 4 = 0.8 mmol. 중화 후 생성된 짝염기 [A<sup>-</sup>] = 0.8 mmol, 남은 약산 [HA] = 2.0 - 0.8 = 1.2 mmol. H-H식에 대입하면 pH = 3.8 + log(0.8 / 1.2) = <strong>3.8 + log(2/3) (= 3.8 - log 1.5)</strong>입니다."
+      },
+      {
+        id: "77회 1번",
+        type: "MC",
+        question: "옥살산(HOOC-COOH) 9.0 g을 물에 녹여 1 L로 한 수용액에 [HOOC-COO<sup>-</sup>] = [<sup>-</sup>OOC-COO<sup>-</sup>]일 때까지 KOH를 가하였다. 이 수용액의 pH에 가까운 것은? (단, 옥살산의 p<span class='math-var'>K</span><sub>a1</sub> = 1.3, p<span class='math-var'>K</span><sub>a2</sub> = 4.3, 분자량은 90이며 수용액 중 이온강도는 무시한다.)",
+        options: ["① 1.1", "② 1.3", "③ 2.8", "④ 4.3", "⑤ 5.8"],
+        answer: 3,
+        explanation: "[HOOC-COO<sup>-</sup>] = [HA<sup>-</sup>], [<sup>-</sup>OOC-COO<sup>-</sup>] = [A<sup>2-</sup>]이므로 두 번째 해리 평형(p<span class='math-var'>K</span><sub>a2</sub> = 4.3)의 짝산과 짝염기 농도가 같은 지점입니다. H-H식에 따라 pH = p<span class='math-var'>K</span><sub>a2</sub> + log(1) = <strong>4.3</strong>입니다."
+      },
+      {
+        id: "77회 2번",
+        type: "MC",
+        question: "0.1 mol/L H<sub>3</sub>PO<sub>4</sub> 시료 100 mL와 0.1 mol/L NaOH 표준액을 이용한 중화적정에 대한 설명으로 옳은 것은? (단, H<sub>3</sub>PO<sub>4</sub>의 산해리상수는 <span class='math-var'>K</span><sub>1</sub>, <span class='math-var'>K</span><sub>2</sub>, <span class='math-var'>K</span><sub>3</sub>이다.)",
+        options: [
+          "① 표준액을 275 mL 가하면 인산의 주화학종은 PO<sub>4</sub><sup>3-</sup>이다.",
+          "② 제2당량점 판별을 위한 지시약은 메틸오렌지이다.",
+          "③ 적정 전 시료 중 인산의 해리도는 √(10 × <span class='math-var'>K</span><sub>2</sub>)이다.",
+          "④ 제3당량점에서 페놀프탈레인은 무색이다.",
+          "⑤ 제2당량점에서 pH = p<span class='math-var'>K</span><sub>2</sub> + p<span class='math-var'>K</span><sub>3</sub>이다."
+        ],
+        answer: 0,
+        explanation: "제1당량점 = 100 mL(H<sub>2</sub>PO<sub>4</sub><sup>-</sup>), 제2당량점 = 200 mL(HPO<sub>4</sub><sup>2-</sup>), 제3당량점 = 300 mL(PO<sub>4</sub><sup>3-</sup>).<br>① 275 mL는 제2~제3당량점 중간(250 mL, pH = p<span class='math-var'>K</span><sub>3</sub>)을 지났으므로 염기형인 PO<sub>4</sub><sup>3-</sup>가 HPO<sub>4</sub><sup>2-</sup>보다 많아 주화학종입니다(O).<br>② 제2당량점은 염기성 영역이므로 페놀프탈레인(PP)을 씁니다(메틸오렌지는 제1당량점).<br>③ 적정 전 해리도는 <span class='math-var'>α</span> = √(<span class='math-var'>K</span><sub>1</sub>/<span class='math-var'>C</span>) = √(10·<span class='math-var'>K</span><sub>1</sub>)입니다.<br>④ 제3당량점은 강염기성(pH &gt; 12)이므로 페놀프탈레인은 붉은색입니다.<br>⑤ 제2당량점(중간형 HPO<sub>4</sub><sup>2-</sup>)은 pH = (p<span class='math-var'>K</span><sub>2</sub> + p<span class='math-var'>K</span><sub>3</sub>)/2입니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_qual_1_2_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_qual_1_2_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-700">전체 진도 <strong class="text-indigo-700">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">
+            전체 초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border-t border-x border-slate-200 bg-slate-50 text-indigo-700";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답만 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 연습장 (필압 · 드래그 · 리사이즈 · 하단도킹)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = { "#1e293b": "pen-black", "#1d4ed8": "pen-blue", "#dc2626": "pen-red" };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 3-2. 박층 크로마토그래피 (TLC) (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML/CSS 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-teal-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 14-2 · 문제집 18장 (15문항) · 기출 (4문항)</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            3-2. 박층 크로마토그래피 (TLC)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-emerald-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📖 1. 술빵 개념 완전정복
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✏️ 2. 요약집 연습문제 18장 (15문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 3. 단원별 기출문제 (4문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">1. 개요 · 전개조</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">2. 정지상(박층)</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">3. 이동상(전개용매)</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">4. 검출방법 (3종)</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">5. 정성분석 (Rf·발색제)</a>
+        <a href="#sec-6" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-teal-50 hover:text-teal-800 font-semibold transition">6. 정량분석 (Densitometer)</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 개요 + SVG 1 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">1. 개요</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">박층 크로마토그래피 (TLC, Thin-Layer Chromatography) 개요</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <p><strong>• 정의:</strong> 정지상(고정상)이 도포된 평평한 면에서 시료의 분리가 이루어지는 <strong>평면 크로마토그래피법 (Planar chromatography)</strong>입니다.</p>
+            <p><strong>• 원리:</strong> 정지상에 시료용액을 점적 (spotting)한 후 건조 &rarr; 전개용매가 들어있는 전개조(chamber)에 넣어 <strong>모세관작용 (capillary action)</strong>으로 물질을 분리 &rarr; 검출합니다.</p>
+            <p class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs sm:text-sm text-amber-950 font-semibold">
+              ※ 주의: 점적한 시료는 반드시 <strong>전개용매 수면보다 위에 위치</strong>하도록 해야 합니다 (수면 아래에 잠기면 시료가 이동상 용매에 녹아 빠져나가 전개가 이루어지지 않음).
+            </p>
+          </div>
+
+          <div class="bg-teal-50/50 border border-teal-200 rounded-xl p-4 space-y-2.5 text-slate-800">
+            <p><strong>• 장치:</strong> TLC판 (plate), 전개조 (chamber), 전개용매 (이동상), 검출기.</p>
+            <p><strong>• 특징 (장점):</strong> 정지상과 이동상의 선택범위가 넓고, 저렴하며, 신속합니다.</p>
+            <p><strong>• 응용:</strong> 혼합물의 구성패턴 확인, 시료의 순도 확인, 분리분석조건 검토에 활용됩니다.</p>
+            <p><strong>• HPTLC (High-Performance TLC, 고성능 박층 크로마토그래피):</strong> 정확성·재현성·감도가 개선된 기계화된 장비로, 점적 및 전개 자동화가 가능하며 <strong>HPTLC-MS</strong> (질량분석기 연계), <strong>HPTLC-IR</strong> (적외선분광기 연계) 형태로도 활용됩니다.</p>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 1: TLC 전개조 구조 및 Rf값 측정 원리 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-teal-800 mb-2">📐 도식 1. TLC 전개조 (Chamber) 구조 및 <span class="math-var">R</span><sub>f</sub>값 측정 원리</p>
+          <svg viewBox="0 0 780 280" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TLC 전개조 구조 및 Rf값 측정 원리 도식">
+            <defs>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+              <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+            </defs>
+
+            <!-- 배경 -->
+            <rect x="6" y="6" width="768" height="268" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+
+            <!-- 밀폐된 전개조 (유리 챔버) -->
+            <rect x="74" y="24" width="320" height="14" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+            <text x="234" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">밀폐 덮개 (용매 증기 포화)</text>
+            <rect x="84" y="38" width="300" height="218" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+
+            <!-- 하단 전개용매 (이동상) -->
+            <rect x="86" y="218" width="296" height="36" rx="4" fill="#ccfbf1" opacity="0.85"/>
+            <line x1="86" y1="218" x2="382" y2="218" stroke="#0d9488" stroke-width="2"/>
+            <text x="140" y="240" text-anchor="middle" font-size="10" font-weight="800" fill="#115e59">전개용매 (이동상)</text>
+
+            <!-- TLC 판 (Plate) -->
+            <rect x="148" y="54" width="172" height="194" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+
+            <!-- 용매선단 (Solvent front, y=76) -->
+            <line x1="148" y1="76" x2="320" y2="76" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="328" y="80" font-size="10" font-weight="800" fill="#0f766e">용매선단</text>
+
+            <!-- 출발선 (점적선, y=198, 수면 y=218보다 위!) -->
+            <line x1="148" y1="198" x2="320" y2="198" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="328" y="202" font-size="10" font-weight="800" fill="#334155">출발선 (점적선)</text>
+
+            <!-- 출발선 점적 표시 -->
+            <circle cx="198" cy="198" r="3" fill="#64748b"/>
+            <circle cx="268" cy="198" r="3" fill="#64748b"/>
+
+            <!-- 모세관작용 상승 화살표 -->
+            <line x1="166" y1="186" x2="166" y2="92" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+            <text x="140" y="138" text-anchor="end" font-size="9.5" font-weight="800" fill="#0f766e">모세관작용</text>
+            <text x="140" y="151" text-anchor="end" font-size="9" fill="#0d9488">(상승 전개)</text>
+
+            <!-- 반점 A (덜 이동, y=156) -->
+            <ellipse cx="198" cy="156" rx="11" ry="7.5" fill="#e11d48" opacity="0.85"/>
+            <text x="198" y="159.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">A</text>
+
+            <!-- 반점 B (더 이동, y=112) -->
+            <ellipse cx="268" cy="112" rx="11" ry="7.5" fill="#4f46e5" opacity="0.85"/>
+            <text x="268" y="115.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">B</text>
+
+            <!-- 우측 치수선 영역 (a: 출발선~용매선단, b: 출발선~반점 중심) -->
+            <!-- 거리 a (y=76 ~ y=198) -->
+            <line x1="424" y1="76" x2="424" y2="198" stroke="#334155" stroke-width="2" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+            <line x1="416" y1="76" x2="432" y2="76" stroke="#334155" stroke-width="1.5"/>
+            <line x1="416" y1="198" x2="432" y2="198" stroke="#334155" stroke-width="1.5"/>
+            <text x="438" y="141" font-size="11" font-weight="800" fill="#1e293b">a (용매 이동거리)</text>
+
+            <!-- 거리 b (y=112 ~ y=198) -->
+            <line x1="564" y1="112" x2="564" y2="198" stroke="#4f46e5" stroke-width="2" marker-start="url(#arr-indigo)" marker-end="url(#arr-indigo)"/>
+            <line x1="556" y1="112" x2="572" y2="112" stroke="#4f46e5" stroke-width="1.5"/>
+            <line x1="556" y1="198" x2="572" y2="198" stroke="#4f46e5" stroke-width="1.5"/>
+            <text x="578" y="158" font-size="11" font-weight="800" fill="#312e81">b (반점 B 이동거리)</text>
+
+            <!-- 공식 및 요약 박스 -->
+            <rect x="418" y="208" width="336" height="48" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+            <text x="586" y="228" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">Rf (지연인자) = b / a  (무단위, 0 ≤ Rf ≤ 1)</text>
+            <text x="586" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">반점 중심까지 거리(b) ÷ 용매선단까지 거리(a)</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 정지상(박층)의 종류 및 용도 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2. 정지상 (박층)</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">정지상(박층)의 종류 및 용도 (전체 정리)</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">
+          대표 박층 고정상: <strong>실리카겔 (Silica gel), 알루미나 (Alumina), 셀룰로즈 (Cellulose), 폴리아미드 (Polyamide)</strong> 등.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/4">정지상(박층) 종류</th>
+                <th class="py-2.5 px-3 font-bold w-1/6">극성 · 성질</th>
+                <th class="py-2.5 px-3 font-bold">원리 및 용도</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr class="bg-teal-50/30">
+                <td class="py-2.5 px-3 font-bold text-slate-900">① 실리카겔<br><span class="text-xs font-normal text-slate-500">(Silica gel, SiO<sub>2</sub>)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-teal-800">극성 고정상<br>(순상)</td>
+                <td class="py-2.5 px-3 space-y-1">
+                  <div>극성 물질과 <strong>수소결합</strong>을 하는 정도의 차이를 이용합니다. 극성이 클수록 결합력이 강합니다.</div>
+                  <div class="text-xs font-bold text-teal-900 bg-white border border-teal-200 rounded-lg px-2.5 py-1.5 inline-block">
+                    결합력 순서: Carboxylic acid &gt; Alcohol &gt; Carbonyl &gt; Aliphatic hydrocarbon
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">② 변형실리카겔<br><span class="text-xs font-normal text-slate-500">(Modified silica gel)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-indigo-700">극성을 낮춤<br>(중간/역상)</td>
+                <td class="py-2.5 px-3 space-y-1">
+                  <div>• <strong>-NH<sub>2</sub>, diol, -CN:</strong> 중간 극성상 (medium polar phase)</div>
+                  <div>• <strong>알킬기 (-C8, -C18 [ODS, Octadecylsilyl]):</strong> 역상 (reverse phase, 비극성 고정상)</div>
+                  <div>• 광학이성질체 분리가 가능한 키랄 관능기로 변형하면 <strong>광학이성질체 분리</strong>도 가능합니다.</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">③ 알루미나<br><span class="text-xs font-normal text-slate-500">(Aluminium oxide, Al<sub>2</sub>O<sub>3</sub>)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-amber-800">극성 · 염기성</td>
+                <td class="py-2.5 px-3">실리카겔과 같이 극성이며, <strong>염기성 흡착제</strong>로 사용합니다.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">④ Florisil (플로리실)</td>
+                <td class="py-2.5 px-3 font-semibold text-amber-800">약간 염기성</td>
+                <td class="py-2.5 px-3">약간 염기성의 <strong>마그네슘 실리케이트 (magnesium silicate)</strong>입니다.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">⑤ 폴리아미드<br><span class="text-xs font-normal text-slate-500">(Polyamide)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-slate-700">양친매성</td>
+                <td class="py-2.5 px-3"><strong>지용성 부분 (알킬기)</strong>과 <strong>수용성 부분 (펩타이드 결합)</strong>이 같이 존재합니다.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">⑥ 셀룰로즈<br><span class="text-xs font-normal text-slate-500">(Cellulose)</span></td>
+                <td class="py-2.5 px-3 font-semibold text-emerald-700">친수성</td>
+                <td class="py-2.5 px-3"><strong>친수성 물질</strong>을 분리하기 위해 사용합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 이동상(전개용매)의 선택 + SVG 2 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3. 이동상 (전개용매)</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">이동상의 선택 (순상 vs 역상 용매강도 &amp; 구비 조건 5가지)</h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          정지상이 결정되면 이동상(전개용매)의 세기(<strong>용매강도, elution strength</strong>) 조절이 매우 중요합니다.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">① 순상 (Normal phase · 실리카겔 등 극성 고정상)</h3>
+            <p>• 이동상의 <strong>극성이 클수록 용매강도가 커집니다</strong> (n-헥산이 가장 약함, 물이 가장 강함).</p>
+            <p class="bg-white border border-slate-200 rounded-lg p-2.5 font-bold text-teal-900">
+              용매강도(극성) 순: n-헥산 &lt; 디에틸에테르 &lt; 클로로포름 &lt; 에틸아세테이트 &lt; 메탄올 &lt; 물
+            </p>
+            <p>• 극성이 높은 이동상을 사용할수록 시료를 더 잘 밀어 올려 <strong><span class="math-var">R</span><sub>f</sub>값이 증가</strong>합니다.</p>
+          </div>
+
+          <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-4 space-y-2 text-slate-800">
+            <h3 class="font-extrabold text-indigo-950 text-base">② 역상 (Reverse phase · C8/C18 등 비극성 고정상)</h3>
+            <p>• 정지상이 비극성이므로 극성이 강한 용매를 사용합니다.</p>
+            <p>• 이때 <strong>물 (H<sub>2</sub>O)이 용매강도가 가장 약한 이동상</strong>입니다!</p>
+            <p>• <strong>비극성 물질</strong>일수록 고정상에 오래 머물러 <strong><span class="math-var">R</span><sub>f</sub>값이 작고</strong>, <strong>극성 물질</strong>일수록 이동상을 따라 빨리 이동하여 <strong><span class="math-var">R</span><sub>f</sub>값이 큽니다</strong>.</p>
+          </div>
+        </div>
+
+        <!-- 이동상 용매의 구비 조건 5가지 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+          <p class="font-extrabold text-slate-900">● 이동상 용매의 구비 조건 5가지</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg"><strong>①</strong> 정지상과 반응하지 않을 것 (반응 X)</span>
+            <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg"><strong>②</strong> 전개 후 쉽게 휘발로 제거 가능할 것</span>
+            <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg"><strong>③</strong> 혼합 시 용매 조합이 잘 섞여야 함</span>
+            <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg"><strong>④</strong> 점도가 낮을 것</span>
+            <span class="bg-white border border-slate-200 px-3 py-1 rounded-lg"><strong>⑤</strong> 독성이 없을 것 (독성 X)</span>
+          </div>
+        </div>
+
+        <!-- HIGH-RES SVG 2: 순상(Silica gel) vs 역상(C8/C18) 비교 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-teal-800 mb-2">📈 도식 2. 순상 (Silica gel) vs 역상 (C8/C18) 용매강도 및 극성별 분리 양상 비교</p>
+          <svg viewBox="0 0 780 265" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="순상 실리카겔과 역상 C8 C18 TLC의 용매강도 및 극성별 분리 양상 비교">
+            <!-- 좌측 패널: 순상 -->
+            <rect x="8" y="8" width="376" height="249" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+            <text x="196" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#115e59">1) 순상 (Normal Phase · Silica gel 극성 고정상)</text>
+
+            <!-- 순상 TLC 판 -->
+            <rect x="34" y="46" width="136" height="162" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+            <line x1="34" y1="64" x2="170" y2="64" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="34" y1="190" x2="170" y2="190" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <!-- 비극성 (위쪽, 높은 Rf) -->
+            <ellipse cx="102" cy="96" rx="14" ry="8" fill="#4f46e5"/>
+            <text x="102" y="99.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">비극성</text>
+            <!-- 극성 (아래쪽, 낮은 Rf) -->
+            <ellipse cx="102" cy="158" rx="14" ry="8" fill="#e11d48"/>
+            <text x="102" y="161.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">극성</text>
+
+            <!-- 순상 설명 -->
+            <g font-size="10" fill="#134e4a">
+              <text x="184" y="88" font-weight="800" fill="#312e81">• 비극성 시료: Rf 큼 (위쪽)</text>
+              <text x="184" y="104" font-size="9.2" fill="#475569">  고정상 결합 약함 → 빨리 이동</text>
+              <text x="184" y="148" font-weight="800" fill="#be123c">• 극성 시료: Rf 작음 (아래쪽)</text>
+              <text x="184" y="164" font-size="9.2" fill="#475569">  실리카겔과 수소결합 강함</text>
+            </g>
+
+            <!-- 순상 용매강도 바 -->
+            <rect x="24" y="218" width="344" height="28" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+            <text x="196" y="236" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">용매강도: n-헥산 (약) &lt; ··· &lt; 메탄올 &lt; 물 (강)</text>
+
+            <!-- 우측 패널: 역상 -->
+            <rect x="396" y="8" width="376" height="249" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.4"/>
+            <text x="584" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">2) 역상 (Reverse Phase · C8/C18 비극성 고정상)</text>
+
+            <!-- 역상 TLC 판 -->
+            <rect x="422" y="46" width="136" height="162" rx="6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+            <line x1="422" y1="64" x2="558" y2="64" stroke="#4f46e5" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="422" y1="190" x2="558" y2="190" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <!-- 극성 (위쪽, 높은 Rf) -->
+            <ellipse cx="490" cy="96" rx="14" ry="8" fill="#e11d48"/>
+            <text x="490" y="99.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">극성</text>
+            <!-- 비극성 (아래쪽, 낮은 Rf) -->
+            <ellipse cx="490" cy="158" rx="14" ry="8" fill="#4f46e5"/>
+            <text x="490" y="161.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">비극성</text>
+
+            <!-- 역상 설명 -->
+            <g font-size="10" fill="#1e1b4b">
+              <text x="572" y="88" font-weight="800" fill="#be123c">• 극성 시료: Rf 큼 (위쪽)</text>
+              <text x="572" y="104" font-size="9.2" fill="#475569">  극성 이동상과 친함 → 빨리 이동</text>
+              <text x="572" y="148" font-weight="800" fill="#312e81">• 비극성 시료: Rf 작음 (아래쪽)</text>
+              <text x="572" y="164" font-size="9.2" fill="#475569">  C8/C18 고정상에 오래 머무름</text>
+            </g>
+
+            <!-- 역상 용매강도 바 -->
+            <rect x="412" y="218" width="344" height="28" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.2"/>
+            <text x="584" y="236" text-anchor="middle" font-size="10" font-weight="800" fill="#312e81">용매강도: 물 H₂O (가장 약함) &lt; 메탄올 · 유기용매 (강)</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 검출방법 (3가지 분류) ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4. 검출방법</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">TLC 검출방법 3가지 (물리적 · 화학반응 · 생물학적)</h2>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600">주로 검출시약을 뿌려 특정 색을 관찰하며, 크게 다음 3가지 방법으로 분류합니다.</p>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">① 물리적 방법</h3>
+            <p>분석물에 의한 빛의 흡수 및 형광의 측정, 방사선자동사진법 등을 이용합니다.</p>
+            <p>• <strong>비발광물질 (발색단이 있는 물질):</strong> 형광 지시약이 발라진 고정상을 사용하고 UV (자외선) 램프를 조사하면, 물질이 자외선을 흡수해 주변 형광 지시약의 형광을 저해하므로 <strong>검정색 반점</strong>으로 관찰됩니다.</p>
+            <p>• <strong>발광물질 (자체 형광물질):</strong> UV 램프로 직접 발광을 확인합니다.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">② 화학반응 (유도체화)</h3>
+            <p>유도체화 반응을 통해 시료를 색, 형광물질, 자외선 흡수화합물로 변화시켜 검출합니다.</p>
+            <p>• <strong>전개 전 유도체화:</strong> 분석 시스템의 <strong>선택성 증가 (&uarr;)</strong>, 물질을 <strong>안정화</strong>시킬 때 사용합니다.</p>
+            <p>• <strong>전개 후 유도체화:</strong> <strong>가시화</strong> 및 <strong>분석감도 증가 (&uarr;)</strong>를 위해 사용합니다.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">③ 생물학적 방법</h3>
+            <p><strong>항생제 활성, 효소 반응</strong> 등과 같은 생물학적 방법을 이용하며, <strong>매우 예민한 방법</strong>입니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 5: 정성분석 (Rf값과 발색제) ==================== -->
+      <article id="sec-5" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5. 정성분석</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">정성분석 — <span class="math-var">R</span><sub>f</sub>값 (지연인자) 공식 및 대표 발색제</h2>
+        </div>
+
+        <div class="bg-teal-50/60 border border-teal-200 rounded-xl p-4 space-y-3 text-sm">
+          <div class="bg-white border border-teal-200 rounded-xl p-3.5 text-center math-eq text-teal-950 text-base sm:text-lg">
+            <span class="math-var">R</span><sub>f</sub> (Retention factor, 지연인자) =
+            <span class="frac"><span class="num"><span class="math-var">b</span></span><span class="den"><span class="math-var">a</span></span></span>
+            <span class="text-xs font-normal text-slate-500 ml-2">(단위 없음, 0 &le; <span class="math-var">R</span><sub>f</sub> &le; 1)</span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-white border border-teal-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">a</span>:</strong> 출발점에서 용매선단까지의 이동거리 (cm 또는 mm)</span>
+            <span class="bg-white border border-teal-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">b</span>:</strong> 출발점에서 시료 반점 중심까지의 이동거리 (cm 또는 mm)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-teal-950 font-semibold">
+            • <strong>비교 원칙:</strong> <span class="math-var">R</span><sub>f</sub>값은 온도·습도·용매·고정상 활성도 등 측정 조건에 따라 달라지는 상대적 값이므로 반드시 <strong>표준품과 동일 조건에서 함께 전개하여 비교</strong>해야 정성지표로 활용할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 대표 발색제 표 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/3">발색제 (검출시약)</th>
+                <th class="py-2.5 px-3 font-bold">검출 대상 및 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr><td class="py-2 px-3 font-bold">요오드 (I<sub>2</sub>)</td><td class="py-2 px-3">범용적 발색 (갈색 반점)</td></tr>
+              <tr><td class="py-2 px-3 font-bold">농황산 (H<sub>2</sub>SO<sub>4</sub>)</td><td class="py-2 px-3">가열 시 유기물 탄화 발색</td></tr>
+              <tr><td class="py-2 px-3 font-bold">드라겐도르프 시약 (Dragendorff reagent)</td><td class="py-2 px-3"><strong>알칼로이드</strong> 검출 (요오드-비스무트 할로게노 착이온, [BiI<sub>4</sub>]<sup>-</sup>)</td></tr>
+              <tr><td class="py-2 px-3 font-bold">닌히드린 (Ninhydrin)</td><td class="py-2 px-3"><strong>아민, 아미노산</strong>을 선택적으로 발색</td></tr>
+              <tr><td class="py-2 px-3 font-bold">염화제이철 (FeCl<sub>3</sub>, ferric chloride)</td><td class="py-2 px-3"><strong>페놀기 (-OH)</strong>를 갖는 성분 검출</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs sm:text-sm text-rose-700 font-semibold">※ 주의: 알코올 (alcohol)은 발색제가 아닙니다.</p>
+      </article>
+
+      <!-- ==================== 섹션 6: 정량분석 (Densitometer) ==================== -->
+      <article id="sec-6" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">6. 정량분석</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">정량분석 — Densitometer (농도계 / 스캐너)</h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          <strong>Densitometer (농도계/스캐너)</strong>를 이용하여 TLC plate 위 분석물질 spot의 <strong>광의 흡수 또는 형광</strong>을 측정함으로써 정량화합니다. (직접 광도측정 스캐너: <strong>190 ~ 800 nm</strong> 파장영역, <strong>광전증배관 [PMT, Photomultiplier Tube]</strong> 검출기 사용)
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-700">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <p class="font-extrabold text-teal-900">① 흡수측정</p>
+            <p>물질에 의해 흡수된 후 반사된 빛의 양을 측정하여 광전증배관(PMT)의 신호를 피크 형태로 표현합니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <p class="font-extrabold text-teal-900">② 형광측정</p>
+            <p>물질에 의해 방출된 더 긴 파장의 형광복사선을 광전증배관(PMT)에서 측정합니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <p class="font-extrabold text-teal-900">③ 검량선 (검량식) 작성</p>
+            <p>표준물질의 농도 대비 신호 크기로 수치화한 내부 또는 외부 표준물질과 비교하여 정량합니다. (<strong>※ 예상 농도는 반드시 검량선의 중간범위</strong>에 있어야 함)</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 15문항 풀기 &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 18장 (15문항 전체) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 4문항 풀기 &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (4문항 전체) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-teal-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-teal-600 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-slate-900 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-teal-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+        <button onclick="setPenColor('#059669')" id="pen-green"
+          class="w-6 h-6 rounded-full bg-emerald-600 transition" title="초록"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-teal-700 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 18장 전체 (18-1 ~ 18-15, 총 15문항)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "18-1", type: "OX", question: "박층 크로마토그래피법(TLC)은 삼투작용에 의해서 이동상이 이동한다.", options: ["O", "X"], answer: 1, explanation: "삼투작용이 아니라 모세관작용(capillary action)으로 이동상이 이동한다." },
+      { id: "18-2", type: "OX", question: "실리카겔이 고정상일 때 분석시료의 극성이 클수록 고정상과의 결합력이 세다.", options: ["O", "X"], answer: 0, explanation: "실리카겔은 극성 고정상이므로 극성이 클수록 수소결합 등 결합력이 크다. 결합력 순: carboxylic acid &gt; alcohol &gt; carbonyl &gt; aliphatic hydrocarbon." },
+      { id: "18-3", type: "OX", question: "셀룰로즈는 박층크로마토그래프법(TLC)에서 지용성 부분(알킬기)과 수용성 부분(펩타이드 결합)이 같이 존재하는 폴리아미드와 같은 친수성 물질을 분리하기 위한 고정상으로 사용할 수 있다.", options: ["O", "X"], answer: 0, explanation: "셀룰로즈(cellulose)는 친수성 물질을 분리하기 위한 TLC용 고정상으로 사용되며, 폴리아미드 역시 지용성(알킬기)과 수용성(펩타이드 결합) 부분을 모두 갖는 고정상이다." },
+      { id: "18-4", type: "OX", question: "공정서에 기재된 화합물의 TLC <span class='math-var'>R</span><sub>f</sub> 값은 표준품과 동일 조건에서 실험하여 표준품의 <span class='math-var'>R</span><sub>f</sub> 값과 비교하여야 정성적 지표로 활용될 수 있다.", options: ["O", "X"], answer: 0, explanation: "TLC에서 R<sub>f</sub> 값은 온도, 습도, 전개용매, 고정상 활성도 등 측정 조건에 따라 달라지는 상대적 값이므로 동일 조건에서 표준품과 함께 전개하여 비교해야 한다." },
+      { id: "18-5", type: "OX", question: "a와 b 두 성분 혼합물을 C8 변형실리카겔(역상) 고정상이 도포된 TLC로 분리하여 <span class='math-var'>R</span><sub>f</sub> 값을 계산하였더니 a = 0.54, b = 0.20이었다. 이 분석조건에서 더 극성인 성분은 a이다.", options: ["O", "X"], answer: 0, explanation: "C8 변형실리카겔 고정상은 비극성(역상)이므로 비극성 물질일수록 고정상에 오래 머물러 R<sub>f</sub> 값이 작고, 극성 물질일수록 고정상에 짧게 머물고 이동상을 따라 빨리 이동해 R<sub>f</sub> 값이 크다. 따라서 R<sub>f</sub>가 더 큰 a(0.54)가 더 극성이다." },
+      { id: "18-6", type: "OX", question: "혼합물을 박층크로마토그래피(TLC)에서 전개시킨 결과 용매는 출발점에서부터 10.0 cm를 이동하였고, 용질은 4.0 cm를 이동하였다. 이 물질의 <span class='math-var'>R</span><sub>f</sub> 값은 0.4이다.", options: ["O", "X"], answer: 0, explanation: "R<sub>f</sub> = b / a = (물질의 이동거리 4.0 cm) / (용매선단의 이동거리 10.0 cm) = 0.4." },
+      { id: "18-7", type: "OX", question: "박층크로마토그래피에서 점적한 시료는 전개용매 수면보다 위에 위치하도록 해야 한다.", options: ["O", "X"], answer: 0, explanation: "점적한 시료가 전개용매 수면 아래에 잠기면 시료가 이동상 용매에 그대로 녹아 빠져나가 전개가 이루어지지 않는다." },
+      { id: "18-8", type: "OX", question: "실리카겔을 고정상으로 하는 TLC에서는 극성이 높은 이동상을 사용할수록 <span class='math-var'>R</span><sub>f</sub> 값이 감소한다.", options: ["O", "X"], answer: 1, explanation: "실리카겔은 극성 고정상(순상)이므로 극성이 높은 이동상을 사용할수록 용매강도가 커져 시료를 더 잘 밀어 올려 R<sub>f</sub> 값이 증가한다." },
+      { id: "18-9", type: "OX", question: "박층크로마토그래피는 물리적 및 화학적 방법 등을 이용하여 분석물질을 검출하며, 이 방법으로 정량분석도 가능하다.", options: ["O", "X"], answer: 0, explanation: "TLC상의 물질의 양은 densitometer를 이용하여 광의 흡수 또는 형광을 측정함으로써 정량화가 가능하다. 직접 광도측정에 쓰이는 scanner는 190~800 nm 파장영역을 이용하며 광전자증배관(PMT)이 검출기로 사용된다." },
+      { id: "18-10", type: "OX", question: "박층크로마토그래피는 이동상으로 기체를, 고정상으로 액체 혹은 고체를 사용하여 기체 혹은 휘발성 액체를 분리하는 크로마토그래피이다.", options: ["O", "X"], answer: 1, explanation: "이동상으로 기체를 사용하는 것은 박층크로마토그래피(TLC)가 아니라 기체크로마토그래피(GC)이다." },
+      { id: "18-11", type: "OX", question: "박층크로마토그래피를 이용하여 광학이성질체를 분리하는 것은 불가능하다.", options: ["O", "X"], answer: 1, explanation: "고정상으로 사용하는 실리카겔을 광학이성질체 분리가 가능한 키랄 관능기로 변형시키면 광학이성질체 분리도 가능하다." },
+      { id: "18-12", type: "OX", question: "C8으로 변형된 실리카겔을 고정상으로 사용한 박층크로마토그래피에서 가장 용매강도가 약한 것은 물이다.", options: ["O", "X"], answer: 0, explanation: "C8 변형실리카겔은 비극성 고정상(역상)이므로 극성이 가장 큰 물이 용매강도가 가장 약한 이동상이 된다." },
+      { id: "18-13", type: "OX", question: "의약품 중 페놀기를 갖는 성분은 박층크로마토그래피를 사용하여 분리한 후 ferric chloride(FeCl<sub>3</sub>) 시약을 분무하여 검출할 수 있다.", options: ["O", "X"], answer: 0, explanation: "FeCl<sub>3</sub> 시약은 페놀성 수산기(-OH)와 착색 반응을 일으켜 페놀기를 갖는 성분의 발색 검출에 사용된다." },
+      { id: "18-14", type: "OX", question: "박층크로마토그래피는 자동화가 불가능하고, 정성반응으로만 검출이 가능하다.", options: ["O", "X"], answer: 1, explanation: "고성능박층크로마토그래피(HPTLC)는 점적 및 전개 등의 자동화가 가능하며, Densitometer나 HPTLC-MS, HPTLC-IR 등의 형태로 혼합물의 확인과 정량도 가능하다." },
+      { id: "18-15", type: "OX", question: "발색단이 있는 물질을 형광물질이 발라진 고정상을 이용해 박층크로마토그래피로 분리할 때 자외선램프로 자외선을 조사하면 그 물질의 반점은 검게 보인다.", options: ["O", "X"], answer: 0, explanation: "자외선을 흡수하는 발색단을 가진 비발광물질이 형광지시약이 도포된 고정상 위에 존재하면 자외선을 흡수해 주변 형광지시약의 형광을 저해(quenching)하므로 반점이 검정색으로 관찰된다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 18장 전체 (총 4문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "18장 기출",
+        type: "MC",
+        question: "실리카겔이 정지상일 때 다음 중 정지상과의 결합력이 가장 센 것은?",
+        options: [
+          "① Aliphatic hydrocarbons류 화합물",
+          "② Alcohol류 화합물",
+          "③ Carbonyl류 화합물",
+          "④ Carboxylic acid류 화합물",
+          "⑤ Phthalate류 화합물"
+        ],
+        answer: 3,
+        explanation: "실리카겔은 표면에 실라놀기(-Si-OH)를 가진 극성 고정상이므로, 극성이 크고 수소결합 능력이 강한 물질일수록 결합력이 크다. 결합력 순서: Carboxylic acid &gt; Alcohol &gt; Carbonyl &gt; Aliphatic hydrocarbon."
+      },
+      {
+        id: "18장 기출",
+        type: "MC",
+        question: "역상 크로마토그래피에 관한 설명으로 옳은 것은?",
+        options: [
+          "① 이동상은 헥산을 주로 사용한다.",
+          "② 고정상으로 실리카겔을 쓴다.",
+          "③ 시료의 극성이 클수록 빨리 분리되어 나온다.",
+          "④ 순상보다 고정상의 극성이 크다.",
+          "⑤ 극성물질이 머무름 인자가 크다."
+        ],
+        answer: 2,
+        explanation: "역상 크로마토그래피는 비극성 고정상(C8, C18 등)과 극성 이동상(물·메탄올 등)을 사용하므로 극성이 큰 시료일수록 이동상과 친해 빨리 용리된다. ① 헥산은 순상 이동상, ② 실리카겔은 순상 고정상, ④ 순상 고정상이 더 극성, ⑤ 역상에서는 극성물질이 고정상에 짧게 머무르므로 머무름 인자(k')가 작다."
+      },
+      {
+        id: "75회 14번",
+        type: "MC",
+        question: "순상 액체크로마토그래피에 사용하는 다음의 이동상 용매 중에서 용매강도가 가장 큰 것은?",
+        options: [
+          "① 메탄올",
+          "② n-헥산",
+          "③ 클로로포름",
+          "④ 디에틸에테르",
+          "⑤ 에틸아세테이트"
+        ],
+        answer: 0,
+        explanation: "순상(극성 고정상)에서는 이동상의 극성이 클수록 용매강도가 커진다. 극성 및 용매강도 순서: n-헥산 &lt; 디에틸에테르 &lt; 클로로포름 &lt; 에틸아세테이트 &lt; 메탄올 (&lt; 물). 따라서 보기 중 용매강도가 가장 큰 것은 ① 메탄올이다."
+      },
+      {
+        id: "74회 3번 · TLC 발색 연계",
+        type: "MC",
+        question: "아트로핀황산염 주사액의 확인시험을 위하여 검액을 박층 크로마토그래프법(TLC)으로 전개시키고 나서 분리된 반점을 확인하기 위하여 드라겐도르프(Dragendorff) 시액을 분무한다. 드라겐도르프 시액의 화학종은?",
+        options: [
+          "① 티오(thio) 착이온",
+          "② 시아노(cyano) 착이온",
+          "③ 암민(ammine) 착이온",
+          "④ 할로게노(halogeno) 착이온",
+          "⑤ 티오시아나토(thiocyanato) 착이온"
+        ],
+        answer: 3,
+        explanation: "드라겐도르프(Dragendorff) 시약은 [BiI<sub>4</sub>]<sup>-</sup> 등의 요오드(할로겐) 착화합물로, 알칼로이드 등 염기성 질소 화합물의 TLC 발색 확인에 쓰이며 할로게노 착이온에 속한다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_sep_3_2_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_sep_3_2_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">풀이 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md font-bold">정답률 ${accuracy}%</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-teal-700">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답 초기화
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-teal-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-teal-50 hover:border-teal-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-teal-50 hover:border-teal-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-teal-700 text-white border border-teal-800 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-teal-50", "text-teal-800", "border-teal-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-teal-50", "text-teal-800", "border-teal-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = {
+        "#1e293b": "pen-black",
+        "#1d4ed8": "pen-blue",
+        "#dc2626": "pen-red",
+        "#059669": "pen-green"
+      };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-teal-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-teal-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

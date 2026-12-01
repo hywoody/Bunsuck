@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 정성분석 1-5. 산화와 환원 (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* 기본 폰트 및 아이패드 Safari 터치 최적화 */
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">정성분석 마지막 단원 · 5장 산화와 환원 / 8장 산화환원적정</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            정성분석 1-5. 산화와 환원 (완전판 · 누락 0%)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-indigo-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📘 1. 술빵 개념 완전정복 (누락 0%)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✅ 2. 개념 확인 OX 연습문제 (16문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 3. 단원별 기출문제 전체 (16문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-5-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5-1. 산화-환원 반응</a>
+        <a href="#sec-5-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5-2. 화학전지와 갈바니전지</a>
+        <a href="#sec-5-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5-3. 전극과 pH의 측정</a>
+      </div>
+
+      <!-- ==================== Section 5-1. 산화-환원 반응 ==================== -->
+      <article id="sec-5-1" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5-1</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">산화-환원 반응 — 정의, 산화수, 산화·환원, 산화제·환원제</h2>
+        </div>
+
+        <!-- (1) 정의 & (2) 산화수 -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">(1) 산화-환원 반응의 정의</h3>
+            <p class="text-slate-700 leading-relaxed">
+              전자가 한 화학종으로부터 다른 화학종으로 이동하는 반응입니다. <strong>산화반응과 환원반응은 항상 동시에 진행</strong>됩니다.
+            </p>
+            <div class="pt-2 border-t border-slate-200 space-y-1.5">
+              <p><strong>(3) 산화 (Oxidation):</strong> 금속의 이온화, 전자를 잃음, <strong>산화수 증가</strong></p>
+              <p><strong>(4) 환원 (Reduction):</strong> 전자를 얻음, <strong>산화수 감소</strong><br>
+              <span class="text-xs text-slate-600">• 예: AgCl → Ag (Ag의 산화수가 +1 → 0으로 환원)</span></p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">(2) 산화수 (Oxidation number)</h3>
+            <p class="text-slate-700 leading-relaxed">
+              화합물에서 각 원소 간의 결합전자쌍을 모두 <strong>전기음성도가 높은 원자</strong>에 배당한다고 할 때 각 원자가 가지게 되는 전하수입니다.
+            </p>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs sm:text-sm space-y-1 text-slate-700">
+              <p class="font-bold text-slate-900">● 산화수 결정 규칙</p>
+              <p>① 중성단위(중성 화합물·홑원소 물질)의 <strong>산화수 총합은 0</strong>입니다.</p>
+              <p>② 족별 및 주요 원소 기준: <strong>1A족 +1</strong>, <strong>2A족 +2</strong>, <strong>5A족 -3</strong>, <strong>6A족 -2</strong>, <strong>7A족 -1</strong> / <strong>불소(F) -1</strong>, <strong>수소(H) +1</strong>, <strong>산소(O) -2</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- (5) 산화제와 환원제 -->
+        <div class="space-y-3 text-sm">
+          <h3 class="text-base font-extrabold text-slate-900">(5) 산화제와 환원제 및 양쪽성 물질</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <!-- 산화제 -->
+            <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-4 space-y-2">
+              <p class="font-extrabold text-rose-950 text-base">① 산화제 (Oxidizing agent)</p>
+              <p class="text-slate-800 leading-relaxed">
+                <strong>전자를 받아들이는 물질</strong>로 자신은 <strong>환원</strong>되며 다른 물질을 산화시킵니다.
+              </p>
+              <p class="text-xs sm:text-sm text-slate-700 bg-white border border-rose-100 rounded-lg p-2.5">
+                <strong>대표 물질:</strong> <strong>Br<sub>2</sub>(가장 강력)</strong>, KMnO<sub>4</sub>, K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, KClO<sub>3</sub>, PbO<sub>2</sub>, H<sub>2</sub>O<sub>2</sub>, HNO<sub>2</sub>, As<sub>2</sub>O<sub>3</sub>, Cl<sub>2</sub> 등
+              </p>
+              <div class="text-xs sm:text-sm text-slate-800 space-y-1 pt-1">
+                <p><strong>• 실례 1)</strong> NaOH 알칼리하 Cr(OH)<sub>3</sub>에 Br<sub>2</sub>를 가하면 Na<sub>2</sub>CrO<sub>4</sub> 생성 (Cr: <strong>+3 → +6 산화</strong>)</p>
+                <p><strong>• 실례 2)</strong> H<sub>2</sub>SO<sub>4</sub> 산성하 KI에 KMnO<sub>4</sub>를 가하면 I<sub>2</sub> 유리 (I: <strong>-1 → 0 산화</strong>)</p>
+              </div>
+            </div>
+
+            <!-- 환원제 -->
+            <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-2">
+              <p class="font-extrabold text-blue-950 text-base">② 환원제 (Reducing agent)</p>
+              <p class="text-slate-800 leading-relaxed">
+                <strong>전자를 주는 물질</strong>로 자신은 <strong>산화</strong>되며 다른 물질을 환원시킵니다.
+              </p>
+              <p class="text-xs sm:text-sm text-slate-700 bg-white border border-blue-100 rounded-lg p-2.5">
+                <strong>대표 물질:</strong> <strong>Na<sub>2</sub>SO<sub>3</sub>(가장 강력)</strong>, Na<sub>2</sub>SnO<sub>2</sub>, H<sub>2</sub>CO<sub>3</sub>, H<sub>2</sub>S, SnCl<sub>2</sub>, Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>, H<sub>2</sub>O<sub>2</sub>, HNO<sub>2</sub>, As<sub>2</sub>O<sub>3</sub> 등
+              </p>
+              <div class="text-xs sm:text-sm text-slate-800 space-y-1 pt-1">
+                <p><strong>• 실례)</strong> Bi(OH)<sub>3</sub>에 Na<sub>2</sub>SnO<sub>2</sub>를 가하면 흑색 Bi 석출 (Bi: <strong>+3 → 0 환원</strong>)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-indigo-50/80 border border-indigo-200 rounded-xl p-3.5 text-xs sm:text-sm text-indigo-950">
+            <strong>💡 암기/이해 팁 — 산화제이면서 환원제인 물질 (양쪽성):</strong> <strong>H<sub>2</sub>O<sub>2</sub></strong>(O가 -1), <strong>HNO<sub>2</sub></strong>(N이 +3), <strong>As<sub>2</sub>O<sub>3</sub></strong>(As가 +3)는 중심 원소의 산화수가 중간값에 위치하므로, 상대 물질에 따라 전자를 얻을 수도(산화제) 줄 수도(환원제) 있습니다.
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== Section 5-2. 화학전지와 갈바니전지 ==================== -->
+      <article id="sec-5-2" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5-2</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">화학전지와 갈바니전지(볼타전지) — SHE, 기전력, Nernst 식, 평형상수</h2>
+        </div>
+
+        <!-- (1) 전극전위와 반전지 -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm text-slate-700 leading-relaxed">
+          <h3 class="font-extrabold text-slate-900 text-base">(1) 전극전위와 반전지 (Half cell)</h3>
+          <p>• <strong>전극전위 (electrode potential):</strong> 홑원소 물질과 그 이온이 포함된 용액을 접촉시킬 때 생기는 접촉전위차입니다.</p>
+          <p>• <strong>반전지:</strong> 금속을 그 금속이온을 함유하는 용액에 담근 전지입니다. 실제 전극전위의 절대값은 단독으로 측정할 수 없고 다른 전극과의 차이만 측정 가능하므로, <strong>수소 반쪽전지의 전극전위를 0으로 한 상대값</strong>으로 표시합니다.</p>
+          <p class="text-indigo-900 font-semibold">※ 반전지 반응식 중에 H<sup>+</sup>가 들어 있으면 전극전위는 용액의 <strong>pH의 영향</strong>을 받습니다.</p>
+        </div>
+
+        <!-- (2) 갈바니전지(볼타전지) -->
+        <div class="space-y-4 text-sm">
+          <h3 class="font-extrabold text-slate-900 text-base">(2) 갈바니전지 (Galvanic cell = 볼타전지)</h3>
+          <p class="text-slate-700 leading-relaxed">
+            • <strong>정의:</strong> 두 개의 반쪽전지를 연결하여 <strong>자발적인 화학반응</strong>에 의하여 전류가 흐르도록 구성한 전기화학전지입니다.<br>
+            • <strong>산화전극 (Anode, 음극):</strong> 산화가 일어나는 전극 &nbsp;|&nbsp; <strong>환원전극 (Cathode, 양극):</strong> 환원이 일어나는 전극
+          </p>
+
+          <!-- 갈바니 전지 3가지 비교 -->
+          <div class="grid md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-3.5 space-y-1">
+              <p class="font-bold text-rose-900">① 작동하지 않는 전지 1</p>
+              <p class="text-slate-700">한 용기에 두 금속/이온이 섞여 Cu<sup>2+</sup>가 금속 Zn 표면에 직접 반응 → 외부 회로에 전류가 흐르지 않습니다.</p>
+            </div>
+            <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3.5 space-y-1">
+              <p class="font-bold text-amber-900">② 작동하지 않는 전지 2</p>
+              <p class="text-slate-700">염다리 없이 도선만 연결 → 잠시 전류가 흐르나 Cu 환원으로 오른쪽이 음전하를 띠어 들어오는 전자를 밀어냄(반발력 상쇄로 전류 중단).</p>
+            </div>
+            <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3.5 space-y-1">
+              <p class="font-bold text-emerald-900">③ 작동하는 전지 (염다리 설치)</p>
+              <p class="text-slate-700"><strong>염다리</strong>(KCl을 포함하는 한천 등, 다공질 유리관) 설치 → 전기적 중성이 유지되어 전류가 지속 흐릅니다.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 space-y-1">
+            <p class="font-bold text-slate-900">※ 염다리(Salt bridge)의 2가지 역할</p>
+            <p>i) 염다리의 음/양이온(예: Cl<sup>-</sup>, K<sup>+</sup>)을 상대적으로 부족한 쪽 반전지로 이동시킴</p>
+            <p>ii) 각 반전지 내 상대적으로 많은 음/양이온을 반대쪽으로 이동시킴</p>
+          </div>
+
+          <!-- 전지식 표기 -->
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2">
+            <p class="font-bold text-indigo-950">● 전지식 (간단한 표시)</p>
+            <div class="bg-white border border-indigo-200 rounded-lg p-3 text-center font-extrabold text-sm sm:text-base text-slate-900">
+              Zn &nbsp;|&nbsp; Zn<sup>2+</sup>(aq, <span class="math-var">A</span>=1) &nbsp;||&nbsp; Cu<sup>2+</sup>(aq, <span class="math-var">A</span>=1) &nbsp;|&nbsp; Cu
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs text-slate-800">
+              <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong>왼쪽:</strong> 산화전극반응 (Anode)</span>
+              <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong>오른쪽:</strong> 환원전극반응 (Cathode)</span>
+              <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong>| :</strong> 상의 경계면 (전위차 나타남)</span>
+              <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong>|| :</strong> 염다리 (전위차 없음)</span>
+              <span class="bg-white border border-indigo-100 px-2.5 py-1 rounded-lg"><strong><span class="math-var">A</span> :</strong> 활동도 (Activity)</span>
+            </div>
+          </div>
+
+          <!-- 고해상도 SVG 도식 1: 작동하는 갈바니 전지 -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. 작동하는 갈바니 전지 (Zn/Zn<sup>2+</sup> 산화전극 — 도선 e<sup>-</sup> 이동 — 염다리 K<sup>+</sup>/Cl<sup>-</sup> 이동 — Cu<sup>2+</sup>/Cu 환원전극) 및 전지식 해설</p>
+            <svg viewBox="0 0 740 285" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="작동하는 갈바니 전지 모식도">
+              <defs>
+                <marker id="arr-elec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+                </marker>
+                <marker id="arr-ion" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+                </marker>
+              </defs>
+
+              <!-- 배경 -->
+              <rect x="6" y="6" width="728" height="273" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+
+              <!-- 도선 및 전압계 -->
+              <polyline points="165,105 165,36 335,36" fill="none" stroke="#334155" stroke-width="2.5"/>
+              <polyline points="405,36 575,36 575,105" fill="none" stroke="#334155" stroke-width="2.5"/>
+              <circle cx="370" cy="36" r="24" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+              <text x="370" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#312e81">V</text>
+              <text x="370" y="47" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4f46e5">1.10 V</text>
+
+              <!-- 전자 이동 화살표 -->
+              <line x1="215" y1="26" x2="310" y2="26" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-elec)"/>
+              <text x="262" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">전자(e⁻) 이동 →</text>
+              <line x1="430" y1="26" x2="525" y2="26" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-elec)"/>
+              <text x="477" y="21" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">e⁻ 유입 →</text>
+
+              <!-- 좌측 비커 (산화전극) -->
+              <rect x="65" y="120" width="220" height="125" rx="10" fill="#eff6ff" stroke="#64748b" stroke-width="2"/>
+              <rect x="67" y="155" width="216" height="88" rx="8" fill="#dbeafe"/>
+              <text x="175" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Zn²⁺(aq, A=1) 수용액</text>
+
+              <!-- 좌측 Zn 전극 -->
+              <rect x="148" y="102" width="34" height="108" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.8"/>
+              <text x="165" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Zn</text>
+              <rect x="74" y="66" width="128" height="32" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.4"/>
+              <text x="138" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">산화전극 (Anode, -)</text>
+              <text x="138" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#9f1239">Zn → Zn²⁺ + 2e⁻</text>
+
+              <!-- 우측 비커 (환원전극) -->
+              <rect x="455" y="120" width="220" height="125" rx="10" fill="#eff6ff" stroke="#64748b" stroke-width="2"/>
+              <rect x="457" y="155" width="216" height="88" rx="8" fill="#bfdbfe"/>
+              <text x="565" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Cu²⁺(aq, A=1) 수용액</text>
+
+              <!-- 우측 Cu 전극 -->
+              <rect x="558" y="102" width="34" height="108" rx="4" fill="#d97706" stroke="#92400e" stroke-width="1.8"/>
+              <text x="575" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Cu</text>
+              <rect x="538" y="66" width="134" height="32" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+              <text x="605" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">환원전극 (Cathode, +)</text>
+              <text x="605" y="93" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">Cu²⁺ + 2e⁻ → Cu</text>
+
+              <!-- 염다리 (U자관) -->
+              <path d="M 248 190 L 248 112 Q 248 92 268 92 L 472 92 Q 492 92 492 112 L 492 190" fill="none" stroke="#cbd5e1" stroke-width="26" stroke-linecap="round"/>
+              <path d="M 248 190 L 248 112 Q 248 92 268 92 L 472 92 Q 492 92 492 112 L 492 190" fill="none" stroke="#ecfdf5" stroke-width="22" stroke-linecap="round"/>
+              <text x="370" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">염다리 (KCl 한천)</text>
+
+              <!-- 염다리 이온 이동 -->
+              <line x1="330" y1="114" x2="275" y2="114" stroke="#059669" stroke-width="2" marker-end="url(#arr-ion)"/>
+              <text x="304" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">← Cl⁻ 이동</text>
+              <line x1="410" y1="114" x2="465" y2="114" stroke="#059669" stroke-width="2" marker-end="url(#arr-ion)"/>
+              <text x="436" y="128" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">K⁺ 이동 →</text>
+
+              <!-- 하단 전지식 요약 -->
+              <rect x="135" y="252" width="470" height="22" rx="6" fill="#1e293b"/>
+              <text x="370" y="267" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">전지식:  Zn  |  Zn²⁺(aq, A=1)  ||  Cu²⁺(aq, A=1)  |  Cu</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- (3) 표준수소전극(SHE) & (4) 기전력과 표준전위 -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">(3) 표준수소전극 (SHE)</h3>
+            <p class="text-slate-700">• <strong>정의:</strong> 전극전위(<span class="math-var">E</span>) 값을 측정하기 위해 기준이 되는 전극.</p>
+            <p class="text-slate-700">• <strong>방법:</strong> 수소이온 활동도가 1인 용액에 백금(Pt) 전극을 담그고 <strong>1 atm의 수소기체(H<sub>2</sub>)</strong>를 통과시킴.</p>
+            <div class="bg-white border border-slate-200 rounded-lg p-2.5 text-center font-bold text-indigo-950 text-xs sm:text-sm">
+              H<sup>+</sup>(aq, <span class="math-var">A</span>=1) + e<sup>-</sup> ⇌ ½H<sub>2</sub>(g, 1 atm), &nbsp; <span class="math-var">E</span>° = 0 V
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">• <strong>Pt의 역할:</strong> 산화-환원 반응에 관여하지 않고 단지 <strong>전자의 이동경로</strong> 역할.</p>
+            <p class="text-xs sm:text-sm text-slate-700">• <strong>전지식:</strong> Pt | H<sub>2</sub>(g, 1 atm) | H<sup>+</sup>(aq, <span class="math-var">A</span>=1) 또는 SHE</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">(4) 기전력 (EMF, <span class="math-var">E</span>)과 표준전위 (<span class="math-var">E</span>°)</h3>
+            <div class="bg-white border border-slate-200 rounded-lg p-2.5 text-center font-bold text-indigo-950 text-sm">
+              <span class="math-var">E</span> = <span class="math-var">E</span><sub>오른쪽(환원전극)</sub> - <span class="math-var">E</span><sub>왼쪽(산화전극)</sub>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1">
+              <li>• <strong>표준전위(<span class="math-var">E</span>°):</strong> 모든 화학종 활동도가 1인 반쪽전지를 SHE에 연결해 측정한 전위. 국제 규약에 따라 <strong>표준환원전위(SRP)</strong>로 표기하며, 표준산화전위(SOP)와는 절대값이 같고 부호가 반대.</li>
+              <li>• <strong>실제 환원전위:</strong> 표준환원전위는 일정하지만 실제 환원전위는 금속이온의 농도·활동도에 따라 달라짐.</li>
+              <li>• <strong><span class="math-var">E</span> &gt; 0 (양의 부호):</strong> 전자가 SHE → 오른쪽 전극 이동(정반응 진행). 오른쪽=환원전극, SHE=산화전극.</li>
+              <li>• <strong><span class="math-var">E</span> &lt; 0 (음의 부호):</strong> 전자가 오른쪽 전극 → 왼쪽 SHE 흐름. 오른쪽=산화전극.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- (5) Nernst 식 & (6) 표준전위와 평형상수 -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-indigo-950 text-base">(5) Nernst 식 (비표준 상태 기전력 계산)</h3>
+            <p class="text-xs text-slate-700">반응식 <span class="math-var">a</span>A + <span class="math-var">b</span>B ⇌ <span class="math-var">c</span>C + <span class="math-var">d</span>D 에서 (25℃ 기준):</p>
+            <div class="bg-white border border-indigo-200 rounded-xl p-3 text-center text-base math-eq text-indigo-950">
+              <span class="math-var">E</span> = <span class="math-var">E</span>° -
+              <span class="frac"><span class="num">0.0592</span><span class="den"><span class="math-var">n</span></span></span>
+              &times; log <span class="math-var">Q</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="bg-white border border-indigo-100 px-2 py-1 rounded"><strong><span class="math-var">E</span>:</strong> 실제 전위 (V)</span>
+              <span class="bg-white border border-indigo-100 px-2 py-1 rounded"><strong><span class="math-var">E</span>°:</strong> 표준전위 (V)</span>
+              <span class="bg-white border border-indigo-100 px-2 py-1 rounded"><strong><span class="math-var">R</span>:</strong> 기체상수</span>
+              <span class="bg-white border border-indigo-100 px-2 py-1 rounded"><strong><span class="math-var">T</span>:</strong> 절대온도 (K)</span>
+              <span class="bg-white border border-indigo-100 px-2 py-1 rounded"><strong><span class="math-var">n</span>:</strong> 반응 관여 전자수 (mol)</span>
+              <span class="bg-white border border-indigo-100 px-2 py-1 rounded"><strong><span class="math-var">Q</span>:</strong> 반응지수 = [C]<sup><span class="math-var">c</span></sup>[D]<sup><span class="math-var">d</span></sup> / [A]<sup><span class="math-var">a</span></sup>[B]<sup><span class="math-var">b</span></sup> (정확한 값은 활동도 사용)</span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-amber-950 text-base">(6) 표준전위와 평형상수 (<span class="math-var">K</span>)</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              갈바니 전지가 <strong>동적평형상태</strong>(정반응속도 = 역반응속도)에 도달하면 전류 발생이 없고(<strong><span class="math-var">E</span> = 0</strong>), 반응지수는 평형상수와 같아집니다(<strong><span class="math-var">Q</span> = <span class="math-var">K</span></strong>).
+            </p>
+            <div class="bg-white border border-amber-200 rounded-xl p-3 text-center text-base math-eq text-amber-950 space-y-1">
+              <div>
+                <span class="math-var">E</span>° =
+                <span class="frac"><span class="num">0.0592</span><span class="den"><span class="math-var">n</span></span></span>
+                &times; log <span class="math-var">K</span>
+              </div>
+              <div class="text-sm text-indigo-900">
+                ⇒ &nbsp; <span class="math-var">K</span> = 10<sup>(<span class="math-var">nE</span>° / 0.0592)</sup>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600">※ 비표준 상태에서 물질의 활동도와 기전력의 관계를 연결해 표준전위로부터 평형상수(<span class="math-var">K</span>)를 직접 계산할 수 있습니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== Section 5-3. 전극과 pH의 측정 ==================== -->
+      <article id="sec-5-3" class="note-card p-5 sm:p-7 space-y-6 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5-3</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">전극과 pH의 측정 — 기준전극, ISE/유리전극, 5단계 보정, 주의사항 4가지</h2>
+        </div>
+
+        <!-- (1) 기준전극 & (2) ISE/유리전극 -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">(1) 일반적인 기준전극 (SHE는 제작이 복잡해 실용 기준전극 사용)</h3>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-1 text-xs sm:text-sm text-slate-700">
+              <p class="font-bold text-indigo-900">1) 은-염화은 전극 (Ag/AgCl)</p>
+              <p>① KCl과 AgCl로 포화된 용액 속에 AgCl 고체가 담겨 있는 반쪽전지</p>
+              <p>② 전위는 <strong>온도</strong>에 따라 달라짐</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 space-y-1 text-xs sm:text-sm text-slate-700">
+              <p class="font-bold text-indigo-900">2) 칼로멜 전극 (Calomel electrode)</p>
+              <p>① 수은(Hg)과 칼로멜(Hg<sub>2</sub>Cl<sub>2</sub>) 혼합물이 포화 KCl 용액 중에 담겨 있는 형태</p>
+              <p>② 규정 칼로멜 전극(<span class="math-var">E</span><sub>r</sub>)은 <strong>0.28 V</strong>이며, 전지전위는 <strong><span class="math-var">E</span><sub>칼로멜전극</sub> = <span class="math-var">E</span><sub>전지</sub> - <span class="math-var">E</span><sub>r</sub></strong></p>
+              <p>③ 기준전극 전위는 <strong>염소이온(Cl<sup>-</sup>) 농도</strong>에 따라 달라지며, KCl 용해도가 온도에 따라 다르므로 사용 시 <strong>온도차 보정</strong>이 필요함</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-base">(2) 이온 선택성 전극 (ISE) &amp; (3) pH 측정</h3>
+            <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p>• <strong>이온 선택성 전극 (Ion Selective Electrode, ISE):</strong> 특정 이온에만 선택적으로 감응하여 혼합물 중 특정 화합물만 선택 검출합니다. 내부 일정 농도 이온과 외부 시료를 구분하는 막의 막간 전위차는 내외부 특정이온의 <strong>활동도 차이</strong>에 의해 결정됩니다.</p>
+              <p>• <strong>유리전극 (Glass electrode):</strong> H<sup>+</sup>에 매우 선택적인 ISE입니다. <strong class="text-rose-700">수소이온이 유리막을 통과하는 것이 아닙니다!</strong> 유리 조성에 따라 이온 선택성이 달라지며, 사용 시 유리막의 <strong>수화된 겔층 유지</strong>가 중요합니다.</p>
+              <p>• <strong>pH 측정기 구성:</strong> 수소이온의 <strong>활동도(<span class="math-var">A</span><sub>H+</sub>)</strong>를 측정(유리전극 유리막 안팎의 전위차 감지)하며, 일반적으로 <strong>유리전극 + 기준전극(대개 은-염화은 전극)</strong>으로 구성됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- (4) pH 전극의 보정 5단계 & (5) 주의사항 4가지 -->
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-indigo-950 text-base">(4) pH 전극의 보정 (5단계)</h3>
+            <ol class="space-y-1.5 text-xs sm:text-sm text-slate-800">
+              <li><strong>①</strong> 측정기 사용 전 표준완충용액으로 보정합니다.</li>
+              <li><strong>②</strong> pH를 정확히 알고 있는 <strong>2가지 표준완충용액</strong>을 사용합니다.</li>
+              <li><strong>③</strong> <strong>pH 7에 가까운 표준완충용액</strong>에 담그고 보정(<strong>등전위점 조절장치</strong>)으로 눈금을 맞춥니다.</li>
+              <li><strong>④</strong> 두 번째 표준완충용액에 담그고 <strong>기울기 조절장치</strong>로 조절합니다.</li>
+              <li><strong>⑤</strong> 시료 용액의 pH는 <strong>두 표준완충용액 pH 사이</strong>에 드는 것이 좋습니다.</li>
+            </ol>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-extrabold text-amber-950 text-base">(5) pH 측정 시 주의사항 (4가지)</h3>
+            <ol class="space-y-1.5 text-xs sm:text-sm text-slate-800">
+              <li><strong>① 보정 오차 한계:</strong> 표준완충액 보정 오차는 약 <strong>±0.01</strong>이며, 보정에 사용된 완충액 pH보다 더 정확한 측정은 불가합니다.</li>
+              <li><strong>② 알칼리 오차 (Alkali error):</strong> 유리전극이 H<sup>+</sup>에 선택 감응하지만 미약하게 <strong>Na<sup>+</sup></strong>에도 감응하므로, Na<sup>+</sup> 함량이 높은 용액은 <strong>실제 pH보다 더 낮게</strong>(즉, H<sup>+</sup> 농도가 높게) 측정됩니다.</li>
+              <li><strong>③ 온도 차이:</strong> 표준완충용액과 시료 용액의 온도가 다르면 오차가 발생합니다.</li>
+              <li><strong>④ 보관 방법:</strong> 유리전극은 <strong>수화된 겔층이 마르지 않도록</strong> 항상 수용액에 담가 보관해야 합니다.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 고해상도 SVG 도식 2: (좌) pH 유리전극 & 2점 보정 / (우) Fe2+/Ce4+ 산화환원 적정곡선 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. (좌) pH 유리전극 · 은-염화은 기준전극 2점 보정 모식도 &nbsp;|&nbsp; (우) Fe<sup>2+</sup>를 Ce<sup>4+</sup>로 적정 시 산화환원 적정곡선 (당량점 전위 1.19 V)</p>
+          <svg viewBox="0 0 760 280" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pH 유리전극 2점 보정 및 산화환원 적정곡선 도식">
+            <!-- 좌측 패널: pH 유리전극 & 2점 보정 -->
+            <rect x="8" y="8" width="366" height="264" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="191" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">1) pH 유리전극 측정 &amp; 2점 보정 (등전위점 · 기울기)</text>
+
+            <!-- 소형 pH 전극 모식 -->
+            <rect x="24" y="46" width="130" height="145" rx="8" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="26" y="102" width="126" height="87" rx="6" fill="#dbeafe"/>
+            <!-- 유리전극 -->
+            <rect x="44" y="54" width="24" height="92" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+            <circle cx="56" cy="154" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <text x="56" y="158" text-anchor="middle" font-size="9" font-weight="800" fill="#312e81">유리막</text>
+            <text x="56" y="82" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4338ca">유리</text>
+            <text x="56" y="94" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4338ca">전극</text>
+            <!-- 기준전극 -->
+            <rect x="102" y="54" width="32" height="104" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+            <text x="118" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065f46">Ag/AgCl</text>
+            <text x="118" y="100" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065f46">기준전극</text>
+            <text x="89" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">시료 (A_H+ 측정)</text>
+            <text x="89" y="210" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">※ H⁺ 유리막 통과 X</text>
+            <text x="89" y="225" text-anchor="middle" font-size="9.5" fill="#475569">수화 겔층 유지 필수</text>
+
+            <!-- 2점 보정 그래프 -->
+            <line x1="184" y1="220" x2="352" y2="220" stroke="#334155" stroke-width="1.8"/>
+            <line x1="184" y1="54" x2="184" y2="220" stroke="#334155" stroke-width="1.8"/>
+            <text x="176" y="64" text-anchor="end" font-size="9.5" fill="#475569">+mV</text>
+            <text x="176" y="140" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">0</text>
+            <text x="176" y="216" text-anchor="end" font-size="9.5" fill="#475569">-mV</text>
+            <line x1="184" y1="137" x2="352" y2="137" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+            <!-- 보정 직선 -->
+            <line x1="196" y1="74" x2="342" y2="200" stroke="#4f46e5" stroke-width="2.5"/>
+            <!-- 보정점 1 (pH 7) & 보정점 2 (pH 4) -->
+            <circle cx="269" cy="137" r="5" fill="#059669"/>
+            <circle cx="222" cy="96" r="5" fill="#d97706"/>
+            <text x="275" y="131" font-size="9.5" font-weight="800" fill="#065f46">① pH 7 (등전위점)</text>
+            <text x="230" y="90" font-size="9.5" font-weight="800" fill="#b45309">② 2차 완충액 (기울기)</text>
+            <text x="268" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">pH (시료는 두 완충액 사이)</text>
+
+            <!-- 우측 패널: Fe2+ / Ce4+ 산화환원 적정곡선 -->
+            <rect x="386" y="8" width="366" height="264" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="569" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">2) 산화환원 적정곡선 (Fe²⁺ + Ce⁴⁺ → Fe³⁺ + Ce³⁺)</text>
+
+            <!-- 그래프 영역 -->
+            <rect x="444" y="46" width="286" height="174" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- 수평 기준선: E°_Ce = 1.61V (y=68), E_eq = 1.19V (y=124), E°_Fe = 0.77V (y=180) -->
+            <line x1="444" y1="68" x2="730" y2="68" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+            <line x1="444" y1="124" x2="730" y2="124" stroke="#f43f5e" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="444" y1="180" x2="730" y2="180" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3"/>
+
+            <!-- 당량점 수직선 (x=587) -->
+            <line x1="587" y1="46" x2="587" y2="220" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+            <!-- 적정 곡선 -->
+            <path d="M 454 202 C 485 184, 540 180, 574 166 C 584 158, 587 132, 587 124 C 587 116, 591 84, 604 75 C 630 68, 680 65, 720 63" fill="none" stroke="#4338ca" stroke-width="3"/>
+
+            <!-- 당량점 강조 -->
+            <circle cx="587" cy="124" r="5.5" fill="#e11d48"/>
+            <rect x="600" y="106" width="124" height="36" rx="7" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.3"/>
+            <text x="662" y="121" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">당량점 E = 1.19 V</text>
+            <text x="662" y="135" text-anchor="middle" font-size="9.5" fill="#9f1239">(0.77 + 1.61) / 2</text>
+
+            <!-- 좌표축 -->
+            <line x1="444" y1="220" x2="734" y2="220" stroke="#334155" stroke-width="2"/>
+            <line x1="444" y1="42" x2="444" y2="220" stroke="#334155" stroke-width="2"/>
+
+            <!-- Y축 라벨 -->
+            <text x="438" y="72" text-anchor="end" font-size="10" font-weight="700" fill="#334155">1.61</text>
+            <text x="438" y="128" text-anchor="end" font-size="10" font-weight="800" fill="#be123c">1.19</text>
+            <text x="438" y="184" text-anchor="end" font-size="10" font-weight="700" fill="#334155">0.77</text>
+            <text x="403" y="134" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b" transform="rotate(-90 403 134)">전위 E (V)</text>
+
+            <!-- X축 라벨 -->
+            <text x="587" y="236" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">당량점 (100 mL)</text>
+            <text x="587" y="256" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">Ce⁴⁺ 표준액 적가 부피 (mL) →</text>
+          </svg>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 개념 확인 OX 연습문제 16문항 풀기 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 개념 확인 OX 연습문제 (16문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 16문항 풀기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 전체 (16문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 개념 확인 OX 연습문제 (16문항 전체)
+    // =========================================================================
+    const practiceQuestions = [
+      {
+        id: "개념 OX 1",
+        type: "OX",
+        question: "산화-환원 반응에서 산화반응과 환원반응은 서로 독립적으로 따로 일어날 수 있다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "산화-환원 반응은 한 화학종이 전자를 잃으면 다른 화학종이 반드시 그 전자를 받아들이는 반응이므로, 산화반응과 환원반응은 <strong>항상 동시에 진행</strong>됩니다."
+      },
+      {
+        id: "개념 OX 2",
+        type: "OX",
+        question: "산화제는 다른 물질을 산화시키며, 자신은 전자를 받아들여 환원된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "산화제(oxidizing agent)는 전자를 받아들이는 물질로서 자신은 환원되며 상대 물질을 산화시킵니다."
+      },
+      {
+        id: "개념 OX 3",
+        type: "OX",
+        question: "H<sub>2</sub>O<sub>2</sub>, HNO<sub>2</sub>, As<sub>2</sub>O<sub>3</sub>는 반응 조건에 따라 산화제로도, 환원제로도 작용할 수 있다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "H<sub>2</sub>O<sub>2</sub>, HNO<sub>2</sub>, As<sub>2</sub>O<sub>3</sub>는 중심 원소가 중간 산화수를 가져 산화제이면서 환원제인 양쪽성 물질입니다."
+      },
+      {
+        id: "개념 OX 4",
+        type: "OX",
+        question: "NaOH 알칼리 조건에서 Cr(OH)<sub>3</sub>에 Br<sub>2</sub>를 가하면 Cr의 산화수가 +3에서 +6으로 증가하여 Na<sub>2</sub>CrO<sub>4</sub>가 생성된다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "강력한 산화제 Br<sub>2</sub>가 알칼리 조건에서 Cr(OH)<sub>3</sub>(Cr: +3)을 Na<sub>2</sub>CrO<sub>4</sub>(Cr: +6)로 산화시킵니다."
+      },
+      {
+        id: "개념 OX 5",
+        type: "OX",
+        question: "반쪽전지의 실제 전극전위 절대값은 단독으로 직접 측정할 수 있다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "실제 전극전위의 절대값은 단독으로 측정할 수 없고 다른 전극과의 전위차만 측정 가능하므로, 표준수소전극(SHE)을 0 V로 둔 상대값으로 표시합니다."
+      },
+      {
+        id: "개념 OX 6",
+        type: "OX",
+        question: "반전지 반응식 중에 H<sup>+</sup> 이온이 포함되어 있는 경우, 전극전위는 용액의 pH에 영향을 받는다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "반전지 반응식에 H<sup>+</sup>가 포함되면 Nernst 식의 반응지수 <span class='math-var'>Q</span>에 [H<sup>+</sup>]가 들어가므로 용액의 pH에 따라 전극전위가 달라집니다."
+      },
+      {
+        id: "개념 OX 7",
+        type: "OX",
+        question: "갈바니 전지에서 염다리를 설치하지 않고 도선만 연결하면 전류가 계속해서 안정적으로 흐른다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "염다리 없이 도선만 연결하면 잠시 전류가 흐르다가 환원전극 쪽이 음전하를 띠어 들어오는 전자를 밀어내므로 전류가 곧 중단됩니다."
+      },
+      {
+        id: "개념 OX 8",
+        type: "OX",
+        question: "전지식 Zn | Zn<sup>2+</sup>(aq, <span class='math-var'>A</span>=1) || Cu<sup>2+</sup>(aq, <span class='math-var'>A</span>=1) | Cu 에서 기호 '||'는 상의 경계면으로 전위차가 나타나는 곳을 뜻한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "기호 '<strong>|</strong>'(단선)가 상의 경계면(전위차 나타남)을 뜻하고, '<strong>||</strong>'(이중선)는 염다리(전위차 없음)를 뜻합니다."
+      },
+      {
+        id: "개념 OX 9",
+        type: "OX",
+        question: "전지 표시법에서 산화전극(anode) 반응은 왼쪽에, 환원전극(cathode) 반응은 오른쪽에 표시한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "전지식에서는 왼쪽에 산화전극(anode), 오른쪽에 환원전극(cathode)을 표기하며, 기전력은 <span class='math-var'>E</span> = <span class='math-var'>E</span><sub>오른쪽</sub> - <span class='math-var'>E</span><sub>왼쪽</sub>으로 계산합니다."
+      },
+      {
+        id: "개념 OX 10",
+        type: "OX",
+        question: "표준수소전극(SHE)에서 백금(Pt) 전극은 수소이온과 직접 산화-환원 반응에 참여한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "SHE에서 백금(Pt)은 비활성 전극으로, 산화-환원 반응에는 직접 관여하지 않고 단지 <strong>전자의 이동경로</strong> 역할만 수행합니다."
+      },
+      {
+        id: "개념 OX 11",
+        type: "OX",
+        question: "표준전극 전위는 국제 규약에 따라 표준환원전위(SRP)로 표기하며, 표준산화전위(SOP)와는 절대값이 같고 부호가 반대이다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "국제 규약에 따라 표준전극전위는 환원반응 기준인 표준환원전위(SRP)로 표기하며, 표준산화전위(SOP)와는 크기(절대값)가 같고 부호가 반대입니다."
+      },
+      {
+        id: "개념 OX 12",
+        type: "OX",
+        question: "갈바니 전지가 동적평형상태에 도달하면 기전력 <span class='math-var'>E</span> = 0, 반응지수 <span class='math-var'>Q</span> = <span class='math-var'>K</span>가 되어 <span class='math-var'>E</span>° = (0.0592/<span class='math-var'>n</span>) log <span class='math-var'>K</span> 가 성립한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "동적평형에서 전류가 흐르지 않아 <span class='math-var'>E</span> = 0이고 <span class='math-var'>Q</span> = <span class='math-var'>K</span>이므로, Nernst 식으로부터 <span class='math-var'>E</span>° = (0.0592/<span class='math-var'>n</span>) log <span class='math-var'>K</span>가 유도됩니다."
+      },
+      {
+        id: "개념 OX 13",
+        type: "OX",
+        question: "칼로멜 전극은 수은(Hg)과 칼로멜(Hg<sub>2</sub>Cl<sub>2</sub>) 혼합물이 포화 KCl 용액에 담긴 기준전극으로, 전위는 Cl<sup>-</sup> 농도와 온도의 영향을 받는다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "칼로멜 전극은 Hg와 Hg<sub>2</sub>Cl<sub>2</sub>가 포화 KCl에 담긴 기준전극으로, Cl<sup>-</sup> 농도와 온도(KCl 용해도 변화)에 영향을 받으므로 온도차 보정이 필요합니다."
+      },
+      {
+        id: "개념 OX 14",
+        type: "OX",
+        question: "pH 측정기의 유리전극은 시료 속 수소이온(H<sup>+</sup>)이 유리막을 직접 통과하여 내부 용액으로 이동함으로써 pH를 측정한다.",
+        options: ["O", "X"],
+        answer: 1,
+        explanation: "<strong>수소이온이 유리막을 통과하는 것이 아닙니다!</strong> 유리막 내외부의 H<sup>+</sup> 활동도 차이에 의해 발생하는 막간 전위차를 감지하여 pH를 측정합니다."
+      },
+      {
+        id: "개념 OX 15",
+        type: "OX",
+        question: "유리전극은 Na<sup>+</sup> 이온에도 미약하게 감응하므로 Na<sup>+</sup> 함량이 높은 용액에서는 실제 pH보다 더 낮게 측정되는 알칼리 오차가 나타난다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "Na<sup>+</sup> 함량이 높은 강알칼리 용액에서는 유리전극이 Na<sup>+</sup>를 H<sup>+</sup>로 오인 감응하여 [H<sup>+</sup>]가 높게, 즉 <strong>실제 pH보다 더 낮게</strong> 측정되는 알칼리 오차가 발생합니다."
+      },
+      {
+        id: "개념 OX 16",
+        type: "OX",
+        question: "유리전극의 수화된 겔층이 마르지 않도록 사용하지 않을 때에도 항상 수용액에 담가 두어야 한다.",
+        options: ["O", "X"],
+        answer: 0,
+        explanation: "유리전극은 유리막 표면의 수화된 겔층이 유지되어야 정상 작동하므로 항상 수용액에 담가 보관해야 합니다."
+      }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 전체 (8장 산화환원, 16문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2014 모평 3번",
+        type: "MC",
+        question: "다음 반응의 <span class='math-var'>E</span>°는 얼마인가?<br>2Ce<sup>3+</sup> + Sn<sup>4+</sup> ⇌ 2Ce<sup>4+</sup> + Sn<sup>2+</sup><br><span class='text-xs sm:text-sm font-normal text-slate-600'>(단, Ce<sup>4+</sup> + e<sup>-</sup> ⇌ Ce<sup>3+</sup> <span class='math-var'>E</span>° = 1.61 V, &nbsp; Sn<sup>4+</sup> + 2e<sup>-</sup> ⇌ Sn<sup>2+</sup> <span class='math-var'>E</span>° = 0.14 V)</span>",
+        options: ["① -3.36 V", "② -1.47 V", "③ -3.08 V", "④ 1.75 V", "⑤ 1.47 V"],
+        answer: 1,
+        explanation: "반응식에서 Sn<sup>4+</sup> → Sn<sup>2+</sup>가 환원(오른쪽, 0.14 V), Ce<sup>3+</sup> → Ce<sup>4+</sup>가 산화(왼쪽, 1.61 V)입니다. 표준전위는 계수를 곱하지 않으므로 <span class='math-var'>E</span>° = 0.14 - 1.61 = <strong>-1.47 V</strong>입니다."
+      },
+      {
+        id: "2015 1차 모평 2번",
+        type: "MC",
+        question: "다음 반응의 <span class='math-var'>E</span>°는 얼마인가?<br>2Ce<sup>3+</sup> + Sn<sup>4+</sup> ⇌ 2Ce<sup>4+</sup> + Sn<sup>2+</sup><br><span class='text-xs sm:text-sm font-normal text-slate-600'>(단, Ce<sup>4+</sup> + e<sup>-</sup> ⇌ Ce<sup>3+</sup> <span class='math-var'>E</span>° = 1.61 V, &nbsp; Sn<sup>4+</sup> + 2e<sup>-</sup> ⇌ Sn<sup>2+</sup> <span class='math-var'>E</span>° = 0.14 V)</span>",
+        options: ["① 1.75 V", "② 1.47 V", "③ -1.47 V", "④ -3.08 V", "⑤ -3.36 V"],
+        answer: 2,
+        explanation: "<span class='math-var'>E</span>° = <span class='math-var'>E</span>°<sub>환원(Sn)</sub> - <span class='math-var'>E</span>°<sub>산화(Ce)</sub> = 0.14 V - 1.61 V = <strong>-1.47 V</strong>입니다. (전극전위는 세기 성질이므로 반응 계수 2를 곱하지 않습니다.)"
+      },
+      {
+        id: "2015 2차 모평 4번",
+        type: "MC",
+        question: "과망간산 적정법은 KMnO<sub>4</sub> 표준액으로 적정하는 방법으로, 산성에서 MnO<sub>4</sub><sup>-</sup> + 5e<sup>-</sup> + 8H<sup>+</sup> ⇌ Mn<sup>2+</sup> + 4H<sub>2</sub>O (<span class='math-var'>E</span>° = 1.51 V)로 반응한다. 다음 기술 중 옳은 것은?",
+        options: [
+          "① 이 반응에 사용되는 산은 HCl 또는 HNO<sub>3</sub>이다.",
+          "② 당량점을 지나 과잉의 연한홍색을 종말점으로 한다.",
+          "③ 적정 시 가온하지 말아야 한다.",
+          "④ 이 반응의 당량수는 7이다.",
+          "⑤ 표준액은 매우 안정하여 장시간 보관 후 바로 사용할 수 있다."
+        ],
+        answer: 1,
+        explanation: "② KMnO<sub>4</sub> 자체가 진한 적자색이므로 별도의 지시약 없이 당량점을 지나 과잉의 연한홍색(미홍색)을 종말점으로 합니다(자가지시약).<br>① 산은 H<sub>2</sub>SO<sub>4</sub>(또는 H<sub>3</sub>PO<sub>4</sub>)를 사용합니다(HCl은 Cl<sup>-</sup>가 Cl<sub>2</sub>로 산화되고, HNO<sub>3</sub>는 산화력이 있어 불가). ④ 산성에서 당량수는 5(염기성 3)입니다. ⑤ KMnO<sub>4</sub> 용액은 빛·열에 불안정해 차광보존 및 사용 전 표정이 필요합니다."
+      },
+      {
+        id: "66회 4번",
+        type: "MC",
+        question: "As<sub>2</sub>O<sub>3</sub>를 기본물질로 하여 I<sub>2</sub> 표준액으로 적정할 때 As<sub>2</sub>O<sub>3</sub>의 표정을 위해 용해시키는 용매는?",
+        options: ["① H<sub>2</sub>SO<sub>4</sub>", "② Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>", "③ HCl", "④ I<sub>2</sub>", "⑤ NaOH"],
+        answer: 4,
+        explanation: "삼산화비소(As<sub>2</sub>O<sub>3</sub>)는 물에 잘 녹지 않으므로 <strong>NaOH</strong> 용액에 녹여(As<sub>2</sub>O<sub>3</sub> + 6NaOH → 2Na<sub>3</sub>AsO<sub>3</sub> + 3H<sub>2</sub>O) 수용성 아비산나트륨으로 만든 뒤 산으로 중화·탄산수소나트륨 완충하여 I<sub>2</sub> 표준액을 표정합니다."
+      },
+      {
+        id: "67회 2번",
+        type: "MC",
+        question: "Pt | Cr<sup>3+</sup>, Cr<sup>2+</sup> || Sn<sup>4+</sup>, Sn<sup>2+</sup> 전지에서 기전력을 구하면? (단, Cr<sup>3+</sup> + e<sup>-</sup> ⇌ Cr<sup>2+</sup> <span class='math-var'>E</span>° = -0.42 V, &nbsp; Sn<sup>4+</sup> + 2e<sup>-</sup> ⇌ Sn<sup>2+</sup> <span class='math-var'>E</span>° = 0.14 V)",
+        options: ["① 0.28", "② 0.42", "③ 0.56", "④ 0.70", "⑤ 0.84"],
+        answer: 2,
+        explanation: "전지식에서 오른쪽이 환원전극(Sn, 0.14 V), 왼쪽이 산화전극(Cr, -0.42 V)입니다.<br><span class='math-var'>E</span>° = <span class='math-var'>E</span>°<sub>오른쪽</sub> - <span class='math-var'>E</span>°<sub>왼쪽</sub> = 0.14 - (-0.42) = <strong>0.56 V</strong>입니다."
+      },
+      {
+        id: "68회 6번",
+        type: "MC",
+        question: "요오드 전분반응을 하는데 필요한 시액의 액성과 화학종은?",
+        options: [
+          "① HCl 강산성, I<sub>2</sub>, KI",
+          "② 약산성, I<sub>2</sub>, KI",
+          "③ 약산성, I<sub>2</sub>, KIO<sub>3</sub>",
+          "④ 약염기성, I<sub>2</sub>, KIO<sub>3</sub>",
+          "⑤ 중성, I<sub>2</sub>, KIO<sub>3</sub>"
+        ],
+        answer: 1,
+        explanation: "요오드-전분 반응은 <strong>약산성</strong> 조건에서 <strong>I<sub>2</sub>와 KI</strong>가 결합해 I<sub>3</sub><sup>-</sup>(삼요오드화이온)을 형성한 뒤 전분(아밀로스) 나선 구조 내부에 포접되어 진한 청남색을 나타냅니다."
+      },
+      {
+        id: "69회 5번",
+        type: "MC",
+        question: "Hypoiodometry에서 염기성 환경에 I<sub>2</sub>를 과량 넣고 산성으로 만들어 적정하여 분석하는 물질은?",
+        options: ["① Ce(SO<sub>4</sub>)<sub>2</sub>", "② HCHO", "③ KBrO<sub>3</sub>", "④ K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>", "⑤ KMnO<sub>4</sub>"],
+        answer: 1,
+        explanation: "알칼리성에서 I<sub>2</sub>가 하이포아아이오딘산이온(IO<sup>-</sup>)을 생성하여 알데히드기(포르말린수, <strong>HCHO</strong>)를 카르복실산으로 산화시킨 뒤, 산성으로 만들어 남은 I<sub>2</sub>를 Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>로 역적정하는 방법이 Hypoiodometry입니다."
+      },
+      {
+        id: "71회 5번",
+        type: "MC",
+        question: "0.1 mol/L H<sub>2</sub>O<sub>2</sub> 용액 50 mL를 H<sub>2</sub>SO<sub>4</sub> 산성 조건에서 0.1 mol/L KMnO<sub>4</sub> 표준액으로 적정할 때 당량점에 도달하기 위해 필요한 표준액의 mL 수는?",
+        options: ["① 10", "② 20", "③ 40", "④ 50", "⑤ 100"],
+        answer: 1,
+        explanation: "반응식: 2MnO<sub>4</sub><sup>-</sup> + 5H<sub>2</sub>O<sub>2</sub> + 6H<sup>+</sup> → 2Mn<sup>2+</sup> + 5O<sub>2</sub> + 8H<sub>2</sub>O (<strong>2 KMnO<sub>4</sub> : 5 H<sub>2</sub>O<sub>2</sub></strong>).<br>H<sub>2</sub>O<sub>2</sub> 몰수 = 0.1 mol/L &times; 0.05 L = 0.005 mol → 필요한 KMnO<sub>4</sub> 몰수 = 0.005 &times; (2/5) = 0.002 mol.<br>부피 = 0.002 mol / 0.1 mol/L = 0.02 L = <strong>20 mL</strong>입니다."
+      },
+      {
+        id: "71회 6번",
+        type: "MC",
+        question: "방향족 1급 아민을 함유하는 설파메티졸(sulfamethizole)을 염산 산성 용액에서 정량할 때 사용하는 표준액은?",
+        options: [
+          "① 0.1 mol/L I<sub>2</sub>",
+          "② 0.1 mol/L KMnO<sub>4</sub>",
+          "③ 0.05 mol/L KIO<sub>3</sub>",
+          "④ 0.1 mol/L NaNO<sub>2</sub>",
+          "⑤ 0.1 mol/L Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>"
+        ],
+        answer: 3,
+        explanation: "방향족 1급 아민(설파제 등)을 염산 산성에서 <strong>0.1 mol/L NaNO<sub>2</sub>(아질산나트륨)</strong> 표준액으로 적정하여 디아조늄염을 생성하는 디아조화적정법을 사용합니다(설파민산으로 표정)."
+      },
+      {
+        id: "72회 2번",
+        type: "MC",
+        question: "0.10 mol/L FeCl<sub>2</sub> 용액 100.0 mL를 0.10 mol/L Ce<sup>4+</sup> 표준액으로 적정할 때 당량점에서의 전위(V)는? (단, <span class='math-var'>E</span>°<sub>Ce</sub> = 1.61 V, <span class='math-var'>E</span>°<sub>Fe</sub> = 0.77 V)",
+        options: ["① 0.77", "② 0.84", "③ 1.19", "④ 1.61", "⑤ 2.38"],
+        answer: 2,
+        explanation: "Fe<sup>2+</sup> + Ce<sup>4+</sup> → Fe<sup>3+</sup> + Ce<sup>3+</sup> (둘 다 <span class='math-var'>n</span> = 1)이므로 당량점 전위는 <span class='math-var'>E</span><sub>eq</sub> = (<span class='math-var'>E</span>°<sub>Fe</sub> + <span class='math-var'>E</span>°<sub>Ce</sub>) / 2 = (0.77 + 1.61) / 2 = <strong>1.19 V</strong>입니다."
+      },
+      {
+        id: "73회 5번",
+        type: "MC",
+        question: "외용소독제 요오드틴크에 들어 있는 KI 함량을 요오드산 적정법으로 분석할 때, 0.05 mol/L KIO<sub>3</sub> 1.0 mL에 대응하는 KI의 mmol 수는?",
+        options: ["① 0.025", "② 0.05", "③ 0.1", "④ 0.125", "⑤ 0.2"],
+        answer: 2,
+        explanation: "염산 산성에서의 요오드산 적정법 반응식: IO<sub>3</sub><sup>-</sup> + 2I<sup>-</sup> + 6H<sup>+</sup> + 3Cl<sup>-</sup> → 3ICl + 3H<sub>2</sub>O (<strong>KIO<sub>3</sub> : KI = 1 : 2 몰비</strong>).<br>0.05 mmol/mL &times; 1.0 mL &times; 2 = <strong>0.1 mmol</strong>입니다."
+      },
+      {
+        id: "74회 5번",
+        type: "MC",
+        question: "외용소독제로 사용하는 과산화수소수(KP)를 KMnO<sub>4</sub> 표준액으로 적정할 때, 표준액의 표정에 필요한 1차 표준물질은?",
+        options: ["① Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>", "② K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>", "③ NaCl", "④ Na<sub>2</sub>CO<sub>3</sub>", "⑤ Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub>"],
+        answer: 4,
+        explanation: "KMnO<sub>4</sub> 표준액의 표정에 사용하는 대표적인 1차 표준물질은 <strong>옥살산나트륨(Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub>)</strong>입니다 (2 KMnO<sub>4</sub> : 5 Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub>)."
+      },
+      {
+        id: "74회 6번",
+        type: "MC",
+        question: "건조 시료 0.2 g을 물 100 mL에 녹여 10 mL를 요오드병에 넣고 과요오드산칼륨시액 50 mL를 넣어 수욕 15분 가열, 식힌 후 KI 2.5 g을 넣고 암소 5분 방치 후 유리된 요오드를 0.1 mol/L 티오황산나트륨액으로 적정하는 의약품은?",
+        options: ["① 붕산", "② 페놀", "③ 살리실산", "④ D-소르비톨", "⑤ 판토텐산칼슘"],
+        answer: 3,
+        explanation: "인접한 디올(-OH) 구조를 가진 당알코올인 <strong>D-소르비톨</strong>을 과요오드산칼륨(KIO<sub>4</sub>)으로 산화 개열한 뒤, 과량의 산화제를 KI와 반응시켜 유리된 I<sub>2</sub>를 Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>로 역적정합니다."
+      },
+      {
+        id: "75회 4번",
+        type: "MC",
+        question: "묽은요오드 틴크 중 요오드화칼륨(KI)을 대한민국약전에 따라 0.05 mol/L KIO<sub>3</sub>액으로 적정할 때 종말점 확인을 위해 사용하는 물질은?",
+        options: ["① 메탄올", "② 전분시액", "③ NN 지시약", "④ 클로로포름", "⑤ 에리오크롬블랙 T(EBT)"],
+        answer: 3,
+        explanation: "요오드산 적정법(Andrews법)에서는 강산성에서 전분시액이 가수분해되므로 대신 <strong>클로로포름(CHCl<sub>3</sub>)</strong>을 넣어 흔들었을 때 클로로포름층의 적자색(I<sub>2</sub>)이 소실되는 지점을 종말점으로 확인합니다."
+      },
+      {
+        id: "75회 5번",
+        type: "MC",
+        question: "소독제로 사용되는 페놀수(phenolated water)를 대한민국약전에 따라 정량할 때 사용하는 적정 표준액을 순차적으로 옳게 나열한 것은?",
+        options: [
+          "① Br<sub>2</sub> - KBr",
+          "② KBrO<sub>3</sub> - KBr",
+          "③ Br<sub>2</sub> - Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>",
+          "④ KBr - Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>",
+          "⑤ KBrO<sub>3</sub> - Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>"
+        ],
+        answer: 2,
+        explanation: "페놀수는 <strong>0.05 mol/L 브롬(Br<sub>2</sub>)액</strong>을 과량 가해 2,4,6-트리브로모페놀을 생성시킨 후 KI를 첨가하여 남은 Br<sub>2</sub>에 의해 유리된 I<sub>2</sub>를 <strong>0.1 mol/L Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub></strong> 표준액으로 역적정합니다."
+      },
+      {
+        id: "77회 3번",
+        type: "MC",
+        question: "아스코르브산 0.2 g을 메타인산용액 50 mL에 녹이고 지시약을 사용하여 0.05 mol/L 요오드 표준액으로 적정할 때, 이 분석법에 대한 설명으로 옳은 것은?",
+        options: [
+          "① 아스코르브산과 요오드는 1:1 몰비로 반응한다.",
+          "② 요오드 표준액은 KI와 KOH를 물에 녹여 조제한다.",
+          "③ 요오드 표준액은 중크롬산칼륨으로 표정한다.",
+          "④ 지시약은 에리오크롬블랙 T이다.",
+          "⑤ 아스코르브산은 환원된다."
+        ],
+        answer: 0,
+        explanation: "① C<sub>6</sub>H<sub>8</sub>O<sub>6</sub> + I<sub>2</sub> → C<sub>6</sub>H<sub>6</sub>O<sub>6</sub> + 2HI 로 전자 2개가 이동하며 아스코르브산과 요오드(I<sub>2</sub>)는 <strong>1:1 몰비</strong>로 반응합니다(O).<br>② 요오드 표준액은 I<sub>2</sub>와 KI를 물에 녹여 조제합니다. ③ I<sub>2</sub> 표준액은 As<sub>2</sub>O<sub>3</sub> 또는 Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub>로 표정합니다. ④ 지시약은 전분시액입니다. ⑤ 아스코르브산은 디하이드로아스코르브산으로 산화됩니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_qual_1_5_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_qual_1_5_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">진도 <strong class="text-white">${answered}/${grandTotal}</strong> (${pct}%)</span>
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-md font-bold">정답 ${correct}</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 보기 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 보기 (${wrongCount})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이만 보기 (${total - answeredCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답만 다시 풀기
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체 보기'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 연습장 (필압 · 드래그 · 리사이즈 · 하단도킹)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = { "#1e293b": "pen-black", "#1d4ed8": "pen-blue", "#dc2626": "pen-red" };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>

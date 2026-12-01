@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의약품분석학 1:1 마스터 — 2-2. 자외부 및 가시부 흡광광도법 (완전판 · 누락 0%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 순수 HTML 수식 스타일 (LaTeX 미사용) */
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+    }
+    .math-eq {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+
+    /* 학습 노트 카드 */
+    .note-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Apple Pencil 전용 캔버스 */
+    #scratchpad-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .canvas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 상단 고정 헤더 & 통합 점수판 ==================== -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3">
+        <!-- 단원 타이틀 -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              의약품분석학 1:1 마스터
+            </span>
+            <span class="bg-teal-500/20 text-teal-300 border border-teal-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+              누락 0% 완전판
+            </span>
+            <span class="text-xs text-slate-300 font-medium">술빵 13-2 · 문제집 10장</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+            2-2. 자외부 및 가시부 흡광광도법 (술빵 13-2 · 10장)
+          </h1>
+        </div>
+
+        <!-- 전체 진행률 및 점수판 + 오답만 다시 풀기 / 초기화 -->
+        <div id="global-scoreboard" class="bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        </div>
+      </div>
+
+      <!-- 통합 진행률 바 -->
+      <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-3">
+        <div id="global-progress-bar" class="bg-teal-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- 3단 메인 탭 네비게이션 -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+        <button id="tab-btn-concept" onclick="switchTab('concept')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900">
+          📘 1. 술빵 개념 완전정복 (누락 0%)
+        </button>
+        <button id="tab-btn-practice" onclick="switchTab('practice')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          ✅ 2. 요약집 연습문제 (32문항)
+        </button>
+        <button id="tab-btn-past" onclick="switchTab('past')"
+          class="px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
+          🎯 3. 단원별 기출문제 (14문항)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 영역 ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ==================== TAB 1: 술빵 개념 완전정복 ==================== -->
+    <section id="panel-concept" class="space-y-6">
+
+      <!-- 빠른 섹션 점프 바 -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-slate-500 px-1">목차 이동:</span>
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">1. 개요</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">2. 장치</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">3. 원리 (발색단·조색단)</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">4. 시료용매 선택</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">5. 특징 (①~⑨)</a>
+        <a href="#sec-6" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 font-semibold transition">6. 정량분석 응용</a>
+      </div>
+
+      <!-- ==================== 섹션 1: 개요 ==================== -->
+      <article id="sec-1" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">1. 개요</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">정의 · 응용 · 파장범위 · 상호작용 · 장점 5가지</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-slate-700 leading-relaxed">
+            <p><strong>1) 정의:</strong> 시료 중의 분석 성분에 의하여 흡수되는 광의 강도(투과도)로부터 그 성분을 정량하는 방법입니다 (정량분석에 이용하는 가장 보편적 방법).</p>
+            <p><strong>2) 응용:</strong> 화합물의 정성, 정량, 화학구조의 추정, 검체의 조성, 안정도 상수, 산·염기의 평형상수 측정 등.</p>
+            <p><strong>3) 파장범위:</strong>
+              <br>• 자외부(UV, Ultraviolet): <strong>180 ~ 400 nm</strong>
+              <br>• 가시부(Vis, Visible): <strong>400 ~ 780 nm</strong>
+              <br>• 일반적 UV-Vis 기기 측정 영역: <strong>약 200 ~ 800 nm</strong></p>
+            <p><strong>4) 상호작용:</strong> 전자의 전이 (<strong>최외각 전자</strong>, valence electron).</p>
+          </div>
+
+          <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-4 space-y-2 text-slate-800">
+            <h3 class="font-extrabold text-indigo-950 text-base">5) 자외가시부 흡광광도법의 장점 (5가지)</h3>
+            <ol class="space-y-1.5 text-xs sm:text-sm">
+              <li><strong>① 기기조작이 간단</strong>합니다.</li>
+              <li><strong>② 넓은 응용성:</strong> 유기분자 및 무기물질 모두에 폭넓게 적용 가능합니다.</li>
+              <li><strong>③ 높은 감도:</strong> 미량을 신속히 분석할 수 있습니다 (검출한계 약 <strong>10<sup>-4</sup> ~ 10<sup>-5</sup> M</strong>, M = mol/L).</li>
+              <li><strong>④ 정확도 · 정밀도(재현성) 우수</strong>합니다.</li>
+              <li><strong>⑤ 중간 이상의 선택성:</strong> 경우에 따라서는 특정 파장에 대하여 정성분석도 가능합니다.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 2: 장치 + SVG 도식 1 ==================== -->
+      <article id="sec-2" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">2. 장치</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">분광광도계 구성 순서 및 장치별 특징</h2>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-xl p-3.5 text-center text-xs sm:text-sm font-extrabold tracking-wide">
+          ① 광원 &nbsp;→&nbsp; ② 파장선택부 (단색화장치) &nbsp;→&nbsp; ③ 시료부 (시료셀) &nbsp;→&nbsp; ④ 검출부 &nbsp;→&nbsp; ⑤ 판독장치
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 font-bold w-1/5">구성 장치</th>
+                <th class="py-2.5 px-3 font-bold">세부 구성 및 역할</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">1) 광원<br><span class="text-xs font-normal text-slate-500">(Light Source)</span></td>
+                <td class="py-2.5 px-3 space-y-1">
+                  <div>• <strong>자외부 (UV):</strong> 주로 <strong>중수소등 (deuterium lamp, D<sub>2</sub>)</strong> &gt; 드물게 수은등(mercury), 제논 아크등(xenon arc)</div>
+                  <div>• <strong>가시부 (Vis):</strong> 주로 <strong>텅스텐등 (tungsten lamp)</strong></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">2) 파장선택부<br><span class="text-xs font-normal text-slate-500">(단색화장치,<br>Monochromator)</span></td>
+                <td class="py-2.5 px-3 space-y-1">
+                  <div>• 주로 <strong>회절격자 (grating)</strong> &gt; 프리즘 (prism) 사용</div>
+                  <div>• 입구와 출구에 <strong>슬릿(slit), 렌즈, 거울</strong> 등을 보조적으로 사용</div>
+                  <div>• 광원에서 나온 연속광을 특정 <strong>단색광으로 분리한 뒤</strong> 시료에 조사함</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">3) 시료부<br><span class="text-xs font-normal text-slate-500">(Cuvette Cell)</span></td>
+                <td class="py-2.5 px-3 space-y-1">
+                  <div>• <strong>자외부(UV):</strong> 투명 <strong>석영 (quartz)</strong> 셀 사용 (유리는 자외선을 흡수하므로 자외부 불가)</div>
+                  <div>• <strong>가시부(Vis):</strong> 석영 외에 <strong>경질유리 (glass)</strong> 또는 <strong>플라스틱</strong> 시료용기 사용 가능</div>
+                  <div>• 표준 층장(길이, <span class="math-var">b</span>): <strong>1 cm</strong>, 검액량: <strong>약 4 mL</strong></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">4) 검출부<br><span class="text-xs font-normal text-slate-500">(Detector)</span></td>
+                <td class="py-2.5 px-3 space-y-1">
+                  <div>• <strong>광전증배관 (PMT, photomultiplier tube)</strong>, 광전관 (phototube)</div>
+                  <div>• 시료를 투과한 빛의 강도에 따라 정량적으로 전기신호를 발생시킴</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SVG 도식 1: (A) UV-Vis 광학 경로 모식도 + (B) 분자궤도함수 전자전이 에너지 준위도 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📐 도식 1. (A) UV-Vis 분광광도계 광학 경로 모식도 &nbsp;|&nbsp; (B) 분자궤도함수(σ, π, n, π*, σ*) 전자전이 에너지 준위도</p>
+          <svg viewBox="0 0 760 310" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UV-Vis 분광광도계 광학 경로 및 분자궤도함수 전자전이 에너지 준위도">
+            <defs>
+              <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+              <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- (A) 상단: 광학 경로 모식도 -->
+            <rect x="8" y="8" width="744" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="27" font-size="11.5" font-weight="800" fill="#1e293b">(A) UV-Vis 분광광도계 광학 경로 모식도</text>
+
+            <rect x="20" y="40" width="114" height="58" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="77" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">① 광원</text>
+            <text x="77" y="76" text-anchor="middle" font-size="9.5" fill="#b45309">UV: D₂ 램프</text>
+            <text x="77" y="89" text-anchor="middle" font-size="9.5" fill="#b45309">Vis: 텅스텐등</text>
+
+            <rect x="164" y="40" width="154" height="58" rx="9" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+            <text x="241" y="59" text-anchor="middle" font-size="11" font-weight="800" fill="#312e81">② 파장선택부</text>
+            <text x="241" y="74" text-anchor="middle" font-size="9.5" fill="#4338ca">입구슬릿 → 회절격자</text>
+            <text x="241" y="88" text-anchor="middle" font-size="9.5" fill="#4338ca">→ 출구슬릿 (단색광)</text>
+
+            <rect x="352" y="40" width="118" height="58" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+            <text x="411" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">③ 시료부</text>
+            <text x="411" y="76" text-anchor="middle" font-size="9.5" fill="#047857">석영셀 (b = 1 cm)</text>
+            <text x="411" y="89" text-anchor="middle" font-size="9.5" fill="#047857">검액 약 4 mL</text>
+
+            <rect x="504" y="40" width="116" height="58" rx="9" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="562" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">④ 검출부</text>
+            <text x="562" y="76" text-anchor="middle" font-size="9.5" fill="#be123c">광전증배관 (PMT)</text>
+            <text x="562" y="89" text-anchor="middle" font-size="9.5" fill="#be123c">광전관</text>
+
+            <rect x="646" y="40" width="94" height="58" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+            <text x="693" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">⑤ 판독장치</text>
+            <text x="693" y="82" text-anchor="middle" font-size="9.5" fill="#475569">흡광도 기록</text>
+
+            <line x1="136" y1="69" x2="160" y2="69" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <line x1="320" y1="69" x2="348" y2="69" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-indigo)"/>
+            <text x="334" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#4338ca">P₀</text>
+            <line x1="472" y1="69" x2="500" y2="69" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+            <text x="486" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">P</text>
+            <line x1="622" y1="69" x2="642" y2="69" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+            <!-- (B) 하단: 분자궤도함수 전자전이 에너지 준위도 -->
+            <rect x="8" y="126" width="744" height="176" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="22" y="146" font-size="11.5" font-weight="800" fill="#1e293b">(B) 분자궤도함수(MO) 전자전이 에너지 준위도 — 에너지: σ→σ* &gt; n→σ* &gt; π→π* &gt; n→π*</text>
+
+            <!-- 에너지 축 -->
+            <line x1="56" y1="285" x2="56" y2="160" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <text x="34" y="224" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b" transform="rotate(-90 34 224)">에너지 (E)</text>
+
+            <!-- 5개 에너지 준위 선 -->
+            <g stroke-width="2">
+              <line x1="90" y1="168" x2="470" y2="168" stroke="#64748b"/>
+              <line x1="90" y1="196" x2="470" y2="196" stroke="#6366f1"/>
+              <line x1="90" y1="226" x2="470" y2="226" stroke="#0d9488" stroke-dasharray="5 3"/>
+              <line x1="90" y1="254" x2="470" y2="254" stroke="#6366f1"/>
+              <line x1="90" y1="282" x2="470" y2="282" stroke="#64748b"/>
+            </g>
+
+            <!-- 준위 라벨 -->
+            <g font-size="11" font-weight="800">
+              <text x="82" y="172" text-anchor="end" fill="#475569">σ*</text>
+              <text x="82" y="200" text-anchor="end" fill="#4338ca">π*</text>
+              <text x="82" y="230" text-anchor="end" fill="#0f766e">n</text>
+              <text x="82" y="258" text-anchor="end" fill="#4338ca">π</text>
+              <text x="82" y="286" text-anchor="end" fill="#475569">σ</text>
+            </g>
+
+            <!-- 4개 전이 화살표 -->
+            <!-- 1. σ -> σ* -->
+            <line x1="145" y1="281" x2="145" y2="173" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arr-rose)"/>
+            <text x="145" y="297" text-anchor="middle" font-size="10.5" font-weight="800" fill="#be123c">σ → σ*</text>
+
+            <!-- 2. n -> σ* -->
+            <line x1="235" y1="225" x2="235" y2="173" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+            <text x="235" y="297" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">n → σ*</text>
+
+            <!-- 3. π -> π* -->
+            <line x1="325" y1="253" x2="325" y2="201" stroke="#4f46e5" stroke-width="2.8" marker-end="url(#arr-indigo)"/>
+            <text x="325" y="297" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3730a3">π → π* (εmax 최대)</text>
+
+            <!-- 4. n -> π* -->
+            <line x1="425" y1="225" x2="425" y2="201" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+            <text x="425" y="297" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">n → π* (최장파장)</text>
+
+            <!-- 우측 요약 박스 -->
+            <rect x="492" y="160" width="246" height="128" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="506" y="180" font-size="11" font-weight="800" fill="#1e293b">에너지(E) ↔ 파장(λ) 반비례 관계</text>
+            <text x="506" y="200" font-size="10" fill="#be123c" font-weight="700">• σ→σ*: 에너지 최대 (단파장 &lt;180 nm)</text>
+            <text x="506" y="218" font-size="10" fill="#b45309" font-weight="700">• n→σ*: 단파장 UV (비공유전자쌍 포화)</text>
+            <text x="506" y="236" font-size="10" fill="#3730a3" font-weight="700">• π→π*: 몰흡광계수(εmax) 가장 큼</text>
+            <text x="506" y="254" font-size="10" fill="#0f766e" font-weight="700">• n→π*: 에너지 최소 → 가장 장파장 흡수</text>
+            <text x="506" y="274" font-size="9.5" fill="#475569">  (용매 극성에 따라 λmax 이동 발생)</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 3: 원리 + SVG 도식 2 ==================== -->
+      <article id="sec-3" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">3. 원리</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">발색단 · 전자전이 4종류 · 조색단과 4가지 이동 효과</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <!-- 발색단 & 전자전이 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-slate-700 leading-relaxed">
+            <p><strong>1) 발색단 (Chromophore):</strong> 분자의 일부분 중 자외선 또는 가시광선을 흡수할 수 있는 모든 관능기와 화학구조입니다.<br>
+            <span class="text-xs text-slate-600">(이중결합·불포화결합 및 비공유전자쌍이 존재해야 하며, Methyl기 -CH<sub>3</sub>처럼 포화 단일결합만 있는 경우는 발색단이 아닙니다.)</span></p>
+            <p><strong>2) 전자전이 (4종류):</strong> <strong>σ → σ*</strong>, <strong>n → σ*</strong>, <strong>π → π*</strong>, <strong>n → π*</strong></p>
+            <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs space-y-1">
+              <p class="font-bold text-slate-900">분자궤도함수(MO) 기호 설명</p>
+              <p>• <strong>σ:</strong> 시그마 결합성 분자궤도함수 / <strong>π:</strong> 파이 결합성 분자궤도함수</p>
+              <p>• <strong>n:</strong> 비결합 분자궤도함수 (nonbonding, 비공유전자쌍)</p>
+              <p>• <strong>π*, σ*:</strong> 파이·시그마 반결합성 분자궤도함수 (들뜬 상태)</p>
+            </div>
+            <ul class="space-y-1 text-xs sm:text-sm">
+              <li>• <strong>에너지 크기 순:</strong> σ→σ* &gt; n→σ* &gt; π→π* &gt; n→π* (에너지와 파장은 반비례하므로 케톤기 등에서 n→π*가 π→π*보다 더 장파장 빛을 흡수)</li>
+              <li>• <strong>몰흡광계수 (<span class="math-var">ε</span><sub>max</sub>):</strong> <strong>π → π* 전이</strong>가 일반적으로 가장 큽니다.</li>
+              <li>• <strong>n → π* 전이:</strong> 용매의 극성에 따라 최대흡수파장(<span class="math-var">λ</span><sub>max</sub>)이 장파장 이동 또는 단파장 이동합니다.</li>
+            </ul>
+          </div>
+
+          <!-- 조색단 & 4대 이동 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-slate-700 leading-relaxed">
+            <p><strong>3) 조색단 (Auxochrome):</strong> 자신은 빛을 흡수하지 못하지만 이웃하는 발색단의 흡수파장(<span class="math-var">λ</span><sub>max</sub>)이나 흡광도(<span class="math-var">ε</span><sub>max</sub>)에 영향을 미치는 관능기입니다.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse border border-slate-200 rounded-lg overflow-hidden bg-white">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <th class="py-2 px-2.5 font-bold">이동 명칭</th>
+                    <th class="py-2 px-2.5 font-bold">영문 명칭</th>
+                    <th class="py-2 px-2.5 font-bold">효과</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr>
+                    <td class="py-2 px-2.5 font-bold text-rose-700">① 장파장이동</td>
+                    <td class="py-2 px-2.5">Bathochromic shift<br>(Red shift)</td>
+                    <td class="py-2 px-2.5"><span class="math-var">λ</span><sub>max</sub>를 장파장 쪽으로 이동<br>(공액 이중결합 증가 시에도 발생)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-2.5 font-bold text-blue-700">② 단파장이동</td>
+                    <td class="py-2 px-2.5">Hypsochromic shift<br>(Blue shift)</td>
+                    <td class="py-2 px-2.5"><span class="math-var">λ</span><sub>max</sub>를 단파장 쪽으로 이동</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-2.5 font-bold text-teal-700">③ 흡광증가</td>
+                    <td class="py-2 px-2.5">Hyperchromic shift</td>
+                    <td class="py-2 px-2.5"><span class="math-var">ε</span><sub>max</sub>(최대 몰흡광계수) 증가</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-2.5 font-bold text-amber-700">④ 흡광감소</td>
+                    <td class="py-2 px-2.5">Hypochromic shift</td>
+                    <td class="py-2 px-2.5"><span class="math-var">ε</span><sub>max</sub>(최대 몰흡광계수) 감소</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs bg-indigo-50 border border-indigo-200 rounded-lg p-2.5 text-indigo-950 font-semibold">
+              💡 암기 팁: 장파장은 빨강(Red = Batho), 단파장은 파랑(Blue = Hypso) / 위(증가)는 Hyper, 아래(감소)는 Hypo!
+            </p>
+          </div>
+        </div>
+
+        <!-- SVG 도식 2: (A) 조색단 4대 이동 방향 좌표도 + (B) Cut-off 파장 및 λmax 측정 원리 -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+          <p class="text-xs font-bold text-indigo-700 mb-2">📈 도식 2. (A) 조색단 4대 이동 방향 좌표도 &nbsp;|&nbsp; (B) 용매 흡수한계파장(Cut-off wavelength) 및 흡수극대파장(<span class="math-var">λ</span><sub>max</sub>) 측정 원리</p>
+          <svg viewBox="0 0 760 270" class="w-full h-auto max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="조색단 4대 이동 방향 좌표도와 용매 흡수한계파장 및 흡수극대파장 그래프">
+            <!-- 좌측 패널: (A) 조색단 4대 이동 -->
+            <rect x="8" y="8" width="366" height="254" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="191" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">(A) 조색단 4대 이동 방향 좌표도</text>
+
+            <rect x="46" y="42" width="308" height="184" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- 기준점(중심) -->
+            <circle cx="200" cy="134" r="6" fill="#334155"/>
+            <text x="200" y="153" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">기준 피크 (λmax, εmax)</text>
+
+            <!-- 상: Hyperchromic -->
+            <line x1="200" y1="126" x2="200" y2="72" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+            <text x="200" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">흡광증가 (Hyperchromic, ε↑)</text>
+
+            <!-- 하: Hypochromic -->
+            <line x1="200" y1="158" x2="200" y2="196" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+            <text x="200" y="214" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">흡광감소 (Hypochromic, ε↓)</text>
+
+            <!-- 좌: Hypsochromic -->
+            <line x1="192" y1="134" x2="108" y2="134" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#arr-indigo)"/>
+            <text x="114" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">단파장이동 (λ↓)</text>
+            <text x="114" y="127" text-anchor="middle" font-size="9.5" fill="#4338ca">Hypsochromic / Blue</text>
+
+            <!-- 우: Bathochromic -->
+            <line x1="208" y1="134" x2="294" y2="134" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arr-rose)"/>
+            <text x="286" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">장파장이동 (λ↑)</text>
+            <text x="286" y="127" text-anchor="middle" font-size="9.5" fill="#e11d48">Bathochromic / Red</text>
+
+            <!-- 좌표축 라벨 -->
+            <text x="24" y="134" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b" transform="rotate(-90 24 134)">몰흡광계수 (ε)</text>
+            <text x="200" y="246" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">파장 (λ) →</text>
+
+            <!-- 우측 패널: (B) Cut-off 파장 및 λmax 측정 원리 -->
+            <rect x="386" y="8" width="366" height="254" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="569" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">(B) 용매 Cut-off 파장 &amp; λmax 측정 원리</text>
+
+            <rect x="434" y="42" width="302" height="178" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- 용매 자체 흡수 영역 (단파장, Cut-off 미만) -->
+            <rect x="434" y="42" width="84" height="178" fill="#ffe4e6" opacity="0.65"/>
+            <path d="M 442 52 C 468 58, 494 95, 518 214" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="4 3"/>
+            <line x1="518" y1="42" x2="518" y2="220" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="476" y="100" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">용매 흡수 구간</text>
+            <text x="476" y="114" text-anchor="middle" font-size="9" fill="#9f1239">(측정 불가)</text>
+            <text x="518" y="234" text-anchor="middle" font-size="9.5" font-weight="800" fill="#be123c">Cut-off(하한선)</text>
+
+            <!-- 시료 흡수 피크 (Cut-off 이상) -->
+            <path d="M 532 214 C 562 210, 586 155, 610 92 C 620 66, 632 62, 642 62 C 652 62, 664 66, 674 92 C 696 155, 712 208, 728 214" fill="none" stroke="#4f46e5" stroke-width="3"/>
+            <!-- λmax 강조 -->
+            <rect x="628" y="58" width="28" height="162" fill="#dcfce7" opacity="0.55"/>
+            <circle cx="642" cy="62" r="4.5" fill="#059669"/>
+            <text x="642" y="53" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">λmax (기울기 완만 · 오차 최소)</text>
+            <text x="642" y="234" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">측정 가능 영역 (λ ≥ Cut-off)</text>
+
+            <!-- 좌표축 -->
+            <line x1="434" y1="220" x2="738" y2="220" stroke="#334155" stroke-width="2"/>
+            <line x1="434" y1="38" x2="434" y2="220" stroke="#334155" stroke-width="2"/>
+            <text x="404" y="130" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b" transform="rotate(-90 404 130)">흡광도 (A)</text>
+            <text x="586" y="252" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">파장 (λ) →</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 4: 시료용매의 선택 (8개 항목 전부) ==================== -->
+      <article id="sec-4" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">4. 시료용매</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">시료용매의 선택 조건 (8개 항목 전체)</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <p><strong>1)</strong> 시료를 <strong>투명하게 녹이며</strong> 시료와 반응하지 않는 용매여야 합니다.</p>
+            <p><strong>2)</strong> 가급적 <strong>순도가 높은 시약</strong>을 사용합니다 (용질과 반응하는 불순물 함유 금지).</p>
+            <p><strong>3)</strong> <strong>측정파장에서 흡광하지 않는 용매</strong>를 선택합니다.<br>
+              • 흡수극대파장(<span class="math-var">λ</span><sub>max</sub>)은 분자궤도함수(MO) 간의 에너지 차이에 대한 정보를 줍니다.<br>
+              • <strong><span class="math-var">λ</span><sub>max</sub>에 영향을 주는 인자:</strong> 용액의 pH, 용매의 종류, 착화합물 형성, 조색단의 첨가 <span class="text-rose-700 font-semibold">(※ 용질의 농도 · 층장 길이는 <span class="math-var">λ</span><sub>max</sub>에 영향 없음!)</span><br>
+              • 용매의 종류·극성에 따라 흡수파장 또는 흡광도가 변할 수 있으며, 이를 구조해석·정량분석 등에 활용합니다.</p>
+            <p><strong>4)</strong> 표준스펙트럼과 시료 스펙트럼 비교 시 <strong>용매의 조성비, pH, 이온의 농도 등을 동일</strong>하게 맞춥니다 (약산·약염기의 경우 pH 변화 → 해리도 변화 → 스펙트럼 변화).</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <p><strong>5) 용매의 흡수단 (absorption edge = cut-off wavelength, 흡수한계파장) 이상의 파장</strong>에서 측정해야 합니다.<br>
+              (용매는 일반적으로 단파장에서 강한 흡수를 나타내므로, 단파장 쪽으로 측정할 수 있는 <strong>'하한선'</strong> 파장을 의미합니다.)</p>
+            <p><strong>6) 피해야 할 용매:</strong> <strong>휘발성 용매</strong>(증발로 농도 변화), <strong>불투명 용액</strong>(유탁액 · 현탁액: 빛의 산란 유발).</p>
+            <p><strong>7) 적정 흡광도 범위:</strong> 흡광도 <span class="math-var">A</span>가 <strong>0.3 ~ 1.5</strong> 범위가 되도록 시료 농도를 조절하면 측정 오차가 작아집니다 (가장 정확한 범위: <strong>0.3 ~ 0.8</strong>).</p>
+            <p><strong>8) 아스피린(aspirin) 정량 용매 예시:</strong><br>
+              • 적합한 용매: <strong>에탄올, 메탄올</strong><br>
+              • 부적합한 용매: <strong>벤젠, 톨루엔, 아세톤</strong> (아스피린의 흡수극대파장이 톨루엔 등의 cut-off 파장 이내이거나 극성 차이로 용해 부적합)</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 5: 특징 (술빵 원문 9개 항목 ①~⑨ 100% 그대로 수록) ==================== -->
+      <article id="sec-5" class="note-card p-5 sm:p-7 space-y-4 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-teal-700 text-white font-extrabold px-3 py-1 rounded-xl text-sm">5. 특징</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">자외부 및 가시부 흡광광도법의 특징 (술빵 원문 ①~⑨ 전체)</h2>
+        </div>
+
+        <div class="bg-teal-50/60 border border-teal-200 rounded-xl p-4 sm:p-5 space-y-2 text-sm text-slate-800 leading-relaxed">
+          <p><strong>①</strong> 폭넓은 스펙트럼 (용매의 영향을 받음).</p>
+          <p><strong>②</strong> 파장의 보정: <strong>수은램프</strong>나 정확한 흡수극대를 알고 있는 <strong>표준시료</strong>를 사용.</p>
+          <p><strong>③</strong> UV-Vis 둘 다 물질의 <strong>결합 전자의 에너지(<span class="math-var">E</span>) 준위</strong>와 관련이 있다.</p>
+          <p><strong>④</strong> UV: 분자 내 <strong>이중결합을 갖지 않는 화합물</strong>은 분석이 어렵다.</p>
+          <p><strong>⑤</strong> UV: 분자의 <strong>외곽 전자</strong>를 바닥상태에서 들뜬상태로 올릴 수 있다.</p>
+          <p><strong>⑥</strong> <strong>형광이 있는 물질</strong>의 경우, 투과광의 강도가 증가한다 (→ 흡광도가 실제보다 작게 측정됨).</p>
+          <p><strong>⑦</strong> 빛의 흡수법칙(Lambert-Beer 법칙)은 <strong>묽은 용액</strong>에 대해 잘 적용된다.</p>
+          <p><strong>⑧</strong> 입사광의 <strong>단색성이 떨어지는 경우</strong>에 흡수법칙에서 벗어나게 된다.</p>
+          <p><strong>⑨</strong> <strong>콜로이드 용액</strong>은 빛의 산란으로 검출기에 도달하는 빛의 양이 변한다 (→ 검출기 도달 빛 감소, 흡광도 증가).</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+          <strong>※ 추가 보충 (오차 방향 정리):</strong> 시료 용액의 <strong>굴절률 증가</strong> → 검출기 도달 빛 감소 → <strong>흡광도 증가</strong> &nbsp;|&nbsp; <strong>미광(stray light) 증가</strong> → 검출기 도달 빛 증가 → <strong>흡광도 감소</strong>.
+        </div>
+      </article>
+
+      <!-- ==================== 섹션 6: 의약품의 정량분석에 응용 ==================== -->
+      <article id="sec-6" class="note-card p-5 sm:p-7 space-y-5 scroll-mt-36">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <span class="bg-slate-900 text-white font-extrabold px-3 py-1 rounded-xl text-sm">6. 정량 응용</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">의약품의 정량분석에 응용 (3가지) 및 약전 비흡광도 해석</h2>
+        </div>
+
+        <div class="space-y-4 text-sm text-slate-700">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <p class="font-extrabold text-slate-900">1) 비흡광도 (<span class="math-var">E</span><sup>1%</sup><sub>1cm</sub>, specific absorption index) 이용</p>
+            <p>셀의 길이(<span class="math-var">b</span>)가 <strong>1 cm</strong>, 농도(<span class="math-var">c</span>)가 <strong>1% (w/v) [= 1 g / 100 mL]</strong> 용액으로 환산했을 때의 이론적 흡광도 값입니다.</p>
+            <div class="bg-white border border-slate-200 rounded-xl p-3 text-center math-eq text-indigo-950 flex flex-wrap items-center justify-center gap-4">
+              <span><span class="math-var">A</span> = <span class="math-var">E</span><sup>1%</sup><sub>1cm</sub> × <span class="math-var">c</span> (% w/v) × <span class="math-var">b</span> (cm)</span>
+              <span class="text-slate-300">|</span>
+              <span><span class="math-var">A</span> = <span class="math-var">ε</span> × <span class="math-var">c</span> (mol/L) × <span class="math-var">b</span> (cm)</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">A</span>:</strong> 흡광도 (무단위)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">ε</span>:</strong> 몰흡광계수 (M<sup>-1</sup>·cm<sup>-1</sup>)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">E</span><sup>1%</sup><sub>1cm</sub>:</strong> 비흡광도 (1% w/v, 1 cm)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">b</span>:</strong> 층장 (cm)</span>
+              <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg"><strong><span class="math-var">c</span>:</strong> 시료 농도</span>
+            </div>
+
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 text-xs sm:text-sm text-indigo-950 leading-relaxed">
+              <strong>📌 약전 흡광도 자료 해석 예시:</strong><br>
+              <strong><span class="math-var">E</span><sup>1%</sup><sub>1cm</sub> (257 nm) : 555 ~ 585 (건조 후, 5 mg, 에탄올, 500 mL)</strong><br>
+              → 농도 환산: 5 mg / 500 mL = 0.005 g / 500 mL = 0.001 g / 100 mL = <strong>0.001% (w/v)</strong> = <strong>(1 → 100,000) 용액</strong>.<br>
+              → 따라서 1 cm 셀로 257 nm에서 측정한 실제 흡광도는 555 × 0.001 ~ 585 × 0.001 = <strong>0.555 ~ 0.585</strong>가 나와야 합니다!
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+              <p class="font-extrabold text-slate-900">2) 표준품첨가법 (표준물첨가법) 사용</p>
+              <p class="text-xs sm:text-sm">검액과 표준액의 매트릭스 조성이 매우 다를 때 공존 방해물질 효과(매트릭스 효과) 보정에 유효합니다.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+              <p class="font-extrabold text-slate-900">3) 검량선법 (표준검량선법) 사용</p>
+              <p class="text-xs sm:text-sm">표준액 농도(<span class="math-var">x</span>축)와 흡광도(<span class="math-var">y</span>축)의 직선 관계(최소제곱법)를 이용합니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="switchTab('practice')"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+            다음 단계: 요약집 연습문제 32문항 풀기 →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 요약집 연습문제 (32문항) ==================== -->
+    <section id="panel-practice" class="hidden space-y-4">
+      <div id="practice-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="practice-list" class="space-y-3.5"></div>
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('past')"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition text-sm">
+          다음 단계: 단원별 기출문제 14문항 풀기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 단원별 기출문제 (14문항) ==================== -->
+    <section id="panel-past" class="hidden space-y-4">
+      <div id="past-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs"></div>
+      <div id="past-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 아이패드 & Apple Pencil 팝업 필기 연습장 ==================== -->
+  <button id="open-scratchpad-btn" onclick="toggleScratchpad(true)"
+    class="fixed bottom-5 right-5 z-40 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl border-2 border-indigo-300/60 flex items-center gap-2 transition">
+    <span class="text-lg">✏️</span>
+    <span class="text-sm">필기 연습장</span>
+  </button>
+
+  <div id="scratchpad-popup"
+    class="fixed z-50 hidden bg-white border-2 border-indigo-500 shadow-2xl rounded-2xl flex flex-col overflow-hidden"
+    style="width: min(94vw, 680px); height: 340px; right: 16px; bottom: 16px;">
+
+    <!-- 상단 드래그 헤더 & 툴바 -->
+    <div id="scratchpad-drag-handle"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-slate-100 border-b border-slate-200 select-none cursor-move">
+      <div class="flex items-center gap-2">
+        <span class="text-slate-400 text-sm">⠿</span>
+        <span class="font-extrabold text-indigo-950 text-xs sm:text-sm">✏️ 필기 연습장 (Apple Pencil)</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setPenColor('#1e293b')" id="pen-black"
+          class="w-6 h-6 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 transition" title="검정"></button>
+        <button onclick="setPenColor('#1d4ed8')" id="pen-blue"
+          class="w-6 h-6 rounded-full bg-blue-700 transition" title="파랑"></button>
+        <button onclick="setPenColor('#dc2626')" id="pen-red"
+          class="w-6 h-6 rounded-full bg-red-600 transition" title="빨강"></button>
+
+        <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+        <label class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+          <span>굵기</span>
+          <input id="pen-size-slider" type="range" min="1.2" max="8" step="0.4" value="2.4"
+            oninput="setPenSize(parseFloat(this.value))" class="w-12 accent-indigo-600 cursor-pointer">
+        </label>
+
+        <button onclick="togglePenOnly()" id="pen-only-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition"
+          title="Apple Pencil 전용(손바닥 터치 무시) 모드 전환">
+          ✋ 터치+펜
+        </button>
+        <button onclick="toggleEraser()" id="eraser-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          🧹 지우개
+        </button>
+        <button onclick="toggleCanvasBg()" id="bg-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⊞ 모눈
+        </button>
+        <button onclick="toggleOpacity()" id="opacity-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ◐ 불투명
+        </button>
+        <button onclick="toggleDockMode()" id="dock-btn"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ⬓ 하단고정
+        </button>
+        <button onclick="undoCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition">
+          ↩ 실행취소
+        </button>
+        <button onclick="clearCanvas()"
+          class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+          🗑 지움
+        </button>
+        <button onclick="toggleScratchpad(false)"
+          class="px-2.5 py-1 text-[11px] font-extrabold rounded-lg bg-slate-800 text-white hover:bg-slate-700 transition">
+          접기 ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="canvas-container" class="relative flex-1 w-full bg-white canvas-grid-bg overflow-hidden">
+      <canvas id="scratchpad-canvas" class="w-full h-full"></canvas>
+      <div id="scratchpad-resize-handle"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 select-none"
+        title="드래그하여 크기 조절">
+        <svg viewBox="0 0 16 16" class="w-4 h-4 text-slate-400">
+          <path d="M14 4 L4 14 M14 9 L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 요약집 연습문제 10장 전체 (10-1 ~ 10-32, 총 32문항)
+    // =========================================================================
+    const practiceQuestions = [
+      { id: "10-1", type: "OX", question: "자외가시부흡광도측정법에서 흡광도는 투광도의 역수이며 단위가 없다.", options: ["O", "X"], answer: 1, explanation: "흡광도(A)는 투광도(T)의 역수가 아니라 투광도의 역수의 <strong>상용대수(log(1/T) = -log T)</strong>이며 단위가 없습니다." },
+      { id: "10-2", type: "OX", question: "자외가시부흡광도측정법 장치에서 가시부를 측정할 때에는 경질유리로 된 시료용기를 사용할 수 있다.", options: ["O", "X"], answer: 0, explanation: "자외부(UV)는 유리가 빛을 흡수하므로 석영 셀을 써야 하지만, 가시부(Vis) 측정 시에는 경질유리나 플라스틱 시료용기를 사용할 수 있습니다." },
+      { id: "10-3", type: "OX", question: "발색단의 전자전이는 σ→σ*, n→σ*, π→π*, n→π* 단계에서 발생한다.", options: ["O", "X"], answer: 0, explanation: "자외부 및 가시부 영역의 빛에 의해 일어나는 전자전이는 σ→σ*, n→σ*, π→π*, n→π*의 4가지 단계입니다." },
+      { id: "10-4", type: "OX", question: "자외가시부흡광도 측정법에서 시료용매의 장파장쪽 측정할 수 있는 상한선의 파장을 그 용매의 흡수한계파장(cutoff wavelength)이라고 한다.", options: ["O", "X"], answer: 1, explanation: "용매는 일반적으로 단파장 쪽에서 강한 흡수를 나타내므로, <strong>단파장 쪽으로 측정할 수 있는 '하한선'</strong>의 파장을 흡수한계파장(cut-off wavelength)이라고 합니다." },
+      { id: "10-5", type: "OX", question: "자외가시부흡광도측정법에서 입사광의 단색성이 떨어지는 경우에 흡수법칙에서 벗어나게 된다.", options: ["O", "X"], answer: 0, explanation: "Lambert-Beer 법칙은 단색광을 전제로 성립하므로, 입사광의 단색성이 떨어지면(파장 폭이 넓으면) 흡수법칙에서 벗어납니다." },
+      { id: "10-6", type: "OX", question: "Beer의 흡수법칙에서 콜로이드 용액은 흡광도에 영향을 주지 않는다.", options: ["O", "X"], answer: 1, explanation: "콜로이드 용액은 입자에 의한 빛의 산란으로 검출기에 도달하는 빛의 양이 변하여(감소 → 흡광도 증가) Beer 법칙에서 벗어납니다." },
+      { id: "10-7", type: "OX", question: "자외가시부흡광도측정법을 이용하여 시료의 함량을 분석하고자 할 때 사용하는 검량선법 중 표준첨가법은 특히 공존물질에 의한 영향을 보정하고자 할 때 유용하다.", options: ["O", "X"], answer: 0, explanation: "표준첨가법(표준물첨가법)은 검액과 표준액의 매트릭스 조성이 매우 다를 때 공존 방해물질의 영향을 보정하는 데 유용합니다." },
+      { id: "10-8", type: "OX", question: "분자가 흡수하는 에너지는 각 분자의 고유한 값이므로 분자가 흡수하는 빛의 파장과 흡수강도를 측정하면 물질의 종류나 그 존재량에 관한 정보를 얻을 수 있다.", options: ["O", "X"], answer: 0, explanation: "분자별 고유한 흡수 파장(정성)과 흡수강도(흡광도, 정량)를 측정하여 물질의 종류와 양을 알 수 있습니다." },
+      { id: "10-9", type: "OX", question: "자외가시부흡광도측정법에 사용되는 시료용매의 극성에 따라 흡광도가 달라질 수 있으나, 흡수파장은 변하지 않는다.", options: ["O", "X"], answer: 1, explanation: "시료용매의 종류나 극성에 따라 <strong>흡수파장(λmax)과 흡광도 모두</strong> 변할 수 있습니다." },
+      { id: "10-10", type: "OX", question: "자외가시부흡광도측정법에서 가시부 영역을 측정하는 경우 플라스틱 시료용기를 사용할 수 있다.", options: ["O", "X"], answer: 0, explanation: "가시부(400~780 nm) 영역 측정 시에는 석영, 경질유리, 플라스틱 시료용기를 사용할 수 있습니다." },
+      { id: "10-11", type: "OX", question: "자외가시부흡광도측정법에 따라 측정하였을 때, 어떤 시료 용액이 특정 파장의 빛을 99% 흡수한다면 이때 흡광도는 2이다.", options: ["O", "X"], answer: 0, explanation: "빛을 99% 흡수하면 투과되는 빛은 1%(T = 0.01)이므로 흡광도 A = -log(0.01) = <strong>2</strong>입니다." },
+      { id: "10-12", type: "OX", question: "자외가시부흡광도측정법에서 빛이 시료를 통과하는 거리가 길수록 몰흡광계수는 커진다.", options: ["O", "X"], answer: 1, explanation: "흡광도(A)는 통과거리(층장 b)에 비례해 커지지만, 몰흡광계수(ε)는 층장이나 농도와 무관한 물질 고유 상수입니다." },
+      { id: "10-13", type: "OX", question: "분자 최외각 전자 오비탈은 σ, π, n, π*, σ*로 나타낼 수 있다. 이들 간의 전자전이에서 자외가시부 영역의 빛에 대한 몰흡광계수가 일반적으로 가장 큰 전자전이는 σ→σ*이다.", options: ["O", "X"], answer: 1, explanation: "자외가시부 영역에서 몰흡광계수(εmax)가 일반적으로 가장 큰 전자전이는 <strong>π → π* 전이</strong>입니다." },
+      { id: "10-14", type: "OX", question: "일반적으로 자외가시부흡광도계에서 자외부의 광원은 중수소등(deuterium lamp)을 주로 사용하며, 가시부의 광원은 텅스텐등(tungsten lamp)을 주로 사용한다.", options: ["O", "X"], answer: 0, explanation: "자외부(UV) 광원으로는 중수소등(D<sub>2</sub> 램프), 가시부(Vis) 광원으로는 텅스텐등을 주로 사용합니다." },
+      { id: "10-15", type: "OX", question: "자외가시부광도계에서 광원으로부터 나온 연속광을 시료에 조사한 후 투과된 빛을 파장 선택기로 분리하여 흡광도를 결정한다.", options: ["O", "X"], answer: 1, explanation: "순서가 반대입니다. UV-Vis 광도계는 <strong>광원 → 파장선택기 → 시료셀 → 검출기</strong> 순서로, 먼저 파장선택기에서 단색광을 분리한 뒤 시료에 조사합니다." },
+      { id: "10-16", type: "OX", question: "약산 또는 약염기와 같이 용액의 pH에 따라 해리도가 달라지는 흡광물질의 경우, pH에 따라 자외가시부 빛에 대한 흡광도가 달라질 수 있다.", options: ["O", "X"], answer: 0, explanation: "약산·약염기는 pH 변화에 따라 해리도가 변하여 분자 구조·전자 분포가 바뀌므로 흡수파장과 흡광도가 달라질 수 있습니다." },
+      { id: "10-17", type: "OX", question: "자외가시부흡광광도법을 이용한 정량법에서 표준검량선은 표준액의 농도와 흡광도의 관계를 도식화한 것이다.", options: ["O", "X"], answer: 0, explanation: "표준검량선은 표준액의 농도(x축)와 흡광도(y축)의 직선 관계를 도식화하여 검액 농도를 구하는 방법입니다." },
+      { id: "10-18", type: "OX", question: "발색단은 자신은 빛을 흡수하지 못하지만 이웃하는 조색단의 흡수 파장이나 흡광도에 영향을 미치는 관능기를 말한다.", options: ["O", "X"], answer: 1, explanation: "발색단과 조색단의 설명이 서로 바뀌었습니다. 빛을 직접 흡수하는 관능기가 발색단이고, 자신은 흡수하지 못하면서 이웃 발색단에 영향을 주는 관능기가 조색단입니다." },
+      { id: "10-19", type: "OX", question: "자외가시부흡광도측정법에서 형광물질의 경우 흡광도가 실제보다 크게 나타나는 경향이 있으며 시료 용액의 굴절률이 증가하면 흡광도는 감소한다.", options: ["O", "X"], answer: 1, explanation: "둘 다 반대입니다. 형광물질(또는 미광)은 투과광을 증가시켜 <strong>흡광도가 감소</strong>하고, 굴절률 증가는 검출기 도달 빛을 줄여 <strong>흡광도가 증가</strong>합니다." },
+      { id: "10-20", type: "OX", question: "시료와 안정한 유탁액 또는 현탁액을 만드는 용매는 자외가시부흡광도 측정법에서 녹이는 용매로 적합하다.", options: ["O", "X"], answer: 1, explanation: "유탁액이나 현탁액처럼 불투명한 용액은 빛을 산란시키므로 부적합하며, 시료를 투명하게 녹이는 용매를 사용해야 합니다." },
+      { id: "10-21", type: "OX", question: "어떤 의약품에 대하여 <span class='math-var'>E</span><sup>1%</sup><sub>1cm</sub> (257 nm): 555-585 (건조 후, 5 mg, 에탄올, 500 mL)로 기록되어 있다. 이는 건조한 이 약 5 mg을 에탄올 500 mL에 녹여 257 nm에서 측정하였을 때 흡광도가 555-585이어야 한다는 의미이다.", options: ["O", "X"], answer: 1, explanation: "5 mg / 500 mL = 0.005 g / 500 mL = 0.001%(w/v) 용액이므로, 실제 측정 흡광도는 555 × 0.001 ~ 585 × 0.001 = <strong>0.555 ~ 0.585</strong>여야 한다는 의미입니다." },
+      { id: "10-22", type: "OX", question: "흡수극대파장이 254 nm이고 <span class='math-var'>E</span><sup>1%</sup><sub>1cm</sub>(254 nm) = 500인 의약품을 1 cm 셀을 사용하여 자외가시부흡광도측정법으로 품질관리할 때 검액의 농도는 (1→100,000) 용액이 적합하다.", options: ["O", "X"], answer: 0, explanation: "(1→100,000) 용액은 1 g / 100,000 mL = 0.001%(w/v)입니다. 흡광도 A = 500 × 0.001 × 1 = <strong>0.5</strong>로 적정 측정 범위(0.3~1.5)에 정확히 들어 적합합니다." },
+      { id: "10-23", type: "OX", question: "자외가시부흡광도측정법의 기기에서 단색화 장치는 광원에서 나온 빛 중 일정한 파장만을 선택하는 역할을 한다.", options: ["O", "X"], answer: 0, explanation: "단색화장치(파장선택부, 회절격자·프리즘 등)는 연속광에서 원하는 특정 단색광 파장만을 선택해 분리합니다." },
+      { id: "10-24", type: "OX", question: "자외가시부흡광도측정법에서 흡수극대파장(<span class='math-var'>λ</span><sub>max</sub>)에서 측정하는 것이 유리한 이유는 측정감도가 향상되고, 파장 변화에 따른 흡광도 변화가 적어 오차를 줄일 수 있기 때문이다.", options: ["O", "X"], answer: 0, explanation: "λmax에서는 몰흡광계수가 최대라 측정감도가 가장 좋고, 곡선의 기울기가 완만하여 미세한 파장 오차에도 흡광도 변화가 최소입니다." },
+      { id: "10-25", type: "OX", question: "광전증배관(Photomultiplier tube)은 빛의 흡광도를 측정하기 위하여 사용하는 분광광도계의 구성요소 중 하나이다.", options: ["O", "X"], answer: 0, explanation: "광전증배관(PMT)은 분광광도계의 검출부 구성요소로, 빛의 강도를 정량적인 전기신호로 변환합니다." },
+      { id: "10-26", type: "OX", question: "일반적인 자외가시부흡광도계에서 측정이 가능한 영역은 200~800 nm이다.", options: ["O", "X"], answer: 0, explanation: "이론적 자외·가시부 범위는 180~780 nm이며, 일반적인 자외가시부흡광도계의 실제 측정 가능 영역은 약 200~800 nm입니다." },
+      { id: "10-27", type: "OX", question: "석영은 자외선 흡수스펙트럼 측정용기의 재질로서 적합하다.", options: ["O", "X"], answer: 0, explanation: "석영(quartz)은 자외선 영역의 빛을 흡수하지 않고 투명하게 투과시키므로 자외선 측정용 셀 재질로 적합합니다." },
+      { id: "10-28", type: "OX", question: "아스피린을 자외가시부흡광도측정법으로 정량할 때 적합한 용매는 toluene이다.", options: ["O", "X"], answer: 1, explanation: "아스피린의 흡수극대파장(약 278 nm)이 톨루엔의 흡수한계파장(cut-off) 이내에 해당하여 용매 자체가 빛을 흡수하므로 부적합합니다. 에탄올이나 메탄올을 사용합니다." },
+      { id: "10-29", type: "OX", question: "Methyl기(CH<sub>3</sub>-)는 발색단(chromophore)이 아니다.", options: ["O", "X"], answer: 0, explanation: "메틸기(CH<sub>3</sub>-)는 단일 σ결합만 갖는 포화 알킬기이므로 자외·가시광선 영역을 흡수하지 않아 발색단이 아닙니다." },
+      { id: "10-30", type: "OX", question: "공액(conjugation) 이중결합이 증가할 경우, UV spectrum에서 발색단이 단파장 색이동(hypsochromic shift)을 한다.", options: ["O", "X"], answer: 1, explanation: "공액 이중결합이 증가하면 π와 π* 사이의 에너지 차이가 줄어들어 <strong>장파장 색이동(bathochromic shift, red shift)</strong>이 일어납니다." },
+      { id: "10-31", type: "OX", question: "용질의 농도는 UV 스펙트럼의 흡수극대파장(<span class='math-var'>λ</span><sub>max</sub>)에 영향을 주지 않는다.", options: ["O", "X"], answer: 0, explanation: "용질의 농도는 흡광도(A)의 크기만 변화시킬 뿐 흡수극대파장(λmax)에는 영향을 주지 않습니다." },
+      { id: "10-32", type: "OX", question: "n→π* 전이는 용매의 극성에 따라 흡수극대파장(<span class='math-var'>λ</span><sub>max</sub>)이 달라진다.", options: ["O", "X"], answer: 0, explanation: "n→π* 전이는 용매의 극성에 따라 바닥상태와 들뜬상태의 안정화 정도가 달라져 λmax가 장파장 또는 단파장으로 이동합니다." }
+    ];
+
+    // =========================================================================
+    // 2. 단원별 기출문제 10장 전체 (총 14문항)
+    // =========================================================================
+    const pastQuestions = [
+      {
+        id: "2014 모평 7번",
+        type: "MC",
+        question: "발색단과 조색단의 설명으로 옳은 것은?",
+        options: [
+          "① 발색단의 전자 전이는 σ→σ*, n→σ*, π→π*, n→π* 단계에서 발생한다.",
+          "② 발색단의 흡광도는 측정하는 용매의 pH 변화에 영향을 받지 않는다.",
+          "③ 조색단은 이웃하는 발색단의 흡광도에 영향을 미치지 않는다.",
+          "④ 발색단의 λmax를 장파장 쪽으로 이동시키는 현상을 hypsochromic shift라고 한다.",
+          "⑤ 발색단의 10% 용액을 층장길이 1 cm인 셀로 측정했을 때의 흡광도를 비흡광도라 한다."
+        ],
+        answer: 0,
+        explanation: "① 옳습니다.<br>② 용액의 pH 변화는 시료의 해리도를 변화시켜 스펙트럼과 흡광도를 바꿀 수 있습니다.<br>③ 조색단은 이웃 발색단의 흡수파장과 흡광도에 영향을 미칩니다.<br>④ 장파장 이동은 bathochromic shift(red shift)입니다.<br>⑤ 비흡광도는 <strong>1%(w/v)</strong> 용액을 1 cm 셀로 측정했을 때의 흡광도입니다."
+      },
+      {
+        id: "2015 1차 모평 5번",
+        type: "MC",
+        question: "자외부 및 가시부 흡광광도법에 대한 설명 중 옳은 것은?",
+        options: [
+          "① 시료 용해용 용매의 흡수단보다 짧은 파장에서 흡광도 측정",
+          "② 가시부 광원으로 중수소등 사용",
+          "③ 투광하는 매체 두께 증가에 따라 투과광의 강도는 지수적으로 감소",
+          "④ 비흡광도란 Beer의 법칙에서 농도를 몰농도로 적용시켰을 때의 흡광계수",
+          "⑤ 통상적으로 200~500 nm 파장의 광선을 사용"
+        ],
+        answer: 2,
+        explanation: "③ Lambert 법칙에 따라 매체 두께(층장 b)가 증가하면 투과광의 강도는 지수함수적으로 감소합니다.<br>① 흡수단(cut-off 파장) <strong>이상(긴 파장)</strong>에서 측정해야 합니다. ② 가시부 광원은 텅스텐등입니다. ④ 몰농도 적용 시 몰흡광계수(ε)입니다. ⑤ 통상 180~780 nm(일반기기 200~800 nm)를 사용합니다."
+      },
+      {
+        id: "66회 6번",
+        type: "MC",
+        question: "자외가시부흡광법의 가장 적합한 파장범위는?",
+        options: ["① 100~200 nm", "② 200~800 nm", "③ 800~1,200 nm", "④ 1,200~4,000 nm", "⑤ 4,000~6,000 nm"],
+        answer: 1,
+        explanation: "일반적인 자외가시부흡광도계의 측정 가능 파장범위는 <strong>200~800 nm</strong>입니다."
+      },
+      {
+        id: "66회 9번",
+        type: "MC",
+        question: "다음 중 UV/Vis 용매의 특징 중 옳은 것은?",
+        options: [
+          "① 분해되는 용매",
+          "② 휘발되는 용매",
+          "③ 시료를 잘 녹이는 용매",
+          "④ 시료와 반응하는 용매",
+          "⑤ 자외가시부 영역 파장을 흡수하는 용매"
+        ],
+        answer: 2,
+        explanation: "UV/Vis 용매는 시료를 투명하게 잘 녹이면서 시료와 반응·분해되지 않고, 휘발성이 낮으며, 측정 파장의 빛을 흡수하지 않아야 합니다."
+      },
+      {
+        id: "68회 10번",
+        type: "MC",
+        question: "아스피린을 자외부 흡광광도법으로 정량하려고 한다. 278 nm에서 흡광도를 측정하려 할 때 사용하는 시료셀의 재질로 옳은 것은?",
+        options: ["① 유리", "② 석영", "③ 폴리에틸렌", "④ 폴리프로필렌", "⑤ 사플루오르에틸렌수지"],
+        answer: 1,
+        explanation: "278 nm는 자외선(UV, 180~400 nm) 영역입니다. 유리나 플라스틱은 자외선을 흡수하므로 반드시 <strong>석영(quartz)</strong> 셀을 사용해야 합니다."
+      },
+      {
+        id: "71회 7번",
+        type: "MC",
+        question: "자외가시부흡광도측정법에서 검액과 표준액의 매트릭스 조성이 매우 다를 때, 검액에 대한 매트릭스 효과를 보정하기 위하여 사용할 수 있는 분석법은?",
+        options: ["① 맹시험법", "② 이중맹검법", "③ 평행시험법", "④ 회귀곡선법", "⑤ 표준물첨가법"],
+        answer: 4,
+        explanation: "검액과 표준액의 매트릭스 조성이 매우 다를 때 공존 방해물질 효과(매트릭스 효과)를 보정하는 분석법은 <strong>표준물첨가법(표준첨가법)</strong>입니다."
+      },
+      {
+        id: "72회 7번",
+        type: "MC",
+        question: "자외가시부흡광도측정법으로 흡수스펙트럼을 측정할 때 동일 용매 조건에서 최대흡수파장(<span class='math-var'>λ</span><sub>max</sub>)이 가장 짧을 것으로 예측되는 약물은?",
+        options: [
+          "① 돔페리돈 (벤젠·벤즈이미다졸 공액고리 다수)",
+          "② 레보티록신 (요오드화 디페닐에테르 방향족 고리)",
+          "③ 아시클로버 (구아닌 퓨린 공액고리)",
+          "④ 클린다마이신 (포화 피롤리딘·피라노스 고리, 공액 이중결합 없음)",
+          "⑤ 트리암시놀론 (α,β-불포화 케톤 공액 스테로이드)"
+        ],
+        answer: 3,
+        explanation: "공액 이중결합이 많을수록 장파장이동(bathochromic shift)하여 λmax가 길어집니다. <strong>클린다마이신</strong>은 방향족 고리나 공액 이중결합이 없는 포화 고리 구조이므로 최대흡수파장(λmax)이 가장 짧습니다.<br><span class='text-xs text-slate-500'>※ 참고: 원본 기출문제의 화학구조식 대신 각 약물의 공액 이중결합 유무 특징을 선지에 함께 명시했습니다.</span>"
+      },
+      {
+        id: "73회 7번",
+        type: "MC",
+        question: "자외가시부스펙트럼의 특성에 대한 설명으로 옳은 것은?",
+        options: [
+          "① 흡광도는 투광도의 역수로 나타낸다.",
+          "② 흡수극대파장(λmax)은 층장길이에 정비례한다.",
+          "③ 몰흡광계수는 시료의 농도에 비례한다.",
+          "④ π→π* 전이의 몰흡광계수가 가장 크다.",
+          "⑤ n→π* 전이의 흡수극대파장은 용매의 극성과 무관하다."
+        ],
+        answer: 3,
+        explanation: "④ 자외가시부 영역의 전자전이 중 <strong>π→π* 전이의 몰흡광계수(εmax)</strong>가 일반적으로 가장 큽니다.<br>① 투광도 역수의 상용대수(log(1/T))입니다. ② λmax는 층장길이와 무관합니다. ③ 몰흡광계수는 농도와 무관합니다. ⑤ n→π* 전이는 용매 극성에 따라 λmax가 변합니다."
+      },
+      {
+        id: "74회 7번",
+        type: "MC",
+        question: "디드로게스테론 [<span class='math-var'>E</span><sup>1%</sup><sub>1cm</sub> (285 nm) = 845] 원료의약품 정량을 다음과 같이 실시하였다.<br><span class='text-xs sm:text-sm font-normal text-slate-600 block mt-1.5 bg-slate-50 p-3 rounded-lg border border-slate-200'>\"이 약을 건조하여 50.3 mg을 달아 메탄올에 녹여 100 mL로 한 후, 이 액 1 mL를 취하여 메탄올을 넣어 100 mL로 하였다. 이 액을 가지고 자외가시부흡광도측정법으로 285 nm에서 흡광도를 측정하였더니 0.418이었다.\"</span><br>디드로게스테론의 함량(%)을 구하는 식으로 옳은 것은?",
+        options: [
+          "① (845 / 0.418) × (50.3 / 100,000) × 100",
+          "② (0.418 / 845) × (50.3 / 100,000) × 100",
+          "③ (0.418 / 845) × (1,000 / 50.3) × 100",
+          "④ (845 / 0.418) × (100,000 / 50.3) × 100",
+          "⑤ (0.418 / 845) × (100,000 / 50.3) × 100"
+        ],
+        answer: 4,
+        explanation: "1단계: 최종 검액의 농도 c(% w/v) = A / E<sup>1%</sup><sub>1cm</sub> = 0.418 / 845 (g / 100 mL).<br>2단계: 100배 희석(1 mL → 100 mL) 전 원래 100 mL 용액 중 실제 디드로게스테론의 질량 = (0.418 / 845) × 100 g = (0.418 / 845) × 100,000 mg.<br>3단계: 채취한 시료 질량 50.3 mg으로 나누고 × 100 하면 함량(%) = <strong>(0.418 / 845) × (100,000 / 50.3) × 100</strong>입니다."
+      },
+      {
+        id: "74회 18번",
+        type: "MC",
+        question: "건조한 원료의약품 A 10.0 mg을 메탄올에 녹여 정확하게 1000 mL로 하여 검액으로 하였다. 층장 1 cm 셀로 254 nm에서 측정한 평균 흡광도가 0.40일 때, 이 원료의약품 A의 비흡광도(<span class='math-var'>E</span><sup>1%</sup><sub>1cm</sub>)는?",
+        options: ["① 0.4", "② 25", "③ 100", "④ 250", "⑤ 400"],
+        answer: 4,
+        explanation: "10.0 mg = 0.01 g → 검액 농도 c(% w/v) = (0.01 g / 1000 mL) × 100 = 0.001%.<br>E<sup>1%</sup><sub>1cm</sub> = A / (b × c%) = 0.40 / (1 × 0.001) = <strong>400</strong>입니다."
+      },
+      {
+        id: "75회 7번",
+        type: "MC",
+        question: "히드로코르티손아세테이트 함유 제제를 메탄올에 녹여 정확히 1,000 mL로 하여 검액으로 하였다. 층장 1 cm 셀에 넣고 242 nm에서 흡광도를 측정하였더니 0.790이었다. 242 nm에서 비흡광도(<span class='math-var'>E</span><sup>1%</sup><sub>1cm</sub>)가 395일 때, 검액 중의 히드로코르티손아세테이트의 양(mg)은?",
+        options: ["① 2.00", "② 5.00", "③ 10.0", "④ 20.0", "⑤ 40.0"],
+        answer: 3,
+        explanation: "1단계: 농도 c(% w/v) = A / E<sup>1%</sup><sub>1cm</sub> = 0.790 / 395 = 0.002% (w/v) = 0.002 g / 100 mL.<br>2단계: 검액 총 부피 1,000 mL 중 약물량 = 0.002 g × 10 = 0.02 g = <strong>20.0 mg</strong>입니다."
+      },
+      {
+        id: "75회 8번",
+        type: "MC",
+        question: "Lambert-Beer 법칙에 관한 설명으로 옳은 것은?",
+        options: [
+          "① 몰흡광계수는 검액의 농도에 비례한다.",
+          "② 흡수극대파장(λmax)에서 몰흡광계수가 가장 작다.",
+          "③ 이 법칙은 농도가 높은 콜로이드 용액에 적용하기 적합하다.",
+          "④ 검액의 농도가 증가할수록 투과광의 강도가 비례하여 커진다.",
+          "⑤ 빛이 셀을 통과한 투과 길이가 길어질수록 흡광도는 비례하여 커진다."
+        ],
+        answer: 4,
+        explanation: "⑤ A = εbc 이므로 빛이 셀을 통과한 투과 길이(층장 b)가 길어질수록 흡광도는 비례하여 커집니다.<br>① 몰흡광계수는 농도와 무관합니다. ② λmax에서 몰흡광계수가 가장 큽니다. ③ 묽은 용액에 적합하며 콜로이드 용액은 산란으로 이탈합니다. ④ 농도가 증가할수록 투과광 강도는 지수적으로 감소합니다."
+      },
+      {
+        id: "77회 7번",
+        type: "MC",
+        question: "자외가시부흡광도측정법에 대한 설명으로 옳은 것은?",
+        options: [
+          "① 광전증배관은 단색화 장치이다.",
+          "② 가시부 빛의 광원은 중수소등이다.",
+          "③ 높은 농도일수록 흡광도와 농도는 선형으로 비례한다.",
+          "④ 케톤기의 전자전이에서 n→π*은 π→π*보다 장파장 빛을 흡수한다.",
+          "⑤ 물질의 비흡광도는 층장 1 cm 셀을 사용하여 1 g/L에서 측정된 흡광도이다."
+        ],
+        answer: 3,
+        explanation: "④ n→π* 전이는 π→π* 전이보다 에너지 차가 작으므로 더 긴 파장(장파장)의 빛을 흡수합니다.<br>① 광전증배관은 검출부입니다. ② 가시부 광원은 텅스텐등입니다. ③ 묽은 용액(낮은 농도)에서 선형 비례합니다. ⑤ 비흡광도는 1%(w/v) = 1 g/100 mL (= 10 g/L) 기준입니다."
+      },
+      {
+        id: "77회 17번",
+        type: "MC",
+        question: "리도카인염산염수화물(분자량 289) 289 mg을 녹여 수용액 50 mL를 만든 후, 층장 1 cm 셀을 사용하여 230 nm 파장에서 측정한 흡광도가 0.250이었다. 리도카인염산염의 몰흡광계수(M<sup>-1</sup>·cm<sup>-1</sup>)는?",
+        options: ["① 1.25", "② 5.00", "③ 12.5", "④ 50.0", "⑤ 125.0"],
+        answer: 2,
+        explanation: "1단계: 몰수 = 289 mg / 289 mg/mmol = 1 mmol = 0.001 mol.<br>2단계: 몰농도 c = 0.001 mol / 0.05 L = 0.02 M.<br>3단계: ε = A / (b × c) = 0.250 / (1 × 0.02) = <strong>12.5 M<sup>-1</sup>·cm<sup>-1</sup></strong>입니다."
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리 및 LocalStorage 자동 저장 (key: pharm_spectro_2_2_v1)
+    // =========================================================================
+    const STORAGE_KEY = "pharm_spectro_2_2_v1";
+    let state = {
+      activeTab: "concept",
+      practice: { answers: {}, filter: "all" },
+      past: { answers: {}, filter: "all" }
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.practice) state.practice = { ...state.practice, ...parsed.practice };
+        if (parsed.past) state.past = { ...state.past, ...parsed.past };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practice: state.practice,
+          past: state.past
+        }));
+      } catch (e) {}
+    }
+
+    function updateGlobalScoreboard() {
+      const grandTotal = practiceQuestions.length + pastQuestions.length;
+      let answered = 0, correct = 0, wrong = 0;
+
+      practiceQuestions.forEach((q, i) => {
+        const a = state.practice.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        const a = state.past.answers[i];
+        if (a !== undefined) {
+          answered++;
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      const pct = Math.round((answered / grandTotal) * 100);
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("global-progress-bar").style.width = `${pct}%`;
+
+      document.getElementById("global-scoreboard").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-200">풀이 완료 <strong class="text-white">${answered}/${grandTotal}</strong></span>
+          <span class="bg-teal-500/20 text-teal-300 border border-teal-400/30 px-2 py-0.5 rounded-md font-bold">정답률 ${accuracy}%</span>
+          <span class="bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-md font-bold">오답 ${wrong}</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="retryAllWrong()"
+            class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1 rounded-lg transition">
+            오답만 다시 풀기
+          </button>
+          <button onclick="resetAll()"
+            class="bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1 rounded-lg transition">
+            초기화
+          </button>
+        </div>
+      `;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["concept", "practice", "past"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap bg-slate-50 text-slate-900";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800";
+        }
+      });
+      if (tabName === "practice") renderQuizSection("practice");
+      if (tabName === "past") renderQuizSection("past");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectAnswer(section, idx, optIdx) {
+      state[section].answers[idx] = optIdx;
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function setFilter(section, filterType) {
+      state[section].filter = filterType;
+      saveState();
+      renderQuizSection(section);
+    }
+
+    function retrySectionWrong(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      questions.forEach((q, i) => {
+        if (state[section].answers[i] !== undefined && state[section].answers[i] !== q.answer) {
+          delete state[section].answers[i];
+        }
+      });
+      state[section].filter = "unanswered";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function retryAllWrong() {
+      let hasPracticeWrong = false;
+      let hasPastWrong = false;
+
+      practiceQuestions.forEach((q, i) => {
+        if (state.practice.answers[i] !== undefined && state.practice.answers[i] !== q.answer) {
+          delete state.practice.answers[i];
+          hasPracticeWrong = true;
+        }
+      });
+      pastQuestions.forEach((q, i) => {
+        if (state.past.answers[i] !== undefined && state.past.answers[i] !== q.answer) {
+          delete state.past.answers[i];
+          hasPastWrong = true;
+        }
+      });
+
+      saveState();
+      updateGlobalScoreboard();
+
+      if (hasPracticeWrong) {
+        state.practice.filter = "unanswered";
+        switchTab("practice");
+      } else if (hasPastWrong) {
+        state.past.filter = "unanswered";
+        switchTab("past");
+      } else if (state.activeTab !== "concept") {
+        renderQuizSection(state.activeTab);
+      }
+    }
+
+    function resetSection(section) {
+      state[section].answers = {};
+      state[section].filter = "all";
+      saveState();
+      updateGlobalScoreboard();
+      renderQuizSection(section);
+    }
+
+    function resetAll() {
+      state.practice = { answers: {}, filter: "all" };
+      state.past = { answers: {}, filter: "all" };
+      saveState();
+      updateGlobalScoreboard();
+      if (state.activeTab !== "concept") renderQuizSection(state.activeTab);
+    }
+
+    function renderQuizSection(section) {
+      const questions = section === "practice" ? practiceQuestions : pastQuestions;
+      const answers = state[section].answers;
+      const filter = state[section].filter;
+      const total = questions.length;
+
+      let answeredCount = 0, correctCount = 0, wrongCount = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] !== undefined) {
+          answeredCount++;
+          if (answers[i] === q.answer) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById(`${section}-toolbar`).innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span class="font-extrabold text-slate-800">진행률: <span class="text-indigo-600">${answeredCount} / ${total}</span> (${pct}%)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">정답 ${correctCount}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">오답 ${wrongCount}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button onclick="setFilter('${section}', 'all')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              전체 (${total})
+            </button>
+            <button onclick="setFilter('${section}', 'wrong')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'wrong' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              오답만 (${wrongCount})
+            </button>
+            <button onclick="setFilter('${section}', 'unanswered')"
+              class="px-3 py-1.5 rounded-lg font-bold transition ${filter === 'unanswered' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              미풀이 (${total - answeredCount})
+            </button>
+            ${wrongCount > 0 ? `
+              <button onclick="retrySectionWrong('${section}')"
+                class="px-3 py-1.5 rounded-lg font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                ↺ 오답만 다시 풀기
+              </button>
+            ` : ""}
+            <button onclick="resetSection('${section}')"
+              class="px-3 py-1.5 rounded-lg font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">
+              초기화
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+          <div class="bg-indigo-600 h-2 transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+      `;
+
+      const listEl = document.getElementById(`${section}-list`);
+      const filtered = questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q, idx }) => {
+          const userAns = answers[idx];
+          if (filter === "wrong") return userAns !== undefined && userAns !== q.answer;
+          if (filter === "unanswered") return userAns === undefined;
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+            해당 조건에 맞는 문항이 없습니다. 상단 필터에서 <strong>'전체'</strong>를 선택해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ q, idx }) => {
+        const userAns = answers[idx];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.answer;
+
+        let cardBorder = "border-slate-200";
+        let statusBadge = `<span class="text-xs font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">미풀이</span>`;
+        if (isAnswered) {
+          if (isCorrect) {
+            cardBorder = "border-emerald-300 ring-1 ring-emerald-200";
+            statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ 정답</span>`;
+          } else {
+            cardBorder = "border-rose-300 ring-1 ring-rose-200";
+            statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✕ 오답</span>`;
+          }
+        }
+
+        const optionsHtml = q.type === "OX"
+          ? `<div class="grid grid-cols-2 gap-3 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-extrabold ring-2 ring-emerald-200";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-900 font-extrabold ring-2 ring-rose-200";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-400 opacity-70";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="py-3.5 px-4 rounded-xl border-2 text-lg font-bold transition flex items-center justify-center gap-2 ${btnClass}">
+                    <span>${opt}</span>
+                    ${isAnswered && optIdx === q.answer ? '<span class="text-xs bg-emerald-600 text-white px-1.5 py-0.5 rounded">정답</span>' : ''}
+                    ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs bg-rose-600 text-white px-1.5 py-0.5 rounded">내 선택</span>' : ''}
+                  </button>
+                `;
+              }).join("")}
+            </div>`
+          : `<div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                let btnClass = "border-slate-200 bg-slate-50/80 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800";
+                if (isAnswered) {
+                  if (optIdx === q.answer) {
+                    btnClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-1 ring-emerald-300";
+                  } else if (optIdx === userAns) {
+                    btnClass = "border-rose-500 bg-rose-50 text-rose-950 font-bold ring-1 ring-rose-300";
+                  } else {
+                    btnClass = "border-slate-200 bg-white text-slate-500";
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer('${section}', ${idx}, ${optIdx})"
+                    class="w-full text-left py-3 px-4 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${btnClass}">
+                    <span>${opt}</span>
+                    <span class="shrink-0">
+                      ${isAnswered && optIdx === q.answer ? '<span class="text-xs font-bold bg-emerald-600 text-white px-2 py-0.5 rounded-full">정답</span>' : ''}
+                      ${isAnswered && optIdx === userAns && userAns !== q.answer ? '<span class="text-xs font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">오답 선택</span>' : ''}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>`;
+
+        const explanationHtml = isAnswered
+          ? `<div class="mt-4 p-4 rounded-xl text-sm leading-relaxed ${isCorrect ? "bg-emerald-50/80 border border-emerald-200 text-emerald-950" : "bg-amber-50 border border-amber-200 text-slate-800"}">
+              <div class="font-bold mb-1 ${isCorrect ? "text-emerald-800" : "text-amber-900"}">
+                💡 상세 해설 (정답: ${q.options[q.answer]})
+              </div>
+              <p>${q.explanation}</p>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                ${q.id}
+              </span>
+              ${statusBadge}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              ${q.question}
+            </h3>
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 4. 아이패드 & Apple Pencil 팝업 필기 연습장 (필압 · 팜리젝션 · 드래그 · 리사이즈)
+    // =========================================================================
+    const popup = document.getElementById("scratchpad-popup");
+    const dragHandle = document.getElementById("scratchpad-drag-handle");
+    const resizeHandle = document.getElementById("scratchpad-resize-handle");
+    const canvasContainer = document.getElementById("canvas-container");
+    const canvas = document.getElementById("scratchpad-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let penColor = "#1e293b";
+    let penSize = 2.4;
+    let isEraser = false;
+    let isPenOnly = false;
+    let isGridBg = true;
+    let isTranslucent = false;
+    let isDocked = false;
+    let historyStack = [];
+    let canvasInitialized = false;
+
+    function resizeCanvasPreserve() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (canvasInitialized && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = snapshot;
+      } else {
+        canvasInitialized = true;
+      }
+    }
+
+    function toggleScratchpad(show) {
+      const openBtn = document.getElementById("open-scratchpad-btn");
+      if (show) {
+        popup.classList.remove("hidden");
+        openBtn.classList.add("hidden");
+        requestAnimationFrame(() => resizeCanvasPreserve());
+      } else {
+        popup.classList.add("hidden");
+        openBtn.classList.remove("hidden");
+      }
+    }
+
+    function togglePenOnly() {
+      isPenOnly = !isPenOnly;
+      const btn = document.getElementById("pen-only-btn");
+      if (isPenOnly) {
+        btn.textContent = "✏️ 펜 전용";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-indigo-600 text-white border border-indigo-700 transition";
+      } else {
+        btn.textContent = "✋ 터치+펜";
+        btn.className = "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+      }
+    }
+
+    function toggleDockMode() {
+      isDocked = !isDocked;
+      const btn = document.getElementById("dock-btn");
+      if (isDocked) {
+        popup.style.left = "0px";
+        popup.style.right = "0px";
+        popup.style.bottom = "0px";
+        popup.style.top = "auto";
+        popup.style.width = "100vw";
+        popup.style.height = "300px";
+        popup.classList.remove("rounded-2xl");
+        popup.classList.add("rounded-t-2xl");
+        btn.textContent = "❐ 팝업전환";
+      } else {
+        popup.style.left = "auto";
+        popup.style.top = "auto";
+        popup.style.right = "16px";
+        popup.style.bottom = "16px";
+        popup.style.width = "min(94vw, 680px)";
+        popup.style.height = "340px";
+        popup.classList.remove("rounded-t-2xl");
+        popup.classList.add("rounded-2xl");
+        btn.textContent = "⬓ 하단고정";
+      }
+      requestAnimationFrame(() => resizeCanvasPreserve());
+    }
+
+    function setPenColor(color) {
+      penColor = color;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function setPenSize(size) {
+      penSize = size;
+      isEraser = false;
+      updateToolUI();
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateToolUI();
+    }
+
+    function toggleCanvasBg() {
+      isGridBg = !isGridBg;
+      const btn = document.getElementById("bg-btn");
+      if (isGridBg) {
+        canvasContainer.classList.add("canvas-grid-bg");
+        btn.textContent = "⊞ 모눈";
+      } else {
+        canvasContainer.classList.remove("canvas-grid-bg");
+        btn.textContent = "□ 백지";
+      }
+    }
+
+    function toggleOpacity() {
+      isTranslucent = !isTranslucent;
+      const btn = document.getElementById("opacity-btn");
+      if (isTranslucent) {
+        popup.style.backgroundColor = "rgba(255, 255, 255, 0.78)";
+        canvasContainer.style.backgroundColor = "rgba(255, 255, 255, 0.65)";
+        btn.textContent = "◑ 반투명";
+        btn.classList.add("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      } else {
+        popup.style.backgroundColor = "#ffffff";
+        canvasContainer.style.backgroundColor = "#ffffff";
+        btn.textContent = "◐ 불투명";
+        btn.classList.remove("bg-indigo-50", "text-indigo-700", "border-indigo-300");
+      }
+    }
+
+    function updateToolUI() {
+      const map = { "#1e293b": "pen-black", "#1d4ed8": "pen-blue", "#dc2626": "pen-red" };
+      Object.values(map).forEach(id => {
+        document.getElementById(id).classList.remove("ring-2", "ring-offset-1", "ring-indigo-600");
+      });
+      if (!isEraser && map[penColor]) {
+        document.getElementById(map[penColor]).classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+      }
+      const eraserBtn = document.getElementById("eraser-btn");
+      eraserBtn.className = isEraser
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg bg-amber-500 text-white border border-amber-600 transition"
+        : "px-2 py-1 text-[11px] font-bold rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-200 transition";
+    }
+
+    function saveCanvasState() {
+      if (historyStack.length > 25) historyStack.shift();
+      historyStack.push(canvas.toDataURL());
+    }
+
+    function undoCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (historyStack.length > 0) {
+        const prev = historyStack.pop();
+        const img = new Image();
+        img.onload = () => {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+      }
+    }
+
+    function clearCanvas() {
+      saveCanvasState();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      saveCanvasState();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      if (isPenOnly && e.pointerType === "touch") return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+      const pressureFactor = (e.pointerType === "pen" && e.pressure > 0)
+        ? (0.45 + e.pressure * 1.15)
+        : 1;
+
+      if (isEraser) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 22;
+      } else {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = Math.max(0.8, penSize * pressureFactor);
+      }
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    });
+
+    function endStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+
+    // 팝업 드래그 이동
+    let isDraggingPopup = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    dragHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      if (e.target.closest("button") || e.target.closest("input") || e.target.closest("label")) return;
+      isDraggingPopup = true;
+      dragHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+    });
+
+    dragHandle.addEventListener("pointermove", (e) => {
+      if (!isDraggingPopup) return;
+      const newLeft = Math.max(8, Math.min(window.innerWidth - popup.offsetWidth - 8, e.clientX - dragOffsetX));
+      const newTop = Math.max(8, Math.min(window.innerHeight - 60, e.clientY - dragOffsetY));
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    });
+
+    dragHandle.addEventListener("pointerup", () => { isDraggingPopup = false; });
+    dragHandle.addEventListener("pointercancel", () => { isDraggingPopup = false; });
+
+    // 팝업 우측 하단 크기 조절
+    let isResizingPopup = false;
+    let startX = 0, startY = 0, startW = 0, startH = 0;
+
+    resizeHandle.addEventListener("pointerdown", (e) => {
+      if (isDocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      isResizingPopup = true;
+      resizeHandle.setPointerCapture(e.pointerId);
+      const rect = popup.getBoundingClientRect();
+      popup.style.left = `${rect.left}px`;
+      popup.style.top = `${rect.top}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      startX = e.clientX;
+      startY = e.clientY;
+      startW = rect.width;
+      startH = rect.height;
+    });
+
+    resizeHandle.addEventListener("pointermove", (e) => {
+      if (!isResizingPopup) return;
+      const newW = Math.max(300, Math.min(window.innerWidth - 16, startW + (e.clientX - startX)));
+      const newH = Math.max(220, Math.min(window.innerHeight - 80, startH + (e.clientY - startY)));
+      popup.style.width = `${newW}px`;
+      popup.style.height = `${newH}px`;
+      resizeCanvasPreserve();
+    });
+
+    resizeHandle.addEventListener("pointerup", () => { isResizingPopup = false; });
+    resizeHandle.addEventListener("pointercancel", () => { isResizingPopup = false; });
+
+    window.addEventListener("resize", () => {
+      if (!popup.classList.contains("hidden")) {
+        resizeCanvasPreserve();
+      }
+    });
+
+    // 초기 점수판 렌더링
+    updateGlobalScoreboard();
+  </script>
+</body>
+</html>
